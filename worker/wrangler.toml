@@ -8,4 +8,4 @@ binding = "DB"
 database_name = "alif"
 database_id = "ضع-هنا-ID-قاعدة-البيانات"
 [vars]
-MINIAPP_URL = "https://ضع-رابط-الميني-اب.pages.dev"
+MINIAPP_URL = "https://alif.watchit7.workers.dev"
