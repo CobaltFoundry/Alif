@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS players(
+ user_id INTEGER PRIMARY KEY, chat_id INTEGER, first_name TEXT, state TEXT,
+ last_visit INTEGER DEFAULT 0, tz INTEGER DEFAULT 0, notify INTEGER DEFAULT 1, last_notified INTEGER DEFAULT 0);

@@ -1,0 +1,15 @@
+[
+{"id":"g-morning","when":{"timeOfDay":["morning"]},"mood":"sleepy","lines":["صباح الخير يا {user}...","أنا صحيت قبلك، بس مقومتش من مكاني."]},
+{"id":"g-afternoon","when":{"timeOfDay":["afternoon"]},"mood":"happy","lines":["كنت بفكّر فيك من شوية.","وبعدين نسيت كنت بفكّر في إيه... بس كان حلو."]},
+{"id":"g-evening","when":{"timeOfDay":["evening"]},"mood":"happy","lines":["المغرب! أحلى وقت.","الشباك لونه برتقاني زي اللي بحبه."]},
+{"id":"g-night","when":{"timeOfDay":["night"]},"mood":"sleepy","lines":["الوقت اتأخر...","بس أنا صاحي عشان إنت صاحي."]},
+{"id":"g-away1","when":{"awayHoursMin":8},"mood":"excited","lines":["وحشتني!","كنت قاعد قدام الباب، بس مش مستني حد... مستنيك."]},
+{"id":"g-away2","when":{"awayHoursMin":48},"mood":"shy","lines":["إنت غبت يومين...","عدّيت الأيام على الحيطة لحد الرقم 2.","المهم إنك رجعت."]},
+{"id":"g-away3","when":{"awayHoursMin":120},"mood":"sad","lines":["افتكرت إنك نسيتني...","بس أنا كنت مستني. عملت اللي عليّا."]},
+{"id":"g-sevenup","when":{"hasMemory":["likes_sevenup"]},"mood":"curious","lines":["حسّيت بريحة فقاقيع!","إنت شربت سفن أب من غيري؟"]},
+{"id":"g-socks","when":{"hasMemory":["hoards_socks"]},"mood":"proud","lines":["ماتقلقش على شراباتك.","تحت حراسة مشددة."]},
+{"id":"g-alone","when":{"hasMemory":["fears_being_alone"],"awayHoursMin":6},"mood":"shy","lines":["الباب اتقفل، وأنا عدّيت لحد... كتير.","المهم إنك رجعت."]},
+{"id":"g-moon","when":{"hasMemory":["believes_moon_friend"],"timeOfDay":["night"]},"mood":"love","lines":["القمر بيسلّم عليك."]},
+{"id":"g-bath","when":{"hasMemory":["hates_bath"]},"mood":"scared","lines":["مفيش حمّام النهاردة صح؟","صح؟"]},
+{"id":"g-pigeon","when":{"hasMemory":["pigeon_friend"],"timeOfDay":["morning"]},"mood":"excited","lines":["الحمامة ردّت عليّا!","حسّيت إنها قالت 'صباح الخير'."]}
+]

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>أليف</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4a2f1a;--cream:#fff6e6;--card:#fffaf0;--orange:#ff9a3c;--orange-d:#d9741a;--pink:#ff6f91;--green:#5cbf7a;--shadow:rgba(74,47,26,.18)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;background:#2b1b10;font-family:Cairo,system-ui,sans-serif;color:var(--ink);overflow:hidden}
+#app{position:relative;height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;background:var(--cream)}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+.hud{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:var(--card);border-bottom:3px solid #f1dcb8;z-index:5}
+.who{flex:1;min-width:0}.who b{font-size:17px;font-weight:900;display:block}.who small{font-size:12px;color:#9a7a55;font-weight:700}
+.bondbox{width:42%}.bondtop{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#9a7a55;margin-bottom:3px}
+.bar{height:12px;border-radius:8px;background:#f1dcb8;overflow:hidden;border:2px solid #e8cf9f}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8aa5,var(--pink));border-radius:8px;transition:width .8s cubic-bezier(.2,.9,.3,1)}
+.iconbtn{width:44px;height:44px;border-radius:14px;background:#ffe3b8;border-bottom:4px solid #e8b878;font-size:22px;position:relative}
+.iconbtn:active{transform:translateY(2px);border-bottom-width:2px}
+.iconbtn em{position:absolute;top:-6px;left:-6px;background:var(--pink);color:#fff;font:700 11px Cairo;border-radius:10px;padding:1px 6px;font-style:normal}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden}
+#room{position:absolute;inset:0;width:100%;height:100%}
+.dogwrap{position:absolute;left:50%;bottom:3%;width:min(66vw,270px,42vh);aspect-ratio:1;transform:translateX(-50%);cursor:pointer}
+.dogwrap svg{width:100%;height:100%;overflow:visible}
+.bubble{position:absolute;top:10px;left:14px;right:14px;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:12px 16px 14px;font-size:18px;font-weight:700;line-height:1.7;box-shadow:0 5px 0 var(--shadow);z-index:3;min-height:62px;opacity:0;transform:translateY(-8px) scale(.96);transition:.25s}
+.bubble.on{opacity:1;transform:none}
+.bubble:after{content:"";position:absolute;bottom:-14px;left:50%;margin-left:-11px;border:11px solid transparent;border-top:12px solid var(--ink);border-bottom:0}
+.bubble:before{content:"";position:absolute;bottom:-8px;left:50%;margin-left:-8px;border:8px solid transparent;border-top:9px solid #fff;border-bottom:0;z-index:1}
+.bubble .tap{position:absolute;bottom:4px;left:12px;font-size:13px;color:var(--orange-d);animation:bob 1s infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+.dock{padding:12px 14px calc(env(safe-area-inset-bottom) + 14px);background:var(--card);border-top:3px solid #f1dcb8;min-height:132px;display:flex;flex-direction:column;gap:10px;justify-content:center;z-index:5}
+.choice{width:100%;padding:14px 16px;border-radius:18px;background:#fff;border:3px solid var(--ink);border-bottom-width:6px;font-size:17px;font-weight:700;text-align:right;line-height:1.5;animation:pop .4s both}
+.choice:nth-child(2){animation-delay:.12s}
+.choice:active{transform:translateY(3px);border-bottom-width:3px}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.95)}}
+.btn{padding:14px 18px;border-radius:18px;background:var(--orange);color:#fff;font-size:18px;font-weight:900;border-bottom:6px solid var(--orange-d);text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.btn:active{transform:translateY(3px);border-bottom-width:3px}
+.btn.alt{background:#ffe3b8;color:var(--ink);border-color:#e8b878;text-shadow:none}
+.note{text-align:center;font-weight:700;color:#9a7a55;font-size:15px;line-height:1.6}
+.toast{position:absolute;top:84px;left:50%;transform:translate(-50%,-30px) scale(.8);background:#fff;border:3px solid var(--green);border-radius:20px;padding:10px 16px;display:flex;gap:10px;align-items:center;font-weight:700;z-index:9;opacity:0;transition:.35s cubic-bezier(.2,1.4,.4,1);max-width:92%;box-shadow:0 6px 0 var(--shadow)}
+.toast.on{opacity:1;transform:translate(-50%,0) scale(1)}.toast .ic{font-size:30px}.toast small{display:block;color:var(--green);font-size:12px}
+.float{position:absolute;pointer-events:none;font-weight:900;z-index:8;animation:up 1.6s forwards}
+@keyframes up{to{transform:translateY(-90px) scale(1.3);opacity:0}}
+.ov{position:absolute;inset:0;background:rgba(43,27,16,.55);z-index:20;display:none;align-items:flex-end}
+.ov.on{display:flex}.sheet{width:100%;max-height:88%;overflow:auto;background:var(--cream);border-radius:28px 28px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 18px);animation:pop .35s both}
+.sheet h2{margin:0 0 4px;font-size:22px;font-weight:900}.sheet p.sub{margin:0 0 14px;color:#9a7a55;font-weight:700;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mem{background:#fff;border:3px solid #f1dcb8;border-radius:18px;padding:10px;text-align:center;font-weight:700;font-size:14px;line-height:1.5}
+.mem .e{font-size:34px;display:block}.mem.lock{opacity:.45;border-style:dashed}.mem small{display:block;color:#9a7a55;font-size:11px}
+.trait{display:flex;align-items:center;gap:8px;margin:6px 0;font-weight:700;font-size:14px}.trait span{width:60px}.trait .bar{flex:1;height:10px}.trait .bar i{background:var(--green)}
+.full{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:linear-gradient(#ffd9a0,#fff6e6)}
+.full.on{display:flex}.full h1{margin:0;font-size:28px;font-weight:900}
+.full .pv{width:210px;height:210px}.full .pv svg{width:100%;height:100%}
+.swatches{display:flex;gap:12px}.sw{width:48px;height:48px;border-radius:50%;border:4px solid #fff;box-shadow:0 3px 0 var(--shadow)}.sw.on{border-color:var(--ink);transform:scale(1.15)}
+input.name{font:900 22px Cairo;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--ink);width:70%;background:#fff;color:var(--ink);user-select:text}
+.heart{position:absolute;font-size:26px;pointer-events:none;z-index:8;animation:hup 1.4s forwards}
+@keyframes hup{from{transform:translateY(0) scale(.6);opacity:1}to{transform:translateY(-110px) scale(1.2);opacity:0}}
+.conf{position:absolute;top:-10px;width:10px;height:14px;z-index:40;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+/* dog */
+.dog .tail{transform-origin:222px 262px;animation:wag 1.6s ease-in-out infinite}
+.dog[data-tail=fast] .tail{animation-duration:.45s}.dog[data-tail=frantic] .tail{animation-duration:.22s}
+.dog[data-tail=still] .tail{animation:none}.dog[data-tail=tuck] .tail{animation:none;transform:rotate(38deg)}
+@keyframes wag{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(14deg)}}
+.dog .torso{transform-origin:150px 288px;animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{transform:scaleY(1.018)}}
+.dog .head{transform-origin:150px 176px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.dog[data-head=tilt] .head{transform:rotate(-9deg)}.dog[data-head=low] .head{transform:translateY(8px) rotate(4deg)}
+.dog[data-head=up] .head{transform:translateY(-6px)}.dog[data-head=bounce] .head{animation:bounce .4s ease-in-out infinite}
+.dog[data-head=shake] .head{animation:shake .12s linear infinite}.dog[data-head=nod] .head{animation:nod 3s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateY(-10px)}}@keyframes shake{50%{transform:translateX(2px)}}@keyframes nod{50%{transform:translateY(10px) rotate(3deg)}}
+.dog .earL,.dog .earR{transition:transform .4s}.dog .earL{transform-origin:96px 76px}.dog .earR{transform-origin:204px 76px}
+.dog[data-ears=perk] .earL{transform:rotate(16deg) translateY(-6px)}.dog[data-ears=perk] .earR{transform:rotate(-16deg) translateY(-6px)}
+.dog[data-ears=droop] .earL{transform:rotate(-5deg) translateY(5px)}.dog[data-ears=droop] .earR{transform:rotate(5deg) translateY(5px)}
+.dog[data-ears=back] .earL{transform:rotate(30deg)}.dog[data-ears=back] .earR{transform:rotate(-30deg)}
+.dog .blink{transform-box:fill-box;transform-origin:center;transition:transform .07s}.dog.bl .blink{transform:scaleY(.08)}
+.dog .zz text{animation:zz 2s infinite;font:900 22px Cairo;fill:#6c8cd5}.dog .zz text:nth-child(2){animation-delay:.6s}
+@keyframes zz{0%{opacity:0;transform:translateY(10px)}50%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.dog .tear{animation:tear 1.6s infinite}@keyframes tear{0%{opacity:0;transform:translateY(-6px)}30%{opacity:1}100%{opacity:0;transform:translateY(24px)}}
+.dog.jump{animation:jump .45s}@keyframes jump{40%{transform:translateY(-22px)}}
+.dust circle{animation:dust 9s linear infinite}@keyframes dust{from{transform:translate(0,0)}to{transform:translate(14px,-60px)}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="hud">
+    <div class="who"><b id="dname">ريكس</b><small id="lvname">غريب جديد</small></div>
+    <div class="bondbox"><div class="bondtop"><span>💗 التعلّق</span><span id="streak">🔥 1</span></div><div class="bar"><i id="bond"></i></div></div>
+    <button class="iconbtn" id="bookbtn" aria-label="دفتر الذكريات">📖<em id="memcount">0</em></button>
+  </div>
+  <div class="stage" id="stage">
+    <svg id="room" preserveAspectRatio="xMidYMax slice" viewBox="0 0 360 520"></svg>
+    <div class="bubble" id="bubble"><span id="btext"></span><span class="tap" id="tap" style="display:none">▼</span></div>
+    <div class="dogwrap" id="dogwrap"></div>
+    <div class="toast" id="toast"><span class="ic" id="tic"></span><div><small>اتعلّم حاجة جديدة</small><span id="ttext"></span></div></div>
+  </div>
+  <div class="dock" id="dock"></div>
+
+  <div class="ov" id="bookov"><div class="sheet"><h2>📖 دفتر الذكريات</h2><p class="sub" id="booksub"></p><div id="traits"></div><div class="grid" id="memgrid"></div><button class="btn alt" style="width:100%;margin-top:14px" id="bookclose">رجوع</button></div></div>
+
+  <div class="full" id="onb">
+    <h1>اتعرّف على صاحبك الجديد</h1>
+    <div class="pv" id="pv"></div>
+    <div class="swatches" id="sws"></div>
+    <input class="name" id="nameIn" maxlength="12" value="ريكس" aria-label="اسم الكلب">
+    <button class="btn" id="adopt" style="width:80%">خدّه معاك 🐾</button>
+  </div>
+  <div class="full" id="lvl"><h1 id="lvT">🎉</h1><div class="pv" id="lvPv"></div><div class="note" id="lvS"></div><button class="btn" id="lvOk">كمّل</button></div>
+</div>
+
+<script>
+/* ============ config ============ */
+const API_BASE = "";            // ضع هنا رابط الـ Worker بعد النشر، مثال: https://pet-api.xxx.workers.dev
+const DAILY_SCENES = 3;
+const DEV = /[?&]dev=1/.test(location.search);
+const LEVELS=[{min:0,name:'غريب جديد'},{min:20,name:'بيتعرّف عليك'},{min:55,name:'صاحبك'},{min:110,name:'صاحب القلب'},{min:190,name:'توأم الروح'}];
+const COATS={golden:{c:'#e2a24e',l:'#f7dfb4',p:'#b8742b',e:'#b8742b',ln:'#6b3f17'},chocolate:{c:'#8b5a3c',l:'#e6cfb2',p:'#5a3523',e:'#5a3523',ln:'#2e1a0e'},cream:{c:'#eedfc4',l:'#fff8ea',p:'#cfae7e',e:'#cda877',ln:'#7a5a33'},ash:{c:'#7b8691',l:'#dde1e5',p:'#454d57',e:'#4b535d',ln:'#262b31'}};
+const MOODS={
+ neutral:{eye:'open',mouth:'n',brow:'n',ears:'',tail:'',head:''},
+ happy:{eye:'arc',mouth:'o',brow:'h',ears:'perk',tail:'fast',head:'',blush:.5},
+ excited:{eye:'open',mouth:'o',brow:'h',ears:'perk',tail:'frantic',head:'bounce',big:1},
+ curious:{eye:'open',mouth:'c',brow:'c',ears:'perk',tail:'',head:'tilt'},
+ sad:{eye:'open',mouth:'s',brow:'s',ears:'droop',tail:'still',head:'low',tear:1},
+ scared:{eye:'wide',mouth:'f',brow:'f',ears:'back',tail:'tuck',head:'shake'},
+ sleepy:{eye:'sleepy',mouth:'z',brow:'z',ears:'droop',tail:'still',head:'nod',zz:1},
+ shy:{eye:'open',mouth:'y',brow:'s',ears:'droop',tail:'',head:'low',blush:1},
+ love:{eye:'heart',mouth:'o',brow:'h',ears:'perk',tail:'fast',head:'',blush:1},
+ proud:{eye:'arc',mouth:'y',brow:'h',ears:'perk',tail:'fast',head:'up'}
+};
+const MOUTH={n:'M150 152Q140 160 132 154M150 152Q160 160 168 154',c:'M150 152Q142 158 134 156M150 152Q160 156 166 150',s:'M136 163Q150 150 164 163',f:'M136 160Q143 154 150 160Q157 166 164 160',z:'M140 158Q150 163 160 158',y:'M138 156Q150 166 162 156'};
+const BROW={n:['M107 84Q120 79 133 84','M167 84Q180 79 193 84'],h:['M107 81Q120 72 133 80','M167 80Q180 72 193 81'],s:['M107 90Q120 84 133 76','M167 76Q180 84 193 90'],c:['M107 84Q120 79 133 84','M167 76Q180 66 193 74'],f:['M107 80Q120 70 133 72','M167 72Q180 70 193 80'],z:['M107 88Q120 90 133 88','M167 88Q180 90 193 88']};
+
+/* ============ dog svg ============ */
+function dogSVG(coat){const k=COATS[coat]||COATS.golden;
+const heart=cx=>`M${cx} 113C${cx-16} 100 ${cx-8} 88 ${cx} 98C${cx+8} 88 ${cx+16} 100 ${cx} 113Z`;
+return `<svg class="dog" viewBox="0 0 300 300" data-tail="" data-ears="" data-head="" style="--c:${k.c}">
+<defs><clipPath id="hc"><path d="M78 118C78 66 112 44 150 44C188 44 222 66 222 118C222 160 190 176 150 176C110 176 78 160 78 118Z"/></clipPath></defs>
+<ellipse cx="150" cy="288" rx="92" ry="10" fill="#000" opacity=".16"/>
+<g class="torso">
+<g class="tail"><path d="M222 262C256 258 268 226 258 200" fill="none" stroke="${k.ln}" stroke-width="22" stroke-linecap="round"/><path d="M222 262C256 258 268 226 258 200" fill="none" stroke="${k.c}" stroke-width="16" stroke-linecap="round"/></g>
+<ellipse cx="86" cy="254" rx="29" ry="31" fill="${k.c}" stroke="${k.ln}" stroke-width="3"/><ellipse cx="214" cy="254" rx="29" ry="31" fill="${k.c}" stroke="${k.ln}" stroke-width="3"/>
+<path d="M100 170C70 200 62 250 78 278C100 292 200 292 222 278C238 250 230 200 200 170Z" fill="${k.c}" stroke="${k.ln}" stroke-width="3"/>
+<ellipse cx="150" cy="226" rx="36" ry="52" fill="${k.l}"/>
+<rect x="111" y="226" width="27" height="58" rx="13" fill="${k.c}" stroke="${k.ln}" stroke-width="3"/><rect x="162" y="226" width="27" height="58" rx="13" fill="${k.c}" stroke="${k.ln}" stroke-width="3"/>
+<ellipse cx="124" cy="284" rx="19" ry="10" fill="${k.l}" stroke="${k.ln}" stroke-width="3"/><ellipse cx="176" cy="284" rx="19" ry="10" fill="${k.l}" stroke="${k.ln}" stroke-width="3"/>
+<path d="M118 280v6M130 280v6M170 280v6M182 280v6" stroke="${k.ln}" stroke-width="2" stroke-linecap="round"/>
+<path d="M106 176Q150 196 194 176L192 189Q150 210 108 189Z" fill="#e5484d" stroke="#8c1d22" stroke-width="2.5"/><circle cx="150" cy="203" r="9" fill="#ffcf4d" stroke="#a87810" stroke-width="2.5"/><path d="M146 203h8" stroke="#a87810" stroke-width="2" stroke-linecap="round"/>
+</g>
+<g class="head" id="hd">
+<path d="M78 118C78 66 112 44 150 44C188 44 222 66 222 118C222 160 190 176 150 176C110 176 78 160 78 118Z" fill="${k.c}" stroke="${k.ln}" stroke-width="3"/>
+<g clip-path="url(#hc)"><ellipse cx="184" cy="98" rx="30" ry="32" fill="${k.p}"/><path d="M146 44h8v60h-8z" fill="${k.l}" opacity=".7"/></g>
+<ellipse cx="150" cy="146" rx="39" ry="29" fill="${k.l}" stroke="${k.ln}" stroke-width="2"/>
+<circle class="blushc" cx="98" cy="140" r="11" fill="#ff7f9d" opacity="0"/><circle class="blushc" cx="202" cy="140" r="11" fill="#ff7f9d" opacity="0"/>
+<g class="earL"><path d="M92 70C62 66 46 96 50 134C52 156 74 160 86 140C96 124 100 96 100 80Z" fill="${k.e}" stroke="${k.ln}" stroke-width="3"/></g>
+<g class="earR"><path d="M208 70C238 66 254 96 250 134C248 156 226 160 214 140C204 124 200 96 200 80Z" fill="${k.e}" stroke="${k.ln}" stroke-width="3"/></g>
+<path id="bL" fill="none" stroke="${k.ln}" stroke-width="4" stroke-linecap="round" opacity=".75"/><path id="bR" fill="none" stroke="${k.ln}" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+<g id="eyes">
+<g data-k="open"><g class="look"><g class="blink"><ellipse cx="120" cy="104" rx="11" ry="13" fill="#2b1d14"/><circle cx="116" cy="99" r="4.2" fill="#fff"/><circle cx="124" cy="109" r="2" fill="#fff"/></g><g class="blink"><ellipse cx="180" cy="104" rx="11" ry="13" fill="#2b1d14"/><circle cx="176" cy="99" r="4.2" fill="#fff"/><circle cx="184" cy="109" r="2" fill="#fff"/></g></g></g>
+<g data-k="wide"><circle cx="120" cy="104" r="17" fill="#fff" stroke="#2b1d14" stroke-width="2"/><circle cx="180" cy="104" r="17" fill="#fff" stroke="#2b1d14" stroke-width="2"/><circle cx="120" cy="106" r="7" fill="#2b1d14"/><circle cx="180" cy="106" r="7" fill="#2b1d14"/></g>
+<g data-k="arc" fill="none" stroke="#2b1d14" stroke-width="5" stroke-linecap="round"><path d="M107 110Q120 92 133 110"/><path d="M167 110Q180 92 193 110"/></g>
+<g data-k="sleepy" fill="none" stroke="#2b1d14" stroke-width="5" stroke-linecap="round"><path d="M107 104Q120 114 133 104"/><path d="M167 104Q180 114 193 104"/></g>
+<g data-k="heart" fill="#ff5f86"><path d="${heart(120)}"/><path d="${heart(180)}"/></g>
+</g>
+<path d="M138 128C138 119 162 119 162 128C162 137 154 143 150 143C146 143 138 137 138 128Z" fill="#2b1d14"/><ellipse cx="146" cy="125" rx="4" ry="2" fill="#fff" opacity=".6"/><path d="M150 143v9" stroke="#2b1d14" stroke-width="2.5" stroke-linecap="round"/>
+<path id="mth" fill="none" stroke="#2b1d14" stroke-width="3" stroke-linecap="round"/>
+<g id="mopen"><path d="M130 151Q150 155 170 151Q168 184 150 184Q132 184 130 151Z" fill="#3a1f1a" stroke="#2b1d14" stroke-width="2.5"/><ellipse cx="150" cy="177" rx="13" ry="8" fill="#f27a90"/></g>
+<ellipse class="tear" id="tear" cx="112" cy="124" rx="4" ry="6" fill="#7cc4ff" style="display:none"/>
+</g>
+<g class="zz" id="zz" style="display:none"><text x="214" y="60">z</text><text x="232" y="42">Z</text></g>
+</svg>`}
+const Dog={el:null,mood:'neutral',
+ mount(box,coat){box.innerHTML=dogSVG(coat);this.el=box.querySelector('svg');this.set('neutral');
+  if(!box._bl){box._bl=1;const loop=()=>{if(this.el&&this.el.isConnected&&MOODS[this.mood].eye==='open'){this.el.classList.add('bl');setTimeout(()=>this.el&&this.el.classList.remove('bl'),120)}setTimeout(loop,2200+Math.random()*2600)};loop()}},
+ set(m){const d=MOODS[m]||MOODS.neutral,s=this.el;if(!s)return;this.mood=m in MOODS?m:'neutral';
+  s.dataset.tail=d.tail;s.dataset.ears=d.ears;s.dataset.head=d.head;
+  s.querySelectorAll('#eyes>g').forEach(g=>g.style.display=g.dataset.k===d.eye?'':'none');
+  s.querySelector('#eyes').style.transform=d.big?'scale(1.08)':'';s.querySelector('#eyes').style.transformOrigin='150px 104px';
+  const [a,b]=BROW[d.brow];s.querySelector('#bL').setAttribute('d',a);s.querySelector('#bR').setAttribute('d',b);
+  const op=d.mouth==='o';s.querySelector('#mopen').style.display=op?'':'none';s.querySelector('#mth').setAttribute('d',op?'':MOUTH[d.mouth]);
+  s.querySelectorAll('.blushc').forEach(c=>c.setAttribute('opacity',d.blush||0));
+  s.querySelector('#tear').style.display=d.tear?'':'none';s.querySelector('#zz').style.display=d.zz?'':'none'},
+ look(x,y){const e=this.el&&this.el.querySelector('.look');if(!e)return;const r=this.el.getBoundingClientRect(),dx=(x-(r.left+r.width/2))/r.width,dy=(y-(r.top+r.height*.35))/r.height;e.style.transform=`translate(${Math.max(-1,Math.min(1,dx*3))*4}px,${Math.max(-1,Math.min(1,dy*3))*3}px)`},
+ jump(){this.el.classList.remove('jump');void this.el.getBoundingClientRect();this.el.classList.add('jump')}};
+
+/* ============ room ============ */
+function tod(d=new Date()){const h=d.getHours();return h>=5&&h<12?'morning':h<17?'afternoon':h<21?'evening':'night'}
+function buildRoom(t){
+ const sky={morning:['#9fd8ff','#e6f6ff'],afternoon:['#6cc0ff','#bfe6ff'],evening:['#ff9a5c','#ffd29a'],night:['#10173a','#2a3a7a']}[t];
+ const wall={morning:'#ffe9c7',afternoon:'#ffe3b5',evening:'#f9c99a',night:'#8f7bb0'}[t];
+ const floor={morning:'#d9a066',afternoon:'#d19558',evening:'#c0814a',night:'#6d5470'}[t];
+ const night=t==='night';
+ let stars='';if(night)for(let i=0;i<14;i++)stars+=`<circle cx="${50+Math.random()*100}" cy="${80+Math.random()*60}" r="${.8+Math.random()*1.2}" fill="#fff"/>`;
+ let dust='';for(let i=0;i<9;i++)dust+=`<circle cx="${30+Math.random()*300}" cy="${200+Math.random()*180}" r="1.6" fill="#fff" opacity=".6" style="animation-delay:${-Math.random()*9}s"/>`;
+ document.getElementById('room').innerHTML=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><radialGradient id="lg"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".8"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>
+<rect width="360" height="520" fill="${wall}"/>${[...Array(15)].map((_,i)=>`<rect x="${i*24+12}" width="12" height="372" fill="#000" opacity=".035"/>`).join('')}
+<rect y="300" width="360" height="72" fill="#000" opacity=".07"/><rect y="298" width="360" height="4" fill="#fff" opacity=".35"/>
+<rect y="366" width="360" height="8" fill="#fff" opacity=".6"/>
+<rect y="372" width="360" height="148" fill="${floor}"/>${[400,432,466,502].map(y=>`<rect y="${y}" width="360" height="3" fill="#000" opacity=".1"/>`).join('')}
+<ellipse cx="180" cy="452" rx="158" ry="36" fill="#d96a6a"/><ellipse cx="180" cy="452" rx="138" ry="28" fill="#f4b8a0"/><ellipse cx="180" cy="452" rx="112" ry="21" fill="#d96a6a" opacity=".5"/>
+<rect x="38" y="66" width="130" height="146" rx="10" fill="#fff" stroke="#8b5a2b" stroke-width="7"/><rect x="45" y="73" width="116" height="132" rx="4" fill="url(#sk)"/>
+${night?`<circle cx="130" cy="108" r="16" fill="#fff6c8"/><circle cx="138" cy="102" r="14" fill="#1a2250"/>${stars}`:t==='evening'?`<circle cx="103" cy="190" r="24" fill="#ffefb0"/>`:`<circle cx="130" cy="106" r="17" fill="#fff7b0"/><ellipse cx="80" cy="130" rx="22" ry="8" fill="#fff" opacity=".9"/><ellipse cx="94" cy="124" rx="14" ry="8" fill="#fff" opacity=".9"/>`}
+<path d="M103 73v132M45 139h116" stroke="#8b5a2b" stroke-width="5"/><rect x="30" y="208" width="146" height="9" rx="3" fill="#8b5a2b"/>
+<path d="M30 60Q58 70 50 140Q46 190 32 200Z" fill="#e87b6b" opacity=".92"/><path d="M176 60Q148 70 156 140Q160 190 174 200Z" fill="#e87b6b" opacity=".92"/>
+${night?'':`<path d="M45 205L160 205L250 372L90 372Z" fill="#fff6c8" opacity=".2"/>`}
+<rect x="214" y="70" width="46" height="56" rx="4" fill="#fff" stroke="#8b5a2b" stroke-width="5"/><circle cx="237" cy="94" r="14" fill="#ffb86b"/><path d="M220 118Q237 100 254 118Z" fill="#6bbf7a"/>
+<rect x="276" y="86" width="52" height="40" rx="4" fill="#fff" stroke="#8b5a2b" stroke-width="5"/><path d="M282 118l16-18 12 12 8-8 8 14z" fill="#7db7e8"/>
+<rect x="206" y="176" width="130" height="8" rx="3" fill="#8b5a2b"/><rect x="222" y="150" width="9" height="26" fill="#e87b6b"/><rect x="232" y="146" width="9" height="30" fill="#5c9ee8"/><rect x="242" y="152" width="9" height="24" fill="#ffd05a"/>
+<path d="M290 176h30l-4 -22h-22z" fill="#c9784a"/><path d="M305 154Q288 130 296 114Q306 130 305 154ZM305 154Q322 134 316 116Q304 132 305 154Z" fill="#4faa68"/>
+<rect x="326" y="250" width="6" height="118" fill="#6b4a2b"/><path d="M308 252h42l-8-34h-26z" fill="#ffe3a0" stroke="#6b4a2b" stroke-width="3"/>
+${night||t==='evening'?`<circle cx="329" cy="240" r="90" fill="url(#lg)"/>`:''}
+<g class="dust" fill="#fff">${dust}</g>
+<circle cx="52" cy="418" r="13" fill="#ff7a7a" stroke="#a83a3a" stroke-width="3"/><path d="M42 414q10 8 20 0" stroke="#fff" stroke-width="3" fill="none"/>
+<path d="M300 430h40" stroke="#fff3d0" stroke-width="12" stroke-linecap="round"/><circle cx="298" cy="430" r="7" fill="#fff3d0"/><circle cx="342" cy="430" r="7" fill="#fff3d0"/>
+${night?'<rect width="360" height="520" fill="#1a1450" opacity=".28"/>':t==='evening'?'<rect width="360" height="520" fill="#ff7a30" opacity=".1"/>':''}`}
+
+/* ============ engine ============ */
+const $=id=>document.getElementById(id);
+const KEY='alif_v1';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const today=()=>new Date().toLocaleDateString('en-CA');
+let S=null,BUNDLE={scenes:[],greetings:[]},TG=window.Telegram&&Telegram.WebApp,USER='صاحبي';
+const defState=()=>({v:1,name:'ريكس',coat:'golden',bond:0,mem:{},seen:{},traits:{},day:today(),count:0,pets:0,visit:0,streakDay:'',streak:0,first:Date.now(),upd:0});
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+let saveT;function save(){S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(push,1500)}
+async function api(m,b){if(!API_BASE||!TG||!TG.initData)return null;try{const r=await fetch(API_BASE+'/api/state',{method:m,headers:{'content-type':'application/json','x-init-data':TG.initData},body:b?JSON.stringify(b):undefined});return r.ok?await r.json():null}catch(e){return null}}
+function push(){api('PUT',{state:S,tz:-new Date().getTimezoneOffset(),name:USER})}
+function level(b){let i=0;LEVELS.forEach((l,k)=>{if(b>=l.min)i=k});const a=LEVELS[i],n=LEVELS[i+1];return{i,name:a.name,pct:n?(b-a.min)/(n.min-a.min)*100:100}}
+const T=s=>String(s).replace(/\{user\}/g,USER).replace(/\{name\}/g,S.name);
+const norm=(arr,m)=>arr.map(l=>typeof l==='string'?{text:l,mood:m}:{mood:m,...l});
+function ok(w,hrsAway){w=w||{};const L=level(S.bond).i,t=tod();
+ if(w.minLevel&&L<w.minLevel)return false;if(w.timeOfDay&&!w.timeOfDay.includes(t))return false;
+ if(w.hasMemory&&!w.hasMemory.every(k=>S.mem[k]))return false;if(w.hasAny&&!w.hasAny.some(k=>S.mem[k]))return false;
+ if(w.notMemory&&w.notMemory.some(k=>S.mem[k]))return false;
+ if(w.awayHoursMin!=null&&hrsAway<w.awayHoursMin)return false;return true}
+const wpick=a=>{const t=a.reduce((s,x)=>s+x.w,0);let r=Math.random()*t;for(const x of a){if((r-=x.w)<=0)return x.o}return a[0]&&a[0].o};
+function pickScene(){if(!Object.keys(S.seen).length){const f=BUNDLE.scenes.find(s=>s.first);if(f)return f}
+ const c=BUNDLE.scenes.filter(s=>!s.first&&!S.seen[s.id]&&ok(s.when,0)).map(s=>{const w=s.when||{};let x=s.weight||1;if(w.hasMemory||w.hasAny)x*=2.5;if(w.timeOfDay)x*=1.8;return{o:s,w:x}});return c.length?wpick(c):null}
+function pickGreeting(away){const c=BUNDLE.greetings.filter(g=>ok(g.when,away)).map(g=>{const w=g.when||{};return{o:g,w:(w.hasMemory?3:1)*(w.awayHoursMin?(w.awayHoursMin>=48?6:3):1)}});return c.length?wpick(c):null}
+const left=()=>DEV?99:Math.max(0,DAILY_SCENES-S.count);
+
+/* ============ ui ============ */
+let curLines=null,advance=null;
+function hud(){const l=level(S.bond);$('dname').textContent=S.name;$('lvname').textContent=l.name;$('bond').style.width=l.pct+'%';$('streak').textContent='🔥 '+S.streak;
+ const n=Object.keys(S.mem).length;$('memcount').textContent=n;$('memcount').style.display=n?'':'none'}
+function haptic(t){try{TG&&TG.HapticFeedback&&(t==='ok'?TG.HapticFeedback.notificationOccurred('success'):TG.HapticFeedback.impactOccurred('light'))}catch(e){}}
+async function say(line){Dog.set(line.mood||'neutral');const b=$('bubble'),t=$('btext');$('tap').style.display='none';b.classList.add('on');t.textContent='';
+ const txt=T(line.text);let skip=false;const h=()=>skip=true;b.addEventListener('pointerdown',h,{once:true});
+ for(const ch of txt){if(skip){t.textContent=txt;break}t.textContent+=ch;await sleep(/[،.!؟?…]/.test(ch)?110:28)}
+ b.removeEventListener('pointerdown',h);haptic()}
+function waitTap(){return new Promise(res=>{$('tap').style.display='';const f=()=>{$('tap').style.display='none';res()};$('bubble').addEventListener('pointerdown',f,{once:true});$('dock').innerHTML='<div class="note">اضغط على الكلام عشان تكمّل</div>';advance=f})}
+async function run(lines){for(let i=0;i<lines.length;i++){await say(lines[i]);if(i<lines.length-1)await waitTap()}}
+function floatText(txt,color){const e=document.createElement('div');e.className='float';e.textContent=txt;e.style.cssText=`left:${40+Math.random()*20}%;top:30%;color:${color};font-size:22px`;$('stage').appendChild(e);setTimeout(()=>e.remove(),1700)}
+async function toast(ic,t){$('tic').textContent=ic;$('ttext').textContent=t;$('toast').classList.add('on');haptic('ok');await sleep(2300);$('toast').classList.remove('on');await sleep(350)}
+function confetti(){for(let i=0;i<40;i++){const e=document.createElement('i');e.className='conf';e.style.cssText=`left:${Math.random()*100}%;background:hsl(${Math.random()*360},90%,62%);animation-delay:${Math.random()*.6}s`;$('app').appendChild(e);setTimeout(()=>e.remove(),3200)}}
+function hearts(n=5){const r=$('dogwrap').getBoundingClientRect(),s=$('stage').getBoundingClientRect();for(let i=0;i<n;i++){const e=document.createElement('div');e.className='heart';e.textContent=['💗','💛','🧡','💖'][i%4];e.style.left=(r.left-s.left+r.width*(.3+Math.random()*.4))+'px';e.style.top=(r.top-s.top+r.height*.1)+'px';e.style.animationDelay=i*.12+'s';$('stage').appendChild(e);setTimeout(()=>e.remove(),1800)}}
+
+async function playScene(sc){S.seen[sc.id]=Date.now();S.count++;save();$('dock').innerHTML='';
+ await run(norm(sc.lines,sc.mood||'neutral'));
+ const dock=$('dock');dock.innerHTML='';
+ const ch=await new Promise(res=>{sc.choices.forEach(c=>{const b=document.createElement('button');b.className='choice';b.textContent=T(c.text);b.onclick=()=>{haptic();res(c)};dock.appendChild(b)})});
+ dock.innerHTML='';const before=level(S.bond).i;
+ await sleep(250);await run(norm(ch.reply,ch.mood||'neutral'));
+ const gain=ch.bond||0;S.bond+=gain;Object.entries(ch.traits||{}).forEach(([k,v])=>S.traits[k]=(S.traits[k]||0)+v);
+ const learn=ch.learn?[].concat(ch.learn):[];learn.forEach(l=>{if(!S.mem[l.id])S.mem[l.id]={icon:l.icon,label:l.label,ts:Date.now()}});
+ save();floatText('+'+gain+' 💗','#ff6f91');hud();
+ for(const l of learn){await toast(l.icon,l.label)}
+ const after=level(S.bond).i;if(after>before)await levelUp(after);
+ await sleep(500);idle()}
+async function levelUp(i){const el=$('lvl');Dog.mount($('lvPv'),S.coat);Dog.set('love');$('lvT').textContent='🎉 '+LEVELS[i].name;$('lvS').textContent=S.name+' بقى بيثق فيك أكتر. اتفتحت حوارات جديدة بينكم.';el.classList.add('on');confetti();haptic('ok');
+ await new Promise(r=>$('lvOk').onclick=r);el.classList.remove('on');Dog.mount($('dogwrap'),S.coat);bindDog()}
+function nextTalk(){const d=new Date();d.setHours(24,0,0,0);const h=Math.ceil((d-Date.now())/36e5);return h}
+function idle(){Dog.set(['happy','neutral','curious'][Math.floor(Math.random()*3)]);const dock=$('dock');dock.innerHTML='';
+ const l=left(),sc=l>0?pickScene():null;
+ if(sc){const b=document.createElement('button');b.className='btn';b.textContent=S.name+' عنده كلام معاك 💬';b.onclick=()=>playScene(sc);dock.appendChild(b);if(!DEV){const n=document.createElement('div');n.className='note';n.textContent='باقي '+l+' حوار النهاردة';dock.appendChild(n)}}
+ else{const n=document.createElement('div');n.className='note';n.innerHTML=l>0?S.name+' خلّص الكلام اللي عنده دلوقتي.<br>هيفكّر في حاجات جديدة.':S.name+' اتكلّم كتير النهاردة وتعب 😴<br>تعالى بعد '+nextTalk()+' ساعة.';dock.appendChild(n);
+  const p=document.createElement('button');p.className='btn alt';p.textContent='دلّعه 🤚 (اضغط على راسه)';p.onclick=()=>pet();dock.appendChild(p)}
+ $('bubble').classList.remove('on')}
+function pet(){if(S.pets<5){S.pets++;S.bond+=1;save();hud();floatText('+1 💗','#ff6f91')}Dog.set('love');Dog.jump();hearts(5);haptic();setTimeout(()=>{if(Dog.mood==='love')Dog.set('happy')},1800)}
+function bindDog(){const w=$('dogwrap');w.onclick=e=>{const r=w.getBoundingClientRect();if(e.clientY-r.top<r.height*.6)pet();else{Dog.jump();hearts(1)}}}
+document.addEventListener('pointermove',e=>Dog.look(e.clientX,e.clientY));
+
+function book(){const all=new Set();BUNDLE.scenes.forEach(s=>s.choices.forEach(c=>[].concat(c.learn||[]).forEach(l=>all.add(l.id))));
+ const mine=Object.entries(S.mem).sort((a,b)=>b[1].ts-a[1].ts);$('booksub').textContent=S.name+' اتعلّم '+mine.length+' حاجة من '+Math.max(all.size,mine.length)+' ممكنة';
+ const tr={brave:'شجاعة',playful:'مرح',affection:'حنيّة',curious:'فضول'};$('traits').innerHTML=Object.entries(tr).map(([k,v])=>`<div class="trait"><span>${v}</span><div class="bar"><i style="width:${Math.min(100,(S.traits[k]||0)*20)}%"></i></div></div>`).join('')+'<br>';
+ $('memgrid').innerHTML=mine.map(([k,m])=>`<div class="mem"><span class="e">${m.icon}</span>${m.label}<small>${new Date(m.ts).toLocaleDateString('ar-EG')}</small></div>`).join('')+Array(Math.max(0,Math.min(4,all.size-mine.length))).fill('<div class="mem lock"><span class="e">❓</span>لسه متعرفش</div>').join('');$('bookov').classList.add('on')}
+$('bookbtn').onclick=book;$('bookclose').onclick=()=>$('bookov').classList.remove('on');
+
+async function greet(){const away=S.visit?(Date.now()-S.visit)/36e5:0;S.visit=Date.now();
+ const d=today();if(S.day!==d){S.day=d;S.count=0;S.pets=0}
+ if(S.streakDay!==d){const y=new Date(Date.now()-864e5).toLocaleDateString('en-CA');S.streak=S.streakDay===y?S.streak+1:1;S.streakDay=d}save();hud();
+ const g=pickGreeting(away);if(g){await run(norm(g.lines,g.mood||'neutral'));await sleep(900)}idle()}
+
+async function begin(){hud();Dog.mount($('dogwrap'),S.coat);bindDog();
+ if(!Object.keys(S.seen).length){Dog.set('shy');$('dock').innerHTML='';const sc=pickScene();S.visit=Date.now();S.day=today();S.streak=1;S.streakDay=today();if(sc){await sleep(500);playScene(sc)}else idle()}
+ else greet()}
+function onboarding(){let coat='golden';const pv=()=>{Dog.mount($('pv'),coat)};
+ $('sws').innerHTML=Object.entries(COATS).map(([k,v])=>`<button class="sw ${k===coat?'on':''}" data-k="${k}" style="background:${v.c}" aria-label="${k}"></button>`).join('');
+ $('sws').onclick=e=>{const k=e.target.dataset.k;if(!k)return;coat=k;[...$('sws').children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));pv();Dog.set('happy')};
+ pv();Dog.set('happy');$('onb').classList.add('on');
+ $('adopt').onclick=()=>{S.coat=coat;S.name=($('nameIn').value||'ريكس').trim();S.first=Date.now();save();$('onb').classList.remove('on');begin()}}
+
+(async function init(){
+ if(TG){TG.ready();TG.expand();try{TG.setHeaderColor('#fffaf0');TG.setBackgroundColor('#fff6e6');TG.disableVerticalSwipes&&TG.disableVerticalSwipes()}catch(e){}const u=TG.initDataUnsafe&&TG.initDataUnsafe.user;if(u&&u.first_name)USER=u.first_name}
+ buildRoom(tod());
+ try{const m=await (await fetch('data/manifest.json')).json();for(const f of m){const d=await (await fetch('data/'+f)).json();if(f.startsWith('greet'))BUNDLE.greetings.push(...d);else BUNDLE.scenes.push(...d)}}catch(e){console.error(e)}
+ S=load();const remote=await api('GET');if(remote&&remote.state&&(!S||(remote.state.upd||0)>(S.upd||0)))S=remote.state;
+ if(!S){S=defState();onboarding()}else begin()})();
+</script>
+</body>
+</html>
