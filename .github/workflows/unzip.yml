@@ -1,0 +1,25 @@
+name: unzip
+on:
+  push:
+    paths: ['*.zip']
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip
+        run: |
+          shopt -s nullglob
+          mkdir .tmp_unzip
+          for z in *.zip; do unzip -oq "$z" -d .tmp_unzip; rm "$z"; done
+          if [ "$(ls -A .tmp_unzip | wc -l)" -eq 1 ] && [ -d ".tmp_unzip/$(ls .tmp_unzip)" ]; then cp -a .tmp_unzip/*/. .; else cp -a .tmp_unzip/. .; fi
+          rm -rf .tmp_unzip
+      - name: Commit
+        run: |
+          git config user.name "unzip-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "unzip uploaded archive"
+          git push
