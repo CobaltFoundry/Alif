@@ -47,7 +47,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .ov{position:absolute;inset:0;background:rgba(43,27,16,.55);z-index:20;display:none;align-items:flex-end}
 .ov.on{display:flex}.sheet{width:100%;max-height:88%;overflow:auto;background:var(--cream);border-radius:28px 28px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 18px);animation:pop .35s both}
 .sheet h2{margin:0 0 4px;font-size:22px;font-weight:900}.sheet p.sub{margin:0 0 14px;color:#9a7a55;font-weight:700;font-size:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet h3{margin:16px 0 8px;font-size:16px;font-weight:900}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mem{background:#fff;border:3px solid #f1dcb8;border-radius:18px;padding:10px;text-align:center;font-weight:700;font-size:14px;line-height:1.5}
 .mem .e{font-size:34px;display:block}.mem.lock{opacity:.45;border-style:dashed}.mem small{display:block;color:#9a7a55;font-size:11px}
 .trait{display:flex;align-items:center;gap:8px;margin:6px 0;font-weight:700;font-size:14px}.trait span{width:60px}.trait .bar{flex:1;height:10px}.trait .bar i{background:var(--green)}
@@ -89,6 +89,7 @@ input.name{font:900 22px Cairo;text-align:center;padding:10px;border-radius:16px
   <div class="hud">
     <div class="who"><b id="dname">ريكس</b><small id="lvname">غريب جديد</small></div>
     <div class="bondbox"><div class="bondtop"><span>💗 التعلّق</span><span id="streak">🔥 1</span></div><div class="bar"><i id="bond"></i></div></div>
+    <button class="iconbtn" id="admbtn" style="display:none" aria-label="لوحة الأدمن">⚙️</button>
     <button class="iconbtn" id="bookbtn" aria-label="دفتر الذكريات">📖<em id="memcount">0</em></button>
   </div>
   <div class="stage" id="stage">
@@ -100,6 +101,8 @@ input.name{font:900 22px Cairo;text-align:center;padding:10px;border-radius:16px
   <div class="dock" id="dock"></div>
 
   <div class="ov" id="bookov"><div class="sheet"><h2>📖 دفتر الذكريات</h2><p class="sub" id="booksub"></p><div id="traits"></div><div class="grid" id="memgrid"></div><button class="btn alt" style="width:100%;margin-top:14px" id="bookclose">رجوع</button></div></div>
+
+  <div class="ov" id="admov"><div class="sheet"><h2>⚙️ لوحة الأدمن</h2><p class="sub">ظاهرة ليك إنت بس</p><div id="admbody"></div><button class="btn alt" style="width:100%;margin-top:14px" id="admclose">رجوع</button></div></div>
 
   <div class="full" id="onb">
     <h1>اتعرّف على صاحبك الجديد</h1>
@@ -113,11 +116,12 @@ input.name{font:900 22px Cairo;text-align:center;padding:10px;border-radius:16px
 
 <script>
 /* ============ config ============ */
-        // ضع هنا رابط الـ Worker بعد النشر، مثال: 
-https://pet-api.xxx.workers.dev
-window.onerror=function(m,s,l){document.body.insertAdjacentHTML('beforeend','<pre style="position:fixed;top:0;left:0;right:0;z-index:99;background:#fff;color:red;font-size:12px;padding:8px">'+m+' سطر '+l+'</pre>')}
-const API_BASE = "https://alif-api.watchit7.workers.dev";
+const API_BASE = "https://alif-api.watchit7.workers.dev";            // ضع هنا رابط الـ Worker بعد النشر، مثال: https://pet-api.xxx.workers.dev
 const DAILY_SCENES = 3;
+/* إعلانات Monetag (مكافأة اختيارية فقط). املأ القيم من لوحة Monetag: src و zone واسم الدالة fn (مثال: show_1234567) */
+const ADS = {src:"//libtl.com/sdk.js", zone:"12474888", fn:"show_12474888"};
+const MAX_EXTRA = 2;                       // أقصى عدد حوارات إضافية في اليوم مقابل الإعلانات
+const ADSIM = /[?&]adtest=1/.test(location.search);
 const DEV = /[?&]dev=1/.test(location.search);
 const LEVELS=[{min:0,name:'غريب جديد'},{min:20,name:'بيتعرّف عليك'},{min:55,name:'صاحبك'},{min:110,name:'صاحب القلب'},{min:190,name:'توأم الروح'}];
 const COATS={golden:{c:'#e2a24e',l:'#f7dfb4',p:'#b8742b',e:'#b8742b',ln:'#6b3f17'},chocolate:{c:'#8b5a3c',l:'#e6cfb2',p:'#5a3523',e:'#5a3523',ln:'#2e1a0e'},cream:{c:'#eedfc4',l:'#fff8ea',p:'#cfae7e',e:'#cda877',ln:'#7a5a33'},ash:{c:'#7b8691',l:'#dde1e5',p:'#454d57',e:'#4b535d',ln:'#262b31'}};
@@ -228,7 +232,7 @@ let S=null,BUNDLE={scenes:[],greetings:[]},TG=window.Telegram&&Telegram.WebApp,U
 const defState=()=>({v:1,name:'ريكس',coat:'golden',bond:0,mem:{},seen:{},traits:{},day:today(),count:0,pets:0,visit:0,streakDay:'',streak:0,first:Date.now(),upd:0});
 function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
 let saveT;function save(){S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(push,1500)}
-async function api(m,b){if(!API_BASE||!TG||!TG.initData)return null;try{const r=await fetch(API_BASE+'/api/state',{method:m,headers:{'content-type':'application/json','x-init-data':TG.initData},body:b?JSON.stringify(b):undefined});return r.ok?await r.json():null}catch(e){return null}}
+async function api(m,b,path){if(!API_BASE||!TG||!TG.initData)return null;try{const r=await fetch(API_BASE+(path||'/api/state'),{method:m,headers:{'content-type':'application/json','x-init-data':TG.initData},body:b?JSON.stringify(b):undefined});return r.ok?await r.json():null}catch(e){return null}}
 function push(){api('PUT',{state:S,tz:-new Date().getTimezoneOffset(),name:USER})}
 function level(b){let i=0;LEVELS.forEach((l,k)=>{if(b>=l.min)i=k});const a=LEVELS[i],n=LEVELS[i+1];return{i,name:a.name,pct:n?(b-a.min)/(n.min-a.min)*100:100}}
 const T=s=>String(s).replace(/\{user\}/g,USER).replace(/\{name\}/g,S.name);
@@ -242,7 +246,7 @@ const wpick=a=>{const t=a.reduce((s,x)=>s+x.w,0);let r=Math.random()*t;for(const
 function pickScene(){if(!Object.keys(S.seen).length){const f=BUNDLE.scenes.find(s=>s.first);if(f)return f}
  const c=BUNDLE.scenes.filter(s=>!s.first&&!S.seen[s.id]&&ok(s.when,0)).map(s=>{const w=s.when||{};let x=s.weight||1;if(w.hasMemory||w.hasAny)x*=2.5;if(w.timeOfDay)x*=1.8;return{o:s,w:x}});return c.length?wpick(c):null}
 function pickGreeting(away){const c=BUNDLE.greetings.filter(g=>ok(g.when,away)).map(g=>{const w=g.when||{};return{o:g,w:(w.hasMemory?3:1)*(w.awayHoursMin?(w.awayHoursMin>=48?6:3):1)}});return c.length?wpick(c):null}
-const left=()=>DEV?99:Math.max(0,DAILY_SCENES-S.count);
+const left=()=>DEV?99:Math.max(0,DAILY_SCENES+(S.extra||0)-S.count);
 
 /* ============ ui ============ */
 let curLines=null,advance=null;
@@ -279,8 +283,36 @@ function idle(){Dog.set(['happy','neutral','curious'][Math.floor(Math.random()*3
  const l=left(),sc=l>0?pickScene():null;
  if(sc){const b=document.createElement('button');b.className='btn';b.textContent=S.name+' عنده كلام معاك 💬';b.onclick=()=>playScene(sc);dock.appendChild(b);if(!DEV){const n=document.createElement('div');n.className='note';n.textContent='باقي '+l+' حوار النهاردة';dock.appendChild(n)}}
  else{const n=document.createElement('div');n.className='note';n.innerHTML=l>0?S.name+' خلّص الكلام اللي عنده دلوقتي.<br>هيفكّر في حاجات جديدة.':S.name+' اتكلّم كتير النهاردة وتعب 😴<br>تعالى بعد '+nextTalk()+' ساعة.';dock.appendChild(n);
-  const p=document.createElement('button');p.className='btn alt';p.textContent='دلّعه 🤚 (اضغط على راسه)';p.onclick=()=>pet();dock.appendChild(p)}
+  const p=document.createElement('button');p.className='btn alt';p.textContent='دلّعه 🤚 (اضغط على راسه)';p.onclick=()=>pet();dock.appendChild(p);if(l<=0)adBtn(dock)}
  $('bubble').classList.remove('on')}
+let adReady=false;
+function initAds(){if(!ADS.src||!ADS.zone||!ADS.fn)return;const e=document.createElement('script');e.src=ADS.src;e.dataset.zone=ADS.zone;e.dataset.sdk=ADS.fn;e.onload=()=>{adReady=typeof window[ADS.fn]==='function'};document.head.appendChild(e)}
+async function showAd(){if(ADSIM){await sleep(900);return{ok:true}}if(!adReady)return{ok:false};
+ const u=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user,server=!!(u&&TG.initData&&API_BASE);
+ const ymid=(server?u.id:'anon')+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ try{await window[ADS.fn]({ymid,requestVar:'extra-scene'})}catch(e){return{ok:false}}
+ return{ok:true,ymid,server}}
+async function claimAd(ymid){for(let i=0;i<7;i++){const r=await api('POST',{ymid,day:today()},'/api/ad/claim');if(r&&r.ok){S.extra=r.extra;return true}if(r&&(r.reason==='limit'||r.reason==='used'||r.reason==='bad'))return false;await sleep(2500)}return false}
+function adBtn(dock){if(!(ADSIM||(ADS.src&&ADS.zone&&ADS.fn))||(S.extra||0)>=MAX_EXTRA)return;
+ const lab='📺 شاهد إعلان قصير وخلّي '+S.name+' يحكيلك حوار زيادة';
+ const b=document.createElement('button');b.className='btn';b.textContent=lab;
+ const n=document.createElement('div');n.className='note';n.style.fontSize='13px';n.textContent='متاح '+(MAX_EXTRA-(S.extra||0))+' مرة النهاردة';
+ b.onclick=async()=>{b.disabled=true;b.textContent='ثواني...';const r=await showAd();let ok=false;
+  if(r.ok){if(r.server){b.textContent='بنأكّد الإعلان...';ok=await claimAd(r.ymid)}else{S.extra=(S.extra||0)+1;ok=true}}
+  if(ok){save();floatText('حوار جديد 💬','#5cbf7a');idle()}else{b.disabled=false;b.textContent=lab;n.textContent='الإعلان مش متاح أو متأكّدش، جرّب بعد شوية'}};
+ dock.appendChild(b);dock.appendChild(n)}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function admin(){$('admov').classList.add('on');const box=$('admbody');box.textContent='بنحمّل...';const r=await api('GET',null,'/api/admin/stats');if(!r||!r.players){box.textContent='تعذّر تحميل الإحصائيات';return}
+ const P=r.players,A=r.ads,k=(l,v)=>`<div class="mem"><span class="e" style="font-size:26px">${v}</span>${l}</div>`;
+ const td=new Date().toISOString().slice(0,10),t=(A.week||[]).find(x=>x.d===td)||{imp:0,val:0,clk:0,rev:0},cl=(A.claims||[]).find(x=>x.day===today())||{c:0};
+ const mx=Math.max(1,...(A.week||[]).map(x=>x.imp)),names=['غريب جديد','بيتعرّف','صاحب','صاحب القلب','توأم الروح'];
+ const lab={};BUNDLE.scenes.forEach(s=>s.choices.forEach(c=>[].concat(c.learn||[]).forEach(l=>lab[l.id]=l.icon+' '+l.label)));
+ box.innerHTML='<h3>👥 اللاعبين</h3><div class="grid">'+k('إجمالي',P.total)+k('نشطين آخر 24 ساعة',P.active24)+k('نشطين آخر 7 أيام',P.active7)+k('جداد آخر 24 ساعة',P.new24)+k('الإشعارات شغالة',P.notifyOn)+k('متوسط التعلّق',P.avgBond)+'</div>'
+ +'<h3>📺 الإعلانات (UTC النهاردة)</h3><div class="grid">'+k('مشاهدات',t.imp)+k('مدفوعة',t.val)+k('نقرات',t.clk)+k('الأرباح $',(t.rev||0).toFixed(4))+k('حوارات اتفتحت بإعلان (النهاردة)',cl.c)+k('مشاهدين آخر 7 أيام',A.viewers7)+'</div>'
+ +'<div class="note" style="text-align:right;margin:8px 0">إجمالي الأرباح المسجّلة: $'+(A.totalRevenue||0)+' · وضع التحقق: '+(A.mode==='verified'?'مفعّل ✅':'ثقة (الـ postback لسه ما وصلش)')+'</div>'
+ +'<div>'+(A.week||[]).map(x=>`<div class="trait"><span style="width:78px;font-size:12px">${esc(x.d.slice(5))}</span><div class="bar"><i style="width:${x.imp/mx*100}%;background:var(--orange)"></i></div><span style="width:70px;font-size:12px">${x.imp} · $${(x.rev||0).toFixed(3)}</span></div>`).join('')+'</div>'
+ +'<h3>🏆 مستويات التعلّق</h3><div>'+P.levels.map((n,i)=>`<div class="trait"><span style="width:90px;font-size:12px">${names[i]}</span><div class="bar"><i style="width:${n/Math.max(1,P.total)*100}%"></i></div><span style="width:28px">${n}</span></div>`).join('')+'</div>'
+ +'<h3>🧠 أكتر ذكريات اتعلّمها</h3><div>'+(r.topMemories||[]).map(m=>`<div class="trait"><span style="width:auto;flex:1;font-size:13px">${esc(lab[m.id]||m.id)}</span><b>${m.n}</b></div>`).join('')+'</div>'}
 function pet(){if(S.pets<5){S.pets++;S.bond+=1;save();hud();floatText('+1 💗','#ff6f91')}Dog.set('love');Dog.jump();hearts(5);haptic();setTimeout(()=>{if(Dog.mood==='love')Dog.set('happy')},1800)}
 function bindDog(){const w=$('dogwrap');w.onclick=e=>{const r=w.getBoundingClientRect();if(e.clientY-r.top<r.height*.6)pet();else{Dog.jump();hearts(1)}}}
 document.addEventListener('pointermove',e=>Dog.look(e.clientX,e.clientY));
@@ -289,11 +321,12 @@ function book(){const all=new Set();BUNDLE.scenes.forEach(s=>s.choices.forEach(c
  const mine=Object.entries(S.mem).sort((a,b)=>b[1].ts-a[1].ts);$('booksub').textContent=S.name+' اتعلّم '+mine.length+' حاجة من '+Math.max(all.size,mine.length)+' ممكنة';
  const tr={brave:'شجاعة',playful:'مرح',affection:'حنيّة',curious:'فضول'};$('traits').innerHTML=Object.entries(tr).map(([k,v])=>`<div class="trait"><span>${v}</span><div class="bar"><i style="width:${Math.min(100,(S.traits[k]||0)*20)}%"></i></div></div>`).join('')+'<br>';
  $('memgrid').innerHTML=mine.map(([k,m])=>`<div class="mem"><span class="e">${m.icon}</span>${m.label}<small>${new Date(m.ts).toLocaleDateString('ar-EG')}</small></div>`).join('')+Array(Math.max(0,Math.min(4,all.size-mine.length))).fill('<div class="mem lock"><span class="e">❓</span>لسه متعرفش</div>').join('');$('bookov').classList.add('on')}
-$('bookbtn').onclick=book;$('bookclose').onclick=()=>$('bookov').classList.remove('on');
+$('bookbtn').onclick=book;$('admbtn').onclick=admin;$('admclose').onclick=()=>$('admov').classList.remove('on');$('bookclose').onclick=()=>$('bookov').classList.remove('on');
 
 async function greet(){const away=S.visit?(Date.now()-S.visit)/36e5:0;S.visit=Date.now();
- const d=today();if(S.day!==d){S.day=d;S.count=0;S.pets=0}
+ const d=today();if(S.day!==d){S.day=d;S.count=0;S.pets=0;S.extra=0}
  if(S.streakDay!==d){const y=new Date(Date.now()-864e5).toLocaleDateString('en-CA');S.streak=S.streakDay===y?S.streak+1:1;S.streakDay=d}save();hud();
+ if(TG&&TG.initData&&API_BASE){const r=await api('GET',null,'/api/ad/today?day='+d);if(r&&typeof r.extra==='number'){S.extra=r.extra;save()}}
  const g=pickGreeting(away);if(g){await run(norm(g.lines,g.mood||'neutral'));await sleep(900)}idle()}
 
 async function begin(){hud();Dog.mount($('dogwrap'),S.coat);bindDog();
@@ -307,9 +340,9 @@ function onboarding(){let coat='golden';const pv=()=>{Dog.mount($('pv'),coat)};
 
 (async function init(){
  if(TG){TG.ready();TG.expand();try{TG.setHeaderColor('#fffaf0');TG.setBackgroundColor('#fff6e6');TG.disableVerticalSwipes&&TG.disableVerticalSwipes()}catch(e){}const u=TG.initDataUnsafe&&TG.initDataUnsafe.user;if(u&&u.first_name)USER=u.first_name}
- buildRoom(tod());
+ buildRoom(tod());initAds();
  try{const m=await (await fetch('data/manifest.json')).json();for(const f of m){const d=await (await fetch('data/'+f)).json();if(f.startsWith('greet'))BUNDLE.greetings.push(...d);else BUNDLE.scenes.push(...d)}}catch(e){console.error(e)}
- S=load();const remote=await api('GET');if(remote&&remote.state&&(!S||(remote.state.upd||0)>(S.upd||0)))S=remote.state;
+ S=load();const remote=await api('GET');if(remote&&remote.admin)$('admbtn').style.display='';if(remote&&remote.state&&(!S||(remote.state.upd||0)>(S.upd||0)))S=remote.state;
  if(!S){S=defState();onboarding()}else begin()})();
 </script>
 </body>
