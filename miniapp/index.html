@@ -113,7 +113,9 @@ input.name{font:900 22px Cairo;text-align:center;padding:10px;border-radius:16px
 
 <script>
 /* ============ config ============ */
-        // ضع هنا رابط الـ Worker بعد النشر، مثال: https://pet-api.xxx.workers.dev
+        // ضع هنا رابط الـ Worker بعد النشر، مثال: 
+https://pet-api.xxx.workers.dev
+window.onerror=function(m,s,l){document.body.insertAdjacentHTML('beforeend','<pre style="position:fixed;top:0;left:0;right:0;z-index:99;background:#fff;color:red;font-size:12px;padding:8px">'+m+' سطر '+l+'</pre>')}
 const API_BASE = "https://alif-api.watchit7.workers.dev";
 const DAILY_SCENES = 3;
 const DEV = /[?&]dev=1/.test(location.search);
