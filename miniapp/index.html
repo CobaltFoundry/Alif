@@ -285,21 +285,25 @@ function idle(){Dog.set(['happy','neutral','curious'][Math.floor(Math.random()*3
  else{const n=document.createElement('div');n.className='note';n.innerHTML=l>0?S.name+' خلّص الكلام اللي عنده دلوقتي.<br>هيفكّر في حاجات جديدة.':S.name+' اتكلّم كتير النهاردة وتعب 😴<br>تعالى بعد '+nextTalk()+' ساعة.';dock.appendChild(n);
   const p=document.createElement('button');p.className='btn alt';p.textContent='دلّعه 🤚 (اضغط على راسه)';p.onclick=()=>pet();dock.appendChild(p);if(l<=0)adBtn(dock)}
  $('bubble').classList.remove('on')}
-let adReady=false;
-function initAds(){if(!ADS.src||!ADS.zone||!ADS.fn)return;const e=document.createElement('script');e.src=ADS.src;e.dataset.zone=ADS.zone;e.dataset.sdk=ADS.fn;e.onload=()=>{adReady=typeof window[ADS.fn]==='function'};document.head.appendChild(e)}
-async function showAd(){if(ADSIM){await sleep(900);return{ok:true}}if(!adReady)return{ok:false};
+let adErr=false;
+function initAds(){if(!ADS.src||!ADS.zone||!ADS.fn)return;const e=document.createElement('script');e.src=ADS.src;e.dataset.zone=ADS.zone;e.dataset.sdk=ADS.fn;e.onerror=()=>{adErr=true};document.head.appendChild(e)}
+const errMsg=e=>{try{return String(e&&(e.message||e.error||e.reason)||(typeof e==='string'?e:JSON.stringify(e))||'').slice(0,60)}catch(x){return''}};
+async function showAd(){if(ADSIM){await sleep(900);return{ok:true}}
+ for(let i=0;i<24&&typeof window[ADS.fn]!=='function'&&!adErr;i++)await sleep(250);
+ if(typeof window[ADS.fn]!=='function')return{ok:false,why:adErr?'مكتبة الإعلانات ما اتحمّلتش (جرّب من تليجرام وتأكد إن مفيش حاجب إعلانات)':'مكتبة الإعلانات لسه مش جاهزة، جرّب بعد ثواني'};
  const u=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user,server=!!(u&&TG.initData&&API_BASE);
  const ymid=(server?u.id:'anon')+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
- try{await window[ADS.fn]({ymid,requestVar:'extra-scene'})}catch(e){return{ok:false}}
+ try{await window[ADS.fn]({ymid,requestVar:'extra-scene'})}catch(e){const m=errMsg(e);return{ok:false,why:'مفيش إعلان متاح دلوقتي من مونيتاج'+(m?' ('+m+')':'')+'، جرّب بعد شوية'}}
  return{ok:true,ymid,server}}
-async function claimAd(ymid){for(let i=0;i<7;i++){const r=await api('POST',{ymid,day:today()},'/api/ad/claim');if(r&&r.ok){S.extra=r.extra;return true}if(r&&(r.reason==='limit'||r.reason==='used'||r.reason==='bad'))return false;await sleep(2500)}return false}
+async function claimAd(ymid){let last=null;for(let i=0;i<7;i++){const r=await api('POST',{ymid,day:today()},'/api/ad/claim');last=r;if(r&&r.ok){S.extra=r.extra;return{ok:true}}if(r&&(r.reason==='limit'||r.reason==='used'||r.reason==='bad'))return{ok:false,why:r.reason==='limit'?'خلّصت حواراتك الإضافية النهاردة':'الإعلان ده اتحسب قبل كده'};await sleep(2500)}
+ return{ok:false,why:last?'الإعلان اتشاف بس مونيتاج لسه ما أكّدهوش (اتأكد من الـ Postback أو إن الإعلان مدفوع)':'مفيش اتصال بالسيرفر'}}
 function adBtn(dock){if(!(ADSIM||(ADS.src&&ADS.zone&&ADS.fn))||(S.extra||0)>=MAX_EXTRA)return;
  const lab='📺 شاهد إعلان قصير وخلّي '+S.name+' يحكيلك حوار زيادة';
  const b=document.createElement('button');b.className='btn';b.textContent=lab;
  const n=document.createElement('div');n.className='note';n.style.fontSize='13px';n.textContent='متاح '+(MAX_EXTRA-(S.extra||0))+' مرة النهاردة';
- b.onclick=async()=>{b.disabled=true;b.textContent='ثواني...';const r=await showAd();let ok=false;
-  if(r.ok){if(r.server){b.textContent='بنأكّد الإعلان...';ok=await claimAd(r.ymid)}else{S.extra=(S.extra||0)+1;ok=true}}
-  if(ok){save();floatText('حوار جديد 💬','#5cbf7a');idle()}else{b.disabled=false;b.textContent=lab;n.textContent='الإعلان مش متاح أو متأكّدش، جرّب بعد شوية'}};
+ b.onclick=async()=>{b.disabled=true;b.textContent='ثواني...';const r=await showAd();let ok=false,why=r.why;
+  if(r.ok){if(r.server){b.textContent='بنأكّد الإعلان...';const c=await claimAd(r.ymid);ok=c.ok;why=c.why}else{S.extra=(S.extra||0)+1;ok=true}}
+  if(ok){save();floatText('حوار جديد 💬','#5cbf7a');idle()}else{b.disabled=false;b.textContent=lab;n.textContent=why||'الإعلان مش متاح دلوقتي، جرّب بعد شوية'}};
  dock.appendChild(b);dock.appendChild(n)}
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function admin(){$('admov').classList.add('on');const box=$('admbody');box.textContent='بنحمّل...';const r=await api('GET',null,'/api/admin/stats');if(!r||!r.players){box.textContent='تعذّر تحميل الإحصائيات';return}
