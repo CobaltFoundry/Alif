@@ -1,6 +1,6 @@
 name = "alif-api"
 main = "src/index.js"
-compatibility_date = "2024-11-01"
+compatibility_date = "2026-12-08"
 [triggers]
 crons = ["0 * * * *"]
 [[d1_databases]]
@@ -8,4 +8,4 @@ binding = "DB"
 database_name = "alif"
 database_id = "daebda05-e9ec-47a1-94a6-10991bd76e89"
 [vars]
-MINIAPP_URL = "https://alif.watchit7.workers.dev"
+MINIAPP_URL = "https://alif-api.watchit7.workers.dev"
