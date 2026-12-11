@@ -9,3 +9,7 @@ database_name = "alif"
 database_id = "daebda05-e9ec-47a1-94a6-10991bd76e89"
 [vars]
 MINIAPP_URL = "https://alif-api.watchit7.workers.dev"
+
+[assets]
+directory = "../miniapp"
+binding = "ASSETS"
