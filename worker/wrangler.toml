@@ -6,6 +6,6 @@ crons = ["0 * * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "alif"
-database_id = "ضع-هنا-ID-قاعدة-البيانات"
+database_id = "daebda05-e9ec-47a1-94a6-10991bd76e89"
 [vars]
 MINIAPP_URL = "https://alif.watchit7.workers.dev"
