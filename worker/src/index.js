@@ -73,7 +73,7 @@ export default {
       const b = await (await tg(env, 'setChatMenuButton', {menu_button:{type:'web_app', text:'أليف', web_app:{url:env.MINIAPP_URL}}})).json();
       return json({webhook:a, menu:b});
     }
-    return new Response('pet-api ok');
+    return env.ASSETS ? env.ASSETS.fetch(req) : new Response('alif-api ok');
   },
   scheduled(e, env, ctx) { ctx.waitUntil(notify(env)); }
 };
