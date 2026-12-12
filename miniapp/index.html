@@ -74,6 +74,8 @@ input.name{font:900 22px Cairo;text-align:center;padding:10px;border-radius:16px
 .quest{background:#fff;border:3px dashed #e8b878;border-radius:16px;padding:8px 12px;font-weight:700;font-size:14px;line-height:1.5}.quest small{display:block;color:#9a7a55;font-size:12px}
 .tl{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:2px dashed #f1dcb8;font-weight:700;font-size:14px;line-height:1.6}.tl .e{font-size:24px}.tl small{display:block;color:#9a7a55;font-size:12px}
 .qchip{position:absolute;top:8px;left:8px;z-index:4;background:#fffaf0ee;border:3px dashed #e8b878;border-radius:16px;padding:5px 10px;font-weight:800;font-size:13px;max-width:62%;line-height:1.5;cursor:pointer}.qchip small{font-weight:700;color:#9a7a55;font-size:12px;margin-top:2px}.qchip.done{opacity:.65}.stage.talk .qchip{display:none!important}
+.paw{position:absolute;left:10px;bottom:12px;z-index:6;width:68px;height:68px;border-radius:20px;background:none;padding:0;filter:drop-shadow(0 6px 8px #7a4a2255);animation:pawp 2.6s ease-in-out infinite}.paw img{width:100%;height:100%;display:block}.paw:active{transform:scale(.9);animation:none}@keyframes pawp{50%{transform:scale(1.07)}}
+.inv{position:fixed;inset:0;background:#0007;z-index:50;display:flex;align-items:flex-end}.inv>div{background:var(--card);width:100%;border-radius:26px 26px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 18px);text-align:center}.inv h3{margin:0 0 6px;font-size:21px}.inv p{margin:6px 0 12px;color:#8a6a4a;font-size:14px;line-height:1.7}.inv .btn{margin-top:8px}
 .dock .note{font-size:13px;line-height:1.4}
 .sleepdog .breath{transform-origin:150px 285px;animation:sbreathe 3.2s ease-in-out infinite}@keyframes sbreathe{50%{transform:scaleY(1.035)}}.sleepdog .stail{transform-origin:246px 252px;animation:wag 3s ease-in-out infinite}
 /* dog */
@@ -112,10 +114,12 @@ input.name{font:900 22px Cairo;text-align:center;padding:10px;border-radius:16px
     <div class="bubble" id="bubble"><span id="btext"></span><span class="tap" id="tap" style="display:none">▼</span></div>
     <div class="dogwrap" id="dogwrap"></div>
     <div class="qchip" id="qchip" style="display:none"></div>
+    <button class="paw" id="pawbtn" aria-label="دلّع"><img src="paw.png" alt=""></button>
     <div class="side">
       <button class="iconbtn" id="dailybtn" aria-label="الجايزة اليومية">🎁<em id="dailydot">!</em></button>
       <button class="iconbtn" id="shopbtn" aria-label="المتجر">🛍️</button>
       <button class="iconbtn" id="bookbtn" aria-label="دفتر الذكريات">📖<em id="memcount">0</em></button>
+      <button class="iconbtn" id="invbtn" aria-label="دعوة صديق">👥<em id="invdot" style="display:none">!</em></button>
       <button class="iconbtn" id="sndbtn" aria-label="الصوت">🔊</button>
       <button class="iconbtn" id="admbtn" style="display:none" aria-label="لوحة الأدمن">⚙️</button>
     </div>
@@ -316,6 +320,7 @@ function push(){api('PUT',{state:S,tz:-new Date().getTimezoneOffset(),name:USER}
 function level(b){let i=0;LEVELS.forEach((l,k)=>{if(b>=l.min)i=k});const a=LEVELS[i],n=LEVELS[i+1];return{i,name:a.name,pct:n?(b-a.min)/(n.min-a.min)*100:100}}
 const T=s=>String(s).replace(/\{user\}/g,USER).replace(/\{name\}/g,S.name);
 const norm=(arr,m)=>arr.map(l=>typeof l==='string'?{text:l,mood:m}:{mood:m,...l});
+const petOk=o=>!o.pet||o.pet==='all'||o.pet===(S.pet||'dog');
 function ok(w,hrsAway){w=w||{};const L=level(S.bond).i,t=tod();
  if(w.minLevel&&L<w.minLevel)return false;if(w.timeOfDay&&!w.timeOfDay.includes(t))return false;
  if(w.hasMemory&&!w.hasMemory.every(k=>S.mem[k]))return false;if(w.hasAny&&!w.hasAny.some(k=>S.mem[k]))return false;
@@ -323,8 +328,8 @@ function ok(w,hrsAway){w=w||{};const L=level(S.bond).i,t=tod();
  if(w.awayHoursMin!=null&&hrsAway<w.awayHoursMin)return false;return true}
 const wpick=a=>{const t=a.reduce((s,x)=>s+x.w,0);let r=Math.random()*t;for(const x of a){if((r-=x.w)<=0)return x.o}return a[0]&&a[0].o};
 function pickScene(){if(!Object.keys(S.seen).length){const f=BUNDLE.scenes.find(s=>s.first);if(f)return f}
- const c=BUNDLE.scenes.filter(s=>!s.first&&!S.seen[s.id]&&ok(s.when,0)).map(s=>{const w=s.when||{};let x=s.weight||1;if(w.hasMemory||w.hasAny)x*=2.5;if(w.timeOfDay)x*=1.8;if((s.tone||'fun')!==(S.lastTone||''))x*=2.2;return{o:s,w:x}});return c.length?wpick(c):null}
-function pickGreeting(away){const c=BUNDLE.greetings.filter(g=>ok(g.when,away)).map(g=>{const w=g.when||{};return{o:g,w:(w.hasMemory?3:1)*(w.awayHoursMin?(w.awayHoursMin>=48?6:3):1)}});return c.length?wpick(c):null}
+ const c=BUNDLE.scenes.filter(s=>!s.first&&!S.seen[s.id]&&petOk(s)&&ok(s.when,0)).map(s=>{const w=s.when||{};let x=s.weight||1;if(w.hasMemory||w.hasAny)x*=2.5;if(w.timeOfDay)x*=1.8;if((s.tone||'fun')!==(S.lastTone||''))x*=2.2;return{o:s,w:x}});return c.length?wpick(c):null}
+function pickGreeting(away){const c=BUNDLE.greetings.filter(g=>petOk(g)&&ok(g.when,away)).map(g=>{const w=g.when||{};return{o:g,w:(w.hasMemory?3:1)*(w.awayHoursMin?(w.awayHoursMin>=48?6:3):1)}});return c.length?wpick(c):null}
 const left=()=>DEV?99:Math.max(0,DAILY_SCENES+(S.extra||0)-S.count);
 
 /* ============ ui ============ */
@@ -537,12 +542,21 @@ $('sndbtn').onclick=()=>{SND=!SND;try{localStorage.setItem('alif_snd',SND?'1':'0
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSnore();else if(isSleep())startSnore()});
 document.addEventListener('pointerdown',()=>{if(SND)actx()},{once:true});
 
+$('pawbtn').onclick=()=>{if(isSleep())return wakeUp();if(BUSY)return;pet()};
+const REF_GEMS=40,NEW_GEMS=30;
+async function refSync(){const c=await api('POST',{}, '/api/ref/claim');if(!c)return;let g=0;if(c.inviter)g+=c.inviter*REF_GEMS;if(c.invitee)g+=NEW_GEMS;if(g){S.gems=(S.gems||0)+g;save();hud();floatText('+'+g+' 💎','#2fa8ff');haptic('ok');if(c.invitee)addLog&&addLog('🎁','انضميت بدعوة صديق وخدت '+NEW_GEMS+' 💎');if(c.inviter)addLog&&addLog('👥','صديق انضم بدعوتك! +'+(c.inviter*REF_GEMS)+' 💎')}}
+async function openInvite(){const ov=document.createElement('div');ov.className='inv';ov.innerHTML='<div><h3>👥 ادعو صاحب</h3><p>كل صديق يدخل أليف من لينك دعوتك تاخد <b>'+REF_GEMS+' 💎</b> وهو ياخد <b>'+NEW_GEMS+' 💎</b> هدية ترحيب. (لحد 10 أصدقاء)</p><div id="invb">⏳</div><button class="btn" id="invx" style="background:#ffe3b8;color:#6b4423;box-shadow:0 4px 0 #e8b878">رجوع</button></div>';document.body.appendChild(ov);$('invx').onclick=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)ov.remove()};
+ const r=await api('GET',null,'/api/ref/info');const b=$('invb');if(!b)return;if(!r||!r.link){b.innerHTML='<p>الدعوات شغّالة بس جوه تيليجرام.</p>';return}
+ b.innerHTML='<p style="margin:0 0 8px">انضم بدعوتك: <b>'+r.total+'</b> / '+r.max+'</p><button class="btn" id="invs">📤 ابعت اللينك لصاحبك</button>';
+ $('invs').onclick=()=>{const txt='تعالى اتعرّف على ريكس في أليف 🐶 حيوان أليف بيفتكرك بجد!';const u='https://t.me/share/url?url='+encodeURIComponent(r.link)+'&text='+encodeURIComponent(txt);if(TG&&TG.openTelegramLink)TG.openTelegramLink(u);else window.open(u,'_blank')}}
+$('invbtn').onclick=openInvite;
+
 (async function init(){
  if(TG){TG.ready();TG.expand();try{TG.setHeaderColor('#fffaf0');TG.setBackgroundColor('#fff6e6');TG.disableVerticalSwipes&&TG.disableVerticalSwipes()}catch(e){}const u=TG.initDataUnsafe&&TG.initDataUnsafe.user;if(u&&u.first_name)USER=u.first_name}
  buildRoom(tod());initAds();
  try{const m=await (await fetch('data/manifest.json')).json();for(const f of m){const d=await (await fetch('data/'+f)).json();if(f.startsWith('greet'))BUNDLE.greetings.push(...d);else if(f.startsWith('event'))BUNDLE.events.push(...d);else BUNDLE.scenes.push(...d)}}catch(e){console.error(e)}
  S=load();const remote=await api('GET');if(remote&&remote.admin){ISADMIN=true;$('admbtn').style.display=''}if(remote&&remote.state&&(!S||(remote.state.upd||0)>(S.upd||0)))S=remote.state;
- if(S)migrate();if(!S){S=defState();redraw();onboarding()}else{redraw();begin()}})();
+ if(S)migrate();if(!S){S=defState();redraw();onboarding()}else{redraw();begin()}setTimeout(refSync,2500)})();
 </script>
 </body>
 </html>
