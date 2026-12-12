@@ -161,7 +161,7 @@ const LEVELS=[{min:0,name:'غريب جديد'},{min:20,name:'بيتعرّف عل
 const COATS={golden:{c:'#e2a24e',l:'#f7dfb4',p:'#b8742b',e:'#b8742b',ln:'#6b3f17'},chocolate:{c:'#8b5a3c',l:'#e6cfb2',p:'#5a3523',e:'#5a3523',ln:'#2e1a0e'},cream:{c:'#eedfc4',l:'#fff8ea',p:'#cfae7e',e:'#cda877',ln:'#7a5a33'},ash:{c:'#7b8691',l:'#dde1e5',p:'#454d57',e:'#4b535d',ln:'#262b31'}};
 
 const CAT_COATS={ginger:{c:'#ec9a45',l:'#fff0d8',p:'#c46a20',e:'#ec9a45',ln:'#7a4012',n:'#f08fa0'},gray:{c:'#8d97a5',l:'#e6e9ee',p:'#5f6875',e:'#8d97a5',ln:'#363c46',n:'#f2a0b0'},black:{c:'#3d404c',l:'#767b89',p:'#262831',e:'#3d404c',ln:'#14151b',n:'#d98a9b'},white:{c:'#f7f3ea',l:'#ffffff',p:'#dcd2c0',e:'#f7f3ea',ln:'#9a8a70',n:'#f5a3b2'}};
-const coatsOf=pet=>pet==='cat'?CAT_COATS:COATS;
+const coatsOf=pet=>(typeof ALLCOATS!=='undefined'&&ALLCOATS[pet])||(pet==='cat'?CAT_COATS:COATS);
 function catSVG(coat){const k=CAT_COATS[coat]||CAT_COATS.ginger;
 const heart=cx=>`M${cx} 113C${cx-16} 100 ${cx-8} 88 ${cx} 98C${cx+8} 88 ${cx+16} 100 ${cx} 113Z`;
 const HD='M76 120C74 72 108 50 150 50C192 50 226 72 224 120C222 160 192 176 150 176C108 176 78 160 76 120Z';
@@ -215,6 +215,74 @@ return `<svg class="dog sleepdog" viewBox="0 0 300 300" data-pose="sleep">
 <path d="M92 244Q98 240 104 244Q101 250 98 251Q95 250 92 244Z" fill="${k.n}"/><path d="M82 258Q92 264 98 258Q104 264 114 258" fill="none" stroke="#2b1d14" stroke-width="2.6" stroke-linecap="round"/>
 <path d="M118 204Q128 188 144 196" fill="none" stroke="${k.p}" stroke-width="5" stroke-linecap="round"/></g>
 <g class="zz"><text x="38" y="190">z</text><text x="62" y="160">Z</text><text x="90" y="126">Z</text></g></svg>`}
+/* ===== more pets ===== */
+const ALLCOATS={dog:COATS,cat:CAT_COATS,
+ rabbit:{white:{c:'#f5f2ef',l:'#ffffff',p:'#f2b6c4',e:'#f5f2ef',ln:'#8d7f85',n:'#f08fa0'},brown:{c:'#b98458',l:'#f0dcc2',p:'#8b5a36',e:'#b98458',ln:'#5a3820',n:'#e88a96'},gray:{c:'#a4abb5',l:'#eef0f3',p:'#f0b0bd',e:'#a4abb5',ln:'#4a515c',n:'#ee9aa8'},black:{c:'#464651',l:'#8d8d9b',p:'#e59aaa',e:'#464651',ln:'#16161c',n:'#e08c9c'}},
+ hamster:{sand:{c:'#e4b06a',l:'#fff1d8',p:'#c78a3e',e:'#e4b06a',ln:'#7a4c1c',n:'#f09aa8'},white:{c:'#f4efe8',l:'#ffffff',p:'#e2d6c6',e:'#f4efe8',ln:'#94856f',n:'#f4a3b2'},gray:{c:'#9aa0aa',l:'#eceef1',p:'#6c7380',e:'#9aa0aa',ln:'#3a3f48',n:'#f0a0ae'},brown:{c:'#9c6a44',l:'#ecd5b8',p:'#6f4528',e:'#9c6a44',ln:'#40260f',n:'#e69aa4'}},
+ turtle:{green:{c:'#7cc76a',l:'#d9f0b0',p:'#4f9a4a',e:'#7cc76a',ln:'#2c5e2a',n:'#c4864a'},olive:{c:'#a3b85a',l:'#e9efba',p:'#6f8636',e:'#a3b85a',ln:'#3d4b17',n:'#c4864a'},teal:{c:'#58c2b0',l:'#d2f3ea',p:'#2f9382',e:'#58c2b0',ln:'#14554a',n:'#d7915a'},brown:{c:'#c49a62',l:'#f0e0bf',p:'#8a6234',e:'#c49a62',ln:'#51351a',n:'#c4864a'}},
+ parrot:{green:{c:'#52c46c',l:'#ffe680',p:'#2b9250',e:'#52c46c',ln:'#16502b',n:'#ff9d3c'},blue:{c:'#4aa8ec',l:'#fff2a0',p:'#2a6fb8',e:'#4aa8ec',ln:'#133e6e',n:'#ff9d3c'},red:{c:'#e8473f',l:'#ffd66b',p:'#2f8fd8',e:'#e8473f',ln:'#6e1712',n:'#f4f0e6'},yellow:{c:'#ffd23f',l:'#fff3b5',p:'#f0a81c',e:'#ffd23f',ln:'#8a5d08',n:'#ff9d3c'}}};
+const coatsOf2=pet=>ALLCOATS[pet]||COATS;
+const hrt=cx=>`M${cx} 113C${cx-16} 100 ${cx-8} 88 ${cx} 98C${cx+8} 88 ${cx+16} 100 ${cx} 113Z`;
+const dEye=cx=>`<g class="blink"><ellipse cx="${cx}" cy="104" rx="11" ry="13" fill="#2b1d14"/><circle cx="${cx-4}" cy="99" r="4.2" fill="#fff"/><circle cx="${cx+4}" cy="109" r="2" fill="#fff"/></g>`;
+const EYESG=(open)=>`<g id="eyes"><g data-k="open"><g class="look">${open||dEye(120)+dEye(180)}</g></g><g data-k="wide"><circle cx="120" cy="104" r="17" fill="#fff" stroke="#2b1d14" stroke-width="2"/><circle cx="180" cy="104" r="17" fill="#fff" stroke="#2b1d14" stroke-width="2"/><circle cx="120" cy="106" r="7" fill="#2b1d14"/><circle cx="180" cy="106" r="7" fill="#2b1d14"/></g><g data-k="arc" fill="none" stroke="#2b1d14" stroke-width="5" stroke-linecap="round"><path d="M107 110Q120 92 133 110"/><path d="M167 110Q180 92 193 110"/></g><g data-k="sleepy" fill="none" stroke="#2b1d14" stroke-width="5" stroke-linecap="round"><path d="M107 104Q120 114 133 104"/><path d="M167 104Q180 114 193 104"/></g><g data-k="heart" fill="#ff5f86"><path d="${hrt(120)}"/><path d="${hrt(180)}"/></g></g>`;
+const MOPEN='<g id="mopen"><path d="M138 152Q150 156 162 152Q160 174 150 174Q140 174 138 152Z" fill="#3a1f1a" stroke="#2b1d14" stroke-width="2.5"/><ellipse cx="150" cy="168" rx="8" ry="5" fill="#f27a90"/></g>';
+function petSVG(P){const k=P.k;return `<svg class="dog ${P.cls}" viewBox="0 0 300 300" data-tail="" data-ears="" data-head="" style="--c:${k.c}">
+<defs><clipPath id="hc"><path d="${P.hd}"/></clipPath></defs>
+<ellipse cx="150" cy="288" rx="${P.sh||92}" ry="10" fill="#000" opacity=".16"/>
+<g class="torso"><g class="tail">${P.tail}</g>${P.body}${wornSVG("neck")}</g>
+<g class="head" id="hd">${P.ears||''}<path d="${P.hd}" fill="${k.c}" stroke="${k.ln}" stroke-width="3"/>${P.face}
+<circle class="blushc" cx="98" cy="140" r="11" fill="#ff7f9d" opacity="0"/><circle class="blushc" cx="202" cy="140" r="11" fill="#ff7f9d" opacity="0"/>
+<path id="bL" fill="none" stroke="${k.ln}" stroke-width="4" stroke-linecap="round" opacity=".75"/><path id="bR" fill="none" stroke="${k.ln}" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+${EYESG(P.eye)}${P.nose}<path id="mth" fill="none" stroke="#2b1d14" stroke-width="3" stroke-linecap="round"/>${P.mopen||MOPEN}
+<ellipse class="tear" id="tear" cx="112" cy="124" rx="4" ry="6" fill="#7cc4ff" style="display:none"/>${wornSVG("eyes")}${wornSVG("head")}</g>
+<g class="zz" id="zz" style="display:none"><text x="214" y="60">z</text><text x="232" y="42">Z</text></g></svg>`}
+const st=(k,w=3)=>`stroke="${k.ln}" stroke-width="${w}"`;
+const bodyStd=(k,x)=>`<ellipse cx="92" cy="260" rx="26" ry="27" fill="${k.c}" ${st(k)}/><ellipse cx="208" cy="260" rx="26" ry="27" fill="${k.c}" ${st(k)}/><path d="M102 172C74 204 70 252 88 280C110 292 190 292 212 280C230 252 226 204 198 172Z" fill="${k.c}" ${st(k)}/><ellipse cx="150" cy="230" rx="34" ry="50" fill="${k.l}"/><rect x="114" y="230" width="25" height="54" rx="12" fill="${k.c}" ${st(k)}/><rect x="161" y="230" width="25" height="54" rx="12" fill="${k.c}" ${st(k)}/><ellipse cx="126" cy="285" rx="17" ry="9" fill="${k.l}" ${st(k)}/><ellipse cx="174" cy="285" rx="17" ry="9" fill="${k.l}" ${st(k)}/>`;
+const collar=c=>`<path d="M106 176Q150 196 194 176L192 189Q150 210 108 189Z" fill="${c}" stroke="#0003" stroke-width="2.5"/><circle cx="150" cy="204" r="8" fill="#ffcf4d" stroke="#a87810" stroke-width="2.5"/>`;
+const teeth='<path d="M144 154h6v10h-6zM150 154h6v10h-6z" fill="#fff" stroke="#8d7f85" stroke-width="1.5" stroke-linejoin="round"/>';
+const whisk=(k,o=.55)=>`<path d="M106 146l-34-6M106 152l-36 2M108 158l-32 10M194 146l34-6M194 152l36 2M192 158l32 10" stroke="${k.ln}" stroke-width="2" stroke-linecap="round" opacity="${o}"/>`;
+function rabbitSVG(coat){const k=ALLCOATS.rabbit[coat]||ALLCOATS.rabbit.white;
+return petSVG({cls:'rabbit',k,hd:'M78 122C76 74 110 52 150 52C190 52 224 74 222 122C220 160 190 176 150 176C110 176 80 160 78 122Z',
+tail:`<circle cx="226" cy="262" r="17" fill="#fff" ${st(k)}/>`,
+body:bodyStd(k)+collar('#ff8a3d'),
+ears:`<g class="earL"><path d="M90 78C70 40 72 4 96 2C118 0 122 44 112 78Z" fill="${k.e}" ${st(k)}/><path d="M96 66C86 40 88 14 98 12C110 12 112 40 106 66Z" fill="${k.p}"/></g><g class="earR"><path d="M210 78C230 40 228 4 204 2C182 0 178 44 188 78Z" fill="${k.e}" ${st(k)}/><path d="M204 66C214 40 212 14 202 12C190 12 188 40 194 66Z" fill="${k.p}"/></g>`,
+face:`<ellipse cx="150" cy="150" rx="34" ry="24" fill="${k.l}"/>`,
+nose:`<path d="M143 133Q150 128 157 133Q153 140 150 141Q147 140 143 133Z" fill="${k.n}"/><path d="M150 141v7" stroke="#2b1d14" stroke-width="2.2" stroke-linecap="round"/>${whisk(k)}${teeth}`,
+mopen:'<g id="mopen"><path d="M138 152Q150 156 162 152Q160 174 150 174Q140 174 138 152Z" fill="#3a1f1a" stroke="#2b1d14" stroke-width="2.5"/>'+teeth+'</g>'})}
+function hamsterSVG(coat){const k=ALLCOATS.hamster[coat]||ALLCOATS.hamster.sand;
+return petSVG({cls:'hamster',k,hd:'M62 126C60 78 102 54 150 54C198 54 240 78 238 126C236 164 198 178 150 178C102 178 64 164 62 126Z',sh:84,
+tail:`<circle cx="224" cy="268" r="8" fill="${k.c}" ${st(k)}/>`,
+body:`<ellipse cx="92" cy="262" rx="24" ry="24" fill="${k.c}" ${st(k)}/><ellipse cx="208" cy="262" rx="24" ry="24" fill="${k.c}" ${st(k)}/><path d="M92 176C60 206 58 256 82 280C108 294 192 294 218 280C242 256 240 206 208 176Z" fill="${k.c}" ${st(k)}/><ellipse cx="150" cy="238" rx="46" ry="46" fill="${k.l}"/><ellipse cx="122" cy="276" rx="14" ry="9" fill="${k.l}" ${st(k)}/><ellipse cx="178" cy="276" rx="14" ry="9" fill="${k.l}" ${st(k)}/><path d="M118 273v5M126 273v5M174 273v5M182 273v5" stroke="${k.ln}" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="150" cy="226" rx="16" ry="12" fill="#ffd65a" ${st(k,2)}/><path d="M142 222l16 8M142 230l16-8" stroke="#7a5a1a" stroke-width="2"/>`,
+ears:`<g class="earL"><circle cx="100" cy="72" r="20" fill="${k.e}" ${st(k)}/><circle cx="100" cy="74" r="11" fill="${k.n}"/></g><g class="earR"><circle cx="200" cy="72" r="20" fill="${k.e}" ${st(k)}/><circle cx="200" cy="74" r="11" fill="${k.n}"/></g>`,
+face:`<ellipse cx="88" cy="146" rx="28" ry="22" fill="${k.l}" opacity=".9"/><ellipse cx="212" cy="146" rx="28" ry="22" fill="${k.l}" opacity=".9"/><ellipse cx="150" cy="86" rx="34" ry="20" fill="${k.p}" opacity=".5"/><ellipse cx="150" cy="148" rx="32" ry="24" fill="${k.l}"/>`,
+nose:`<ellipse cx="150" cy="134" rx="6" ry="4.5" fill="${k.n}" ${st(k,1.6)}/><path d="M150 138v8" stroke="#2b1d14" stroke-width="2.2" stroke-linecap="round"/>${whisk(k,.45)}${teeth}`,
+mopen:'<g id="mopen"><path d="M138 152Q150 156 162 152Q160 172 150 172Q140 172 138 152Z" fill="#3a1f1a" stroke="#2b1d14" stroke-width="2.5"/>'+teeth+'</g>'})}
+function turtleSVG(coat){const k=ALLCOATS.turtle[coat]||ALLCOATS.turtle.green;
+const hex=(x,y)=>`<path d="M${x} ${y-14}l13 7v14l-13 7l-13-7v-14z" fill="${k.l}" opacity=".55" ${st(k,2)}/>`;
+return petSVG({cls:'turtle',k,hd:'M92 120C92 78 118 60 150 60C182 60 208 78 208 120C208 154 184 170 150 170C116 170 92 154 92 120Z',sh:104,
+tail:`<path d="M236 266l26 6l-24 6z" fill="${k.c}" ${st(k)}/>`,
+body:`<ellipse cx="150" cy="186" rx="34" ry="34" fill="${k.c}" ${st(k)}/><ellipse cx="76" cy="272" rx="24" ry="16" fill="${k.c}" ${st(k)}/><ellipse cx="224" cy="272" rx="24" ry="16" fill="${k.c}" ${st(k)}/><ellipse cx="120" cy="280" rx="22" ry="12" fill="${k.c}" ${st(k)}/><ellipse cx="180" cy="280" rx="22" ry="12" fill="${k.c}" ${st(k)}/><path d="M36 262C30 190 84 164 150 164C216 164 270 190 264 262C262 280 240 286 150 286C60 286 38 280 36 262Z" fill="${k.p}" ${st(k)}/><path d="M60 270C64 204 100 184 150 184C200 184 236 204 240 270Z" fill="${k.p}" opacity=".0"/>${hex(150,206)}${hex(110,228)}${hex(190,228)}${hex(70,254)}${hex(150,252)}${hex(230,254)}<path d="M40 268h220" stroke="${k.ln}" stroke-width="3"/>`,
+ears:'<g class="earL"></g><g class="earR"></g>',
+face:`<ellipse cx="150" cy="148" rx="30" ry="20" fill="${k.l}"/><circle cx="100" cy="150" r="3" fill="${k.p}" opacity=".6"/>`,
+nose:`<circle cx="143" cy="134" r="2.4" fill="${k.ln}"/><circle cx="157" cy="134" r="2.4" fill="${k.ln}"/>`,
+mopen:'<g id="mopen"><path d="M136 150Q150 154 164 150Q162 170 150 170Q138 170 136 150Z" fill="#3a1f1a" stroke="#2b1d14" stroke-width="2.5"/><ellipse cx="150" cy="164" rx="8" ry="4" fill="#f27a90"/></g>'})}
+function parrotSVG(coat){const k=ALLCOATS.parrot[coat]||ALLCOATS.parrot.green;
+const eye=cx=>`<circle cx="${cx}" cy="104" r="19" fill="#fff" ${st(k,2)}/><g class="blink"><circle cx="${cx}" cy="104" r="11" fill="#2b1d14"/><circle cx="${cx-4}" cy="99" r="4" fill="#fff"/></g>`;
+return petSVG({cls:'parrot',k,hd:'M80 118C80 70 112 48 150 48C188 48 220 70 220 118C220 158 190 172 150 172C110 172 80 158 80 118Z',sh:76,
+eye:eye(120)+eye(180),
+tail:`<path d="M214 250C250 262 266 290 262 296C246 298 218 278 206 258Z" fill="${k.p}" ${st(k)}/><path d="M206 256C232 272 238 296 228 298C214 292 200 276 198 260Z" fill="${k.c}" ${st(k)}/>`,
+body:`<path d="M96 172C66 206 64 262 92 284C116 292 184 292 208 284C236 262 234 206 204 172Z" fill="${k.c}" ${st(k)}/><ellipse cx="150" cy="236" rx="38" ry="50" fill="${k.l}"/><path d="M96 190C72 218 74 262 94 276C108 262 112 226 108 196Z" fill="${k.p}" ${st(k)}/><path d="M204 190C228 218 226 262 206 276C192 262 188 226 192 196Z" fill="${k.p}" ${st(k)}/><path d="M118 284v10m10-10v10m34-10v10m10-10v10" stroke="#e8923c" stroke-width="5" stroke-linecap="round"/><ellipse cx="124" cy="290" rx="14" ry="5" fill="#e8923c"/><ellipse cx="176" cy="290" rx="14" ry="5" fill="#e8923c"/>`,
+ears:`<g class="earL"><path d="M108 62C92 40 104 18 122 16C112 30 118 46 126 56Z" fill="${k.p}" ${st(k,2.5)}/></g><g class="earR"><path d="M192 62C208 40 196 18 178 16C188 30 182 46 174 56Z" fill="${k.p}" ${st(k,2.5)}/><path d="M150 50C146 28 154 12 164 8C160 24 162 38 164 50Z" fill="${k.p}" ${st(k,2.5)}/></g>`,
+face:`<path d="M96 108C96 80 120 70 150 70C180 70 204 80 204 108" fill="none"/>`,
+nose:`<path d="M122 126C122 108 178 108 178 126C178 150 164 170 150 176C136 170 122 150 122 126Z" fill="${k.n}" stroke="#0003" stroke-width="2.5"/><path d="M134 120Q150 114 166 120" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5" fill="none"/><circle cx="143" cy="132" r="2.2" fill="#0006"/><circle cx="157" cy="132" r="2.2" fill="#0006"/>`,
+mopen:'<g id="mopen"><path d="M134 152Q150 158 166 152Q164 172 150 172Q136 172 134 152Z" fill="#5a2a1a" stroke="#2b1d14" stroke-width="2.5"/><ellipse cx="150" cy="166" rx="8" ry="4" fill="#f27a90"/></g>'})}
+const sleepBall=(k,cls,ears,tail,nose)=>`<svg class="dog sleepdog" viewBox="0 0 300 300" data-pose="sleep"><ellipse cx="150" cy="284" rx="104" ry="10" fill="#000" opacity=".16"/><g class="breath">${tail}<ellipse cx="164" cy="240" rx="104" ry="44" fill="${k.c}" ${st(k)}/><ellipse cx="170" cy="262" rx="64" ry="16" fill="${k.l}" opacity=".8"/>${ears}<ellipse cx="98" cy="234" rx="54" ry="44" fill="${k.c}" ${st(k)}/><ellipse cx="102" cy="254" rx="30" ry="18" fill="${k.l}"/><path d="M70 226Q80 236 92 226M108 226Q118 236 130 226" fill="none" stroke="#2b1d14" stroke-width="4.5" stroke-linecap="round"/>${nose}</g><g class="zz"><text x="38" y="190">z</text><text x="62" y="160">Z</text><text x="90" y="126">Z</text></g></svg>`;
+const SLEEPS={
+ rabbit:c=>{const k=ALLCOATS.rabbit[c]||ALLCOATS.rabbit.white;return sleepBall(k,'',`<path d="M120 208C160 180 214 190 236 214C214 216 156 222 120 214Z" fill="${k.e}" ${st(k)}/><path d="M130 208C160 192 200 196 218 210C190 210 160 214 130 210Z" fill="${k.p}"/>`,`<circle cx="268" cy="250" r="17" fill="#fff" ${st(k)}/>`,`<path d="M94 246Q100 242 106 246Q103 252 100 253Q97 252 94 246Z" fill="${k.n}"/>`)},
+ hamster:c=>{const k=ALLCOATS.hamster[c]||ALLCOATS.hamster.sand;return sleepBall(k,'',`<circle cx="70" cy="200" r="16" fill="${k.e}" ${st(k)}/><circle cx="124" cy="198" r="16" fill="${k.e}" ${st(k)}/>`,'',`<path d="M94 244Q100 241 106 244Q103 249 100 250Q97 249 94 244Z" fill="${k.n}"/>`)},
+ turtle:c=>{const k=ALLCOATS.turtle[c]||ALLCOATS.turtle.green;return `<svg class="dog sleepdog" viewBox="0 0 300 300" data-pose="sleep"><ellipse cx="150" cy="286" rx="112" ry="10" fill="#000" opacity=".16"/><g class="breath"><ellipse cx="64" cy="262" rx="30" ry="22" fill="${k.c}" ${st(k)}/><circle cx="56" cy="258" r="3" fill="#2b1d14"/><path d="M48 266q8 5 16 0" fill="none" stroke="#2b1d14" stroke-width="3" stroke-linecap="round"/><path d="M52 256q4-3 9 0" fill="none" stroke="#2b1d14" stroke-width="3"/><path d="M60 280C58 214 100 182 160 182C222 182 264 214 262 280C262 288 240 292 160 292C80 292 60 288 60 280Z" fill="${k.p}" ${st(k)}/><path d="M120 200l16 8v18l-16 8l-16-8v-18zM180 200l16 8v18l-16 8l-16-8v-18zM150 244l16 8v16l-16 8l-16-8v-16z" fill="${k.l}" opacity=".55" ${st(k,2)}/></g><g class="zz"><text x="30" y="226">z</text><text x="52" y="196">Z</text><text x="78" y="164">Z</text></g></svg>`},
+ parrot:c=>{const k=ALLCOATS.parrot[c]||ALLCOATS.parrot.green;return `<svg class="dog sleepdog" viewBox="0 0 300 300" data-pose="sleep"><ellipse cx="150" cy="288" rx="78" ry="9" fill="#000" opacity=".16"/><g class="breath"><path d="M200 230C250 250 262 288 256 296C230 296 200 270 188 244Z" fill="${k.p}" ${st(k)}/><ellipse cx="150" cy="214" rx="78" ry="76" fill="${k.c}" ${st(k)}/><ellipse cx="150" cy="238" rx="42" ry="44" fill="${k.l}"/><path d="M80 196C72 226 90 262 114 266C124 240 116 210 104 190Z" fill="${k.p}" ${st(k)}/><circle cx="150" cy="148" r="54" fill="${k.c}" ${st(k)}/><path d="M118 144Q130 154 142 144M158 144Q170 154 182 144" fill="none" stroke="#2b1d14" stroke-width="4.5" stroke-linecap="round"/><path d="M142 156C142 148 158 148 158 156C158 170 150 178 150 178C150 178 142 170 142 156Z" fill="${k.n}" stroke="#0003" stroke-width="2"/><path d="M122 276v14m10-14v14m26-14v14m10-14v14" stroke="#e8923c" stroke-width="5" stroke-linecap="round"/></g><g class="zz"><text x="38" y="150">z</text><text x="62" y="120">Z</text><text x="90" y="88">Z</text></g></svg>`}};
+const SVGS={dog:dogSVG,cat:catSVG,rabbit:rabbitSVG,hamster:hamsterSVG,turtle:turtleSVG,parrot:parrotSVG};
 const MOODS={
  neutral:{eye:'open',mouth:'n',brow:'n',ears:'',tail:'',head:''},
  happy:{eye:'arc',mouth:'o',brow:'h',ears:'perk',tail:'fast',head:'',blush:.5},
@@ -278,7 +346,7 @@ ${wornSVG("eyes")}${wornSVG("head")}
 <g class="zz" id="zz" style="display:none"><text x="214" y="60">z</text><text x="232" y="42">Z</text></g>
 </svg>`}
 const Dog={el:null,mood:'neutral',
- mount(box,coat){box.innerHTML=(S&&S.pet==='cat'?catSVG:dogSVG)(coat);this.el=box.querySelector('svg');this.set('neutral');
+ mount(box,coat){box.innerHTML=(SVGS[S&&S.pet]||dogSVG)(coat);this.el=box.querySelector('svg');this.set('neutral');
   if(!box._bl){box._bl=1;const loop=()=>{if(this.el&&this.el.isConnected&&MOODS[this.mood].eye==='open'){this.el.classList.add('bl');setTimeout(()=>this.el&&this.el.classList.remove('bl'),120)}setTimeout(loop,2200+Math.random()*2600)};loop()}},
  set(m){const d=MOODS[m]||MOODS.neutral,s=this.el;if(!s||s.dataset.pose==='sleep')return;this.mood=m in MOODS?m:'neutral';
   s.dataset.tail=d.tail;s.dataset.ears=d.ears;s.dataset.head=d.head;
@@ -289,7 +357,7 @@ const Dog={el:null,mood:'neutral',
   s.querySelectorAll('.blushc').forEach(c=>c.setAttribute('opacity',d.blush||0));
   s.querySelector('#tear').style.display=d.tear?'':'none';s.querySelector('#zz').style.display=d.zz?'':'none'},
  look(x,y){const e=this.el&&this.el.querySelector('.look');if(!e)return;const r=this.el.getBoundingClientRect(),dx=(x-(r.left+r.width/2))/r.width,dy=(y-(r.top+r.height*.35))/r.height;e.style.transform=`translate(${Math.max(-1,Math.min(1,dx*3))*4}px,${Math.max(-1,Math.min(1,dy*3))*3}px)`},
- sleep(box,coat){box.innerHTML=(S&&S.pet==='cat'?catSleepSVG:sleepSVG)(coat);this.el=box.querySelector('svg');this.mood='sleepy'},
+ sleep(box,coat){box.innerHTML=(SLEEPS[S&&S.pet]?SLEEPS[S.pet](coat):S&&S.pet==='cat'?catSleepSVG(coat):sleepSVG(coat));this.el=box.querySelector('svg');this.mood='sleepy'},
  jump(){this.el.classList.remove('jump');void this.el.getBoundingClientRect();this.el.classList.add('jump')}};
 
 /* ============ room ============ */
@@ -481,9 +549,9 @@ async function begin(){hud();Dog.mount($('dogwrap'),S.coat);bindDog();
  if(!Object.keys(S.seen).length){Dog.set('shy');$('dock').innerHTML='';const sc=pickScene();S.visit=Date.now();S.day=today();S.streak=1;S.streakDay=today();if(sc){await sleep(500);playScene(sc)}else idle()}
  else greet()}
 let ISADMIN=false,BUSY=false,shopTab='week';
-const PETS=[{id:'dog',e:'🐶',n:'كلب',ok:1},{id:'cat',e:'🐱',n:'قطة',ok:1},{id:'rabbit',e:'🐰',n:'أرنب'},{id:'parrot',e:'🦜',n:'ببغاء'},{id:'turtle',e:'🐢',n:'سلحفاة'},{id:'hamster',e:'🐹',n:'هامستر'}];
+const PETS=[{id:'dog',e:'🐶',n:'كلب',ok:1},{id:'cat',e:'🐱',n:'قطة',ok:1},{id:'rabbit',e:'🐰',n:'أرنب',ok:1},{id:'parrot',e:'🦜',n:'ببغاء',ok:1},{id:'turtle',e:'🐢',n:'سلحفاة',ok:1},{id:'hamster',e:'🐹',n:'هامستر',ok:1}];
 function migrate(){if(S.migrated!==1){S.gems=(S.gems||0)+20;S.migrated=1}S.gems=S.gems||0;S.inv=S.inv||{};S.worn=S.worn||{};S.login=S.login||{last:'',n:0};S.pet=S.pet||'dog';if(!coatsOf(S.pet)[S.coat])S.coat=Object.keys(coatsOf(S.pet))[0];S.log=S.log||[];S.evSeen=S.evSeen||[];S.room=Object.assign({wall:'w0',floor:'f0',rug:'r0'},S.room||{})}
-function onboarding(){let coat='golden',pk='dog';const DN={dog:'ريكس',cat:'لولو'};const pv=()=>{S.pet=pk;Dog.mount($('pv'),coat)};
+function onboarding(){let coat='golden',pk='dog';const DN={dog:'ريكس',cat:'لولو',rabbit:'بنبن',hamster:'زيزو',turtle:'سلحوف',parrot:'كوكو'};const pv=()=>{S.pet=pk;Dog.mount($('pv'),coat)};
  const sw=()=>{const C=coatsOf(pk);if(!C[coat])coat=Object.keys(C)[0];$('sws').innerHTML=Object.entries(C).map(([k,v])=>`<button class="sw ${k===coat?'on':''}" data-k="${k}" style="background:${v.c}" aria-label="${k}"></button>`).join('')};
  $('petgrid').innerHTML=PETS.map(p=>`<button class="pet ${p.ok?(p.id===pk?'sel':''):'lock'}" data-id="${p.id}"><span class="pe">${p.e}</span>${p.n}${p.ok?'':'<small>🔒 قريباً</small>'}</button>`).join('');
  $('petgrid').onclick=e=>{const b=e.target.closest('.pet');if(!b)return;if(b.classList.contains('lock'))return void($('picknote').textContent='ده لسه جاي قريباً 🔒 هنضيفه في تحديث جاي');pk=b.dataset.id;[...$('petgrid').children].forEach(x=>x.classList.toggle('sel',x===b));$('picknote').textContent=''};
