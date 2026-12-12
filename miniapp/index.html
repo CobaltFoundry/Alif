@@ -159,6 +159,62 @@ const ADSIM = /[?&]adtest=1/.test(location.search);
 const DEV = /[?&]dev=1/.test(location.search);
 const LEVELS=[{min:0,name:'غريب جديد'},{min:20,name:'بيتعرّف عليك'},{min:55,name:'صاحبك'},{min:110,name:'صاحب القلب'},{min:190,name:'توأم الروح'}];
 const COATS={golden:{c:'#e2a24e',l:'#f7dfb4',p:'#b8742b',e:'#b8742b',ln:'#6b3f17'},chocolate:{c:'#8b5a3c',l:'#e6cfb2',p:'#5a3523',e:'#5a3523',ln:'#2e1a0e'},cream:{c:'#eedfc4',l:'#fff8ea',p:'#cfae7e',e:'#cda877',ln:'#7a5a33'},ash:{c:'#7b8691',l:'#dde1e5',p:'#454d57',e:'#4b535d',ln:'#262b31'}};
+
+const CAT_COATS={ginger:{c:'#ec9a45',l:'#fff0d8',p:'#c46a20',e:'#ec9a45',ln:'#7a4012',n:'#f08fa0'},gray:{c:'#8d97a5',l:'#e6e9ee',p:'#5f6875',e:'#8d97a5',ln:'#363c46',n:'#f2a0b0'},black:{c:'#3d404c',l:'#767b89',p:'#262831',e:'#3d404c',ln:'#14151b',n:'#d98a9b'},white:{c:'#f7f3ea',l:'#ffffff',p:'#dcd2c0',e:'#f7f3ea',ln:'#9a8a70',n:'#f5a3b2'}};
+const coatsOf=pet=>pet==='cat'?CAT_COATS:COATS;
+function catSVG(coat){const k=CAT_COATS[coat]||CAT_COATS.ginger;
+const heart=cx=>`M${cx} 113C${cx-16} 100 ${cx-8} 88 ${cx} 98C${cx+8} 88 ${cx+16} 100 ${cx} 113Z`;
+const HD='M76 120C74 72 108 50 150 50C192 50 226 72 224 120C222 160 192 176 150 176C108 176 78 160 76 120Z';
+return `<svg class="dog cat" viewBox="0 0 300 300" data-tail="" data-ears="" data-head="" style="--c:${k.c}">
+<defs><clipPath id="hc"><path d="${HD}"/></clipPath></defs>
+<ellipse cx="150" cy="288" rx="86" ry="10" fill="#000" opacity=".16"/>
+<g class="torso">
+<g class="tail"><path d="M214 266C270 266 284 214 262 178C254 166 262 154 274 158" fill="none" stroke="${k.ln}" stroke-width="22" stroke-linecap="round"/><path d="M214 266C270 266 284 214 262 178C254 166 262 154 274 158" fill="none" stroke="${k.c}" stroke-width="16" stroke-linecap="round"/><path d="M276 224l-14 4M270 200l-13 5" stroke="${k.p}" stroke-width="5" stroke-linecap="round"/></g>
+<ellipse cx="92" cy="258" rx="26" ry="29" fill="${k.c}" stroke="${k.ln}" stroke-width="3"/><ellipse cx="208" cy="258" rx="26" ry="29" fill="${k.c}" stroke="${k.ln}" stroke-width="3"/>
+<path d="M104 172C80 202 74 250 90 280C110 292 190 292 210 280C226 250 220 202 196 172Z" fill="${k.c}" stroke="${k.ln}" stroke-width="3"/>
+<path d="M100 214l14 4M98 232l14 2M200 214l-14 4M202 232l-14 2" stroke="${k.p}" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="150" cy="228" rx="32" ry="50" fill="${k.l}"/>
+<rect x="114" y="228" width="25" height="56" rx="12" fill="${k.c}" stroke="${k.ln}" stroke-width="3"/><rect x="161" y="228" width="25" height="56" rx="12" fill="${k.c}" stroke="${k.ln}" stroke-width="3"/>
+<ellipse cx="126" cy="285" rx="17" ry="9" fill="${k.l}" stroke="${k.ln}" stroke-width="3"/><ellipse cx="174" cy="285" rx="17" ry="9" fill="${k.l}" stroke="${k.ln}" stroke-width="3"/>
+<path d="M106 176Q150 196 194 176L192 189Q150 210 108 189Z" fill="#7a5cff" stroke="#3b2a99" stroke-width="2.5"/><circle cx="150" cy="204" r="9" fill="#ffcf4d" stroke="#a87810" stroke-width="2.5"/><path d="M146 201q4 5 8 0M150 206v4" stroke="#a87810" stroke-width="2" stroke-linecap="round" fill="none"/>
+${wornSVG("neck")}
+</g>
+<g class="head" id="hd">
+<g class="earL"><path d="M86 90L68 22L128 56Z" fill="${k.e}" stroke="${k.ln}" stroke-width="3" stroke-linejoin="round"/><path d="M90 78L80 44L112 60Z" fill="${k.n}"/></g>
+<g class="earR"><path d="M214 90L232 22L172 56Z" fill="${k.e}" stroke="${k.ln}" stroke-width="3" stroke-linejoin="round"/><path d="M210 78L220 44L188 60Z" fill="${k.n}"/></g>
+<path d="${HD}" fill="${k.c}" stroke="${k.ln}" stroke-width="3"/>
+<g clip-path="url(#hc)" stroke="${k.p}" stroke-width="5" stroke-linecap="round" fill="none"><path d="M150 50v22M134 52l4 18M166 52l-4 18M76 112h20M76 128h18M224 112h-20M224 128h-18"/></g>
+<ellipse cx="150" cy="150" rx="33" ry="24" fill="${k.l}"/>
+<circle class="blushc" cx="98" cy="140" r="11" fill="#ff7f9d" opacity="0"/><circle class="blushc" cx="202" cy="140" r="11" fill="#ff7f9d" opacity="0"/>
+<path id="bL" fill="none" stroke="${k.ln}" stroke-width="4" stroke-linecap="round" opacity=".75"/><path id="bR" fill="none" stroke="${k.ln}" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+<g id="eyes">
+<g data-k="open"><g class="look"><g class="blink"><ellipse cx="120" cy="104" rx="12" ry="14" fill="#f2c14e" stroke="#2b1d14" stroke-width="2"/><ellipse cx="120" cy="104" rx="4" ry="11" fill="#2b1d14"/><circle cx="116" cy="98" r="3.4" fill="#fff"/></g><g class="blink"><ellipse cx="180" cy="104" rx="12" ry="14" fill="#f2c14e" stroke="#2b1d14" stroke-width="2"/><ellipse cx="180" cy="104" rx="4" ry="11" fill="#2b1d14"/><circle cx="176" cy="98" r="3.4" fill="#fff"/></g></g></g>
+<g data-k="wide"><circle cx="120" cy="104" r="17" fill="#f2c14e" stroke="#2b1d14" stroke-width="2"/><circle cx="180" cy="104" r="17" fill="#f2c14e" stroke="#2b1d14" stroke-width="2"/><ellipse cx="120" cy="105" rx="9" ry="14" fill="#2b1d14"/><ellipse cx="180" cy="105" rx="9" ry="14" fill="#2b1d14"/></g>
+<g data-k="arc" fill="none" stroke="#2b1d14" stroke-width="5" stroke-linecap="round"><path d="M107 110Q120 92 133 110"/><path d="M167 110Q180 92 193 110"/></g>
+<g data-k="sleepy" fill="none" stroke="#2b1d14" stroke-width="5" stroke-linecap="round"><path d="M107 104Q120 114 133 104"/><path d="M167 104Q180 114 193 104"/></g>
+<g data-k="heart" fill="#ff5f86"><path d="${heart(120)}"/><path d="${heart(180)}"/></g>
+</g>
+<path d="M143 133Q150 129 157 133Q153 141 150 142Q147 141 143 133Z" fill="${k.n}" stroke="${k.ln}" stroke-width="1.8" stroke-linejoin="round"/><path d="M150 142v9" stroke="#2b1d14" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M104 146l-34-6M104 152l-36 2M106 158l-32 10M196 146l34-6M196 152l36 2M194 158l32 10" stroke="${k.ln}" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<path id="mth" fill="none" stroke="#2b1d14" stroke-width="3" stroke-linecap="round"/>
+<g id="mopen"><path d="M138 152Q150 156 162 152Q160 174 150 174Q140 174 138 152Z" fill="#3a1f1a" stroke="#2b1d14" stroke-width="2.5"/><ellipse cx="150" cy="168" rx="8" ry="5" fill="#f27a90"/></g>
+<ellipse class="tear" id="tear" cx="112" cy="124" rx="4" ry="6" fill="#7cc4ff" style="display:none"/>
+${wornSVG("eyes")}${wornSVG("head")}
+</g>
+<g class="zz" id="zz" style="display:none"><text x="214" y="60">z</text><text x="232" y="42">Z</text></g>
+</svg>`}
+function catSleepSVG(coat){const k=CAT_COATS[coat]||CAT_COATS.ginger;
+return `<svg class="dog sleepdog" viewBox="0 0 300 300" data-pose="sleep">
+<ellipse cx="150" cy="284" rx="104" ry="10" fill="#000" opacity=".16"/>
+<g class="breath"><ellipse cx="160" cy="240" rx="108" ry="44" fill="${k.c}" stroke="${k.ln}" stroke-width="3"/><path d="M110 206l6 16M140 200l4 18M172 200l-2 18M204 206l-8 16" stroke="${k.p}" stroke-width="5" stroke-linecap="round"/>
+<path d="M262 252C282 240 280 276 236 282C196 286 150 284 120 274" fill="none" stroke="${k.ln}" stroke-width="22" stroke-linecap="round"/><path d="M262 252C282 240 280 276 236 282C196 286 150 284 120 274" fill="none" stroke="${k.c}" stroke-width="16" stroke-linecap="round"/>
+<ellipse cx="106" cy="266" rx="26" ry="11" fill="${k.l}" stroke="${k.ln}" stroke-width="3"/>
+<path d="M62 204L50 166L88 186Z" fill="${k.e}" stroke="${k.ln}" stroke-width="3" stroke-linejoin="round"/><path d="M120 190L138 156L146 202Z" fill="${k.e}" stroke="${k.ln}" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="98" cy="232" rx="54" ry="44" fill="${k.c}" stroke="${k.ln}" stroke-width="3"/><ellipse cx="98" cy="252" rx="30" ry="18" fill="${k.l}"/>
+<path d="M70 226Q80 236 92 226M108 226Q118 236 130 226" fill="none" stroke="#2b1d14" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M92 244Q98 240 104 244Q101 250 98 251Q95 250 92 244Z" fill="${k.n}"/><path d="M82 258Q92 264 98 258Q104 264 114 258" fill="none" stroke="#2b1d14" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M118 204Q128 188 144 196" fill="none" stroke="${k.p}" stroke-width="5" stroke-linecap="round"/></g>
+<g class="zz"><text x="38" y="190">z</text><text x="62" y="160">Z</text><text x="90" y="126">Z</text></g></svg>`}
 const MOODS={
  neutral:{eye:'open',mouth:'n',brow:'n',ears:'',tail:'',head:''},
  happy:{eye:'arc',mouth:'o',brow:'h',ears:'perk',tail:'fast',head:'',blush:.5},
@@ -222,7 +278,7 @@ ${wornSVG("eyes")}${wornSVG("head")}
 <g class="zz" id="zz" style="display:none"><text x="214" y="60">z</text><text x="232" y="42">Z</text></g>
 </svg>`}
 const Dog={el:null,mood:'neutral',
- mount(box,coat){box.innerHTML=dogSVG(coat);this.el=box.querySelector('svg');this.set('neutral');
+ mount(box,coat){box.innerHTML=(S&&S.pet==='cat'?catSVG:dogSVG)(coat);this.el=box.querySelector('svg');this.set('neutral');
   if(!box._bl){box._bl=1;const loop=()=>{if(this.el&&this.el.isConnected&&MOODS[this.mood].eye==='open'){this.el.classList.add('bl');setTimeout(()=>this.el&&this.el.classList.remove('bl'),120)}setTimeout(loop,2200+Math.random()*2600)};loop()}},
  set(m){const d=MOODS[m]||MOODS.neutral,s=this.el;if(!s||s.dataset.pose==='sleep')return;this.mood=m in MOODS?m:'neutral';
   s.dataset.tail=d.tail;s.dataset.ears=d.ears;s.dataset.head=d.head;
@@ -233,7 +289,7 @@ const Dog={el:null,mood:'neutral',
   s.querySelectorAll('.blushc').forEach(c=>c.setAttribute('opacity',d.blush||0));
   s.querySelector('#tear').style.display=d.tear?'':'none';s.querySelector('#zz').style.display=d.zz?'':'none'},
  look(x,y){const e=this.el&&this.el.querySelector('.look');if(!e)return;const r=this.el.getBoundingClientRect(),dx=(x-(r.left+r.width/2))/r.width,dy=(y-(r.top+r.height*.35))/r.height;e.style.transform=`translate(${Math.max(-1,Math.min(1,dx*3))*4}px,${Math.max(-1,Math.min(1,dy*3))*3}px)`},
- sleep(box,coat){box.innerHTML=sleepSVG(coat);this.el=box.querySelector('svg');this.mood='sleepy'},
+ sleep(box,coat){box.innerHTML=(S&&S.pet==='cat'?catSleepSVG:sleepSVG)(coat);this.el=box.querySelector('svg');this.mood='sleepy'},
  jump(){this.el.classList.remove('jump');void this.el.getBoundingClientRect();this.el.classList.add('jump')}};
 
 /* ============ room ============ */
@@ -425,17 +481,18 @@ async function begin(){hud();Dog.mount($('dogwrap'),S.coat);bindDog();
  if(!Object.keys(S.seen).length){Dog.set('shy');$('dock').innerHTML='';const sc=pickScene();S.visit=Date.now();S.day=today();S.streak=1;S.streakDay=today();if(sc){await sleep(500);playScene(sc)}else idle()}
  else greet()}
 let ISADMIN=false,BUSY=false,shopTab='week';
-const PETS=[{id:'dog',e:'🐶',n:'كلب',ok:1},{id:'cat',e:'🐱',n:'قطة'},{id:'rabbit',e:'🐰',n:'أرنب'},{id:'parrot',e:'🦜',n:'ببغاء'},{id:'turtle',e:'🐢',n:'سلحفاة'},{id:'hamster',e:'🐹',n:'هامستر'}];
-function migrate(){if(S.migrated!==1){S.gems=(S.gems||0)+20;S.migrated=1}S.gems=S.gems||0;S.inv=S.inv||{};S.worn=S.worn||{};S.login=S.login||{last:'',n:0};S.pet=S.pet||'dog';S.log=S.log||[];S.evSeen=S.evSeen||[];S.room=Object.assign({wall:'w0',floor:'f0',rug:'r0'},S.room||{})}
-function onboarding(){let coat='golden';const pv=()=>{Dog.mount($('pv'),coat)};
- $('petgrid').innerHTML=PETS.map(p=>`<button class="pet ${p.ok?'sel':'lock'}" data-id="${p.id}"><span class="pe">${p.e}</span>${p.n}${p.ok?'':'<small>🔒 قريباً</small>'}</button>`).join('');
- $('petgrid').onclick=e=>{const b=e.target.closest('.pet');if(b&&b.classList.contains('lock'))$('picknote').textContent='ده لسه جاي قريباً 🔒 هنضيفه في تحديث جاي'};
- $('petgo').onclick=()=>{$('pick').classList.remove('on');pv();Dog.set('happy');$('onb').classList.add('on')};
+const PETS=[{id:'dog',e:'🐶',n:'كلب',ok:1},{id:'cat',e:'🐱',n:'قطة',ok:1},{id:'rabbit',e:'🐰',n:'أرنب'},{id:'parrot',e:'🦜',n:'ببغاء'},{id:'turtle',e:'🐢',n:'سلحفاة'},{id:'hamster',e:'🐹',n:'هامستر'}];
+function migrate(){if(S.migrated!==1){S.gems=(S.gems||0)+20;S.migrated=1}S.gems=S.gems||0;S.inv=S.inv||{};S.worn=S.worn||{};S.login=S.login||{last:'',n:0};S.pet=S.pet||'dog';if(!coatsOf(S.pet)[S.coat])S.coat=Object.keys(coatsOf(S.pet))[0];S.log=S.log||[];S.evSeen=S.evSeen||[];S.room=Object.assign({wall:'w0',floor:'f0',rug:'r0'},S.room||{})}
+function onboarding(){let coat='golden',pk='dog';const DN={dog:'ريكس',cat:'لولو'};const pv=()=>{S.pet=pk;Dog.mount($('pv'),coat)};
+ const sw=()=>{const C=coatsOf(pk);if(!C[coat])coat=Object.keys(C)[0];$('sws').innerHTML=Object.entries(C).map(([k,v])=>`<button class="sw ${k===coat?'on':''}" data-k="${k}" style="background:${v.c}" aria-label="${k}"></button>`).join('')};
+ $('petgrid').innerHTML=PETS.map(p=>`<button class="pet ${p.ok?(p.id===pk?'sel':''):'lock'}" data-id="${p.id}"><span class="pe">${p.e}</span>${p.n}${p.ok?'':'<small>🔒 قريباً</small>'}</button>`).join('');
+ $('petgrid').onclick=e=>{const b=e.target.closest('.pet');if(!b)return;if(b.classList.contains('lock'))return void($('picknote').textContent='ده لسه جاي قريباً 🔒 هنضيفه في تحديث جاي');pk=b.dataset.id;[...$('petgrid').children].forEach(x=>x.classList.toggle('sel',x===b));$('picknote').textContent=''};
+ $('petgo').onclick=()=>{$('pick').classList.remove('on');sw();$('nameIn').value=DN[pk]||'ريكس';$('nameIn').setAttribute('aria-label','اسم الحيوان');pv();Dog.set('happy');$('onb').classList.add('on')};
  $('petback').onclick=()=>{$('onb').classList.remove('on');$('pick').classList.add('on')};
- $('sws').innerHTML=Object.entries(COATS).map(([k,v])=>`<button class="sw ${k===coat?'on':''}" data-k="${k}" style="background:${v.c}" aria-label="${k}"></button>`).join('');
+ sw();
  $('sws').onclick=e=>{const k=e.target.dataset.k;if(!k)return;coat=k;[...$('sws').children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));pv();Dog.set('happy')};
  $('pick').classList.add('on');
- $('adopt').onclick=()=>{S.coat=coat;S.pet='dog';S.name=($('nameIn').value||'ريكس').replace(/[<>&"']/g,'').trim()||'ريكس';S.first=Date.now();addLog('🐾','اتقابلتوا لأول مرة');save();$('onb').classList.remove('on');begin()}}
+ $('adopt').onclick=()=>{S.coat=coat;S.pet=pk;S.name=($('nameIn').value||DN[pk]).replace(/[<>&"']/g,'').trim()||DN[pk];S.first=Date.now();addLog('🐾','اتقابلتوا لأول مرة');save();$('onb').classList.remove('on');begin()}}
 
 /* ============ shop / daily / toys ============ */
 const SHOP={
@@ -548,7 +605,7 @@ async function refSync(){const c=await api('POST',{}, '/api/ref/claim');if(!c)re
 async function openInvite(){const ov=document.createElement('div');ov.className='inv';ov.innerHTML='<div><h3>👥 ادعو صاحب</h3><p>كل صديق يدخل أليف من لينك دعوتك تاخد <b>'+REF_GEMS+' 💎</b> وهو ياخد <b>'+NEW_GEMS+' 💎</b> هدية ترحيب. (لحد 10 أصدقاء)</p><div id="invb">⏳</div><button class="btn" id="invx" style="background:#ffe3b8;color:#6b4423;box-shadow:0 4px 0 #e8b878">رجوع</button></div>';document.body.appendChild(ov);$('invx').onclick=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)ov.remove()};
  const r=await api('GET',null,'/api/ref/info');const b=$('invb');if(!b)return;if(!r||!r.link){b.innerHTML='<p>الدعوات شغّالة بس جوه تيليجرام.</p>';return}
  b.innerHTML='<p style="margin:0 0 8px">انضم بدعوتك: <b>'+r.total+'</b> / '+r.max+'</p><button class="btn" id="invs">📤 ابعت اللينك لصاحبك</button>';
- $('invs').onclick=()=>{const txt='تعالى اتعرّف على ريكس في أليف 🐶 حيوان أليف بيفتكرك بجد!';const u='https://t.me/share/url?url='+encodeURIComponent(r.link)+'&text='+encodeURIComponent(txt);if(TG&&TG.openTelegramLink)TG.openTelegramLink(u);else window.open(u,'_blank')}}
+ $('invs').onclick=()=>{const txt='تعالى اتعرّف على حيوانك الأليف في أليف 🐾 حيوان بيفتكرك بجد!';const u='https://t.me/share/url?url='+encodeURIComponent(r.link)+'&text='+encodeURIComponent(txt);if(TG&&TG.openTelegramLink)TG.openTelegramLink(u);else window.open(u,'_blank')}}
 $('invbtn').onclick=openInvite;
 
 (async function init(){
