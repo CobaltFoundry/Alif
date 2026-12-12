@@ -60,6 +60,19 @@ input.name{font:900 22px Cairo;text-align:center;padding:10px;border-radius:16px
 @keyframes hup{from{transform:translateY(0) scale(.6);opacity:1}to{transform:translateY(-110px) scale(1.2);opacity:0}}
 .conf{position:absolute;top:-10px;width:10px;height:14px;z-index:40;animation:fall 2.4s linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.gem{background:#e8f6ff;border:3px solid #7cc4ff;border-bottom-width:5px;border-radius:16px;padding:5px 10px;font:900 16px Cairo;color:#1f6fb5}
+.side{position:absolute;right:8px;top:40%;display:flex;flex-direction:column;gap:10px;z-index:6}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tab{flex:1;padding:10px 4px;border-radius:14px;background:#ffe3b8;font-weight:900;font-size:15px;border-bottom:4px solid #e8b878}.tab.on{background:var(--orange);color:#fff;border-bottom-color:var(--orange-d)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.item{background:#fff;border:3px solid #f1dcb8;border-bottom-width:5px;border-radius:18px;padding:10px 4px;text-align:center;font-weight:700;font-size:14px}.item:active{transform:translateY(2px)}
+.item .e{font-size:34px;display:block}.item small{display:block;color:#1f6fb5;font-weight:900;font-size:13px;margin-top:2px}.item.own small{color:var(--green)}
+.week{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.day{background:#fff;border:3px solid #f1dcb8;border-radius:16px;padding:8px 2px;text-align:center;font-weight:700}.day.big{grid-column:span 2}
+.day .e{font-size:26px;display:block}.day small{font-size:11px;color:#9a7a55;display:block}.day.done{background:#eaf7ee;border-color:#bfe5c9}.day.cur{border-color:var(--orange);transform:scale(1.05);box-shadow:0 4px 0 var(--shadow)}
+.petgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:360px}
+.pet{background:#fff;border:3px solid #f1dcb8;border-bottom-width:6px;border-radius:20px;padding:14px 4px;font-weight:900;font-size:15px}.pet .pe{font-size:40px;display:block}
+.pet.sel{border-color:var(--orange);background:#fff3e0}.pet.lock{opacity:.5}.pet small{display:block;color:#9a7a55;font-size:12px}
+.quest{background:#fff;border:3px dashed #e8b878;border-radius:16px;padding:8px 12px;font-weight:700;font-size:14px;line-height:1.5}.quest small{display:block;color:#9a7a55;font-size:12px}
+.tl{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:2px dashed #f1dcb8;font-weight:700;font-size:14px;line-height:1.6}.tl .e{font-size:24px}.tl small{display:block;color:#9a7a55;font-size:12px}
 /* dog */
 .dog .tail{transform-origin:222px 262px;animation:wag 1.6s ease-in-out infinite}
 .dog[data-tail=fast] .tail{animation-duration:.45s}.dog[data-tail=frantic] .tail{animation-duration:.22s}
@@ -89,13 +102,18 @@ input.name{font:900 22px Cairo;text-align:center;padding:10px;border-radius:16px
   <div class="hud">
     <div class="who"><b id="dname">ريكس</b><small id="lvname">غريب جديد</small></div>
     <div class="bondbox"><div class="bondtop"><span>💗 التعلّق</span><span id="streak">🔥 1</span></div><div class="bar"><i id="bond"></i></div></div>
-    <button class="iconbtn" id="admbtn" style="display:none" aria-label="لوحة الأدمن">⚙️</button>
-    <button class="iconbtn" id="bookbtn" aria-label="دفتر الذكريات">📖<em id="memcount">0</em></button>
+    <button class="gem" id="gemb" aria-label="المتجر">💎 <b id="gems">0</b></button>
   </div>
   <div class="stage" id="stage">
     <svg id="room" preserveAspectRatio="xMidYMax slice" viewBox="0 0 360 520"></svg>
     <div class="bubble" id="bubble"><span id="btext"></span><span class="tap" id="tap" style="display:none">▼</span></div>
     <div class="dogwrap" id="dogwrap"></div>
+    <div class="side">
+      <button class="iconbtn" id="dailybtn" aria-label="الجايزة اليومية">🎁<em id="dailydot">!</em></button>
+      <button class="iconbtn" id="shopbtn" aria-label="المتجر">🛍️</button>
+      <button class="iconbtn" id="bookbtn" aria-label="دفتر الذكريات">📖<em id="memcount">0</em></button>
+      <button class="iconbtn" id="admbtn" style="display:none" aria-label="لوحة الأدمن">⚙️</button>
+    </div>
     <div class="toast" id="toast"><span class="ic" id="tic"></span><div><small>اتعلّم حاجة جديدة</small><span id="ttext"></span></div></div>
   </div>
   <div class="dock" id="dock"></div>
@@ -104,12 +122,19 @@ input.name{font:900 22px Cairo;text-align:center;padding:10px;border-radius:16px
 
   <div class="ov" id="admov"><div class="sheet"><h2>⚙️ لوحة الأدمن</h2><p class="sub">ظاهرة ليك إنت بس</p><div id="admbody"></div><button class="btn alt" style="width:100%;margin-top:14px" id="admclose">رجوع</button></div></div>
 
+  <div class="ov" id="shopov"><div class="sheet"><h2>🛍️ المتجر <span class="gem" style="float:left;font-size:14px;padding:3px 10px">💎 <b id="shopgems">0</b></span></h2><p class="sub" id="shopmsg">اشتري حاجات لصاحبك بالجواهر 💎</p>
+    <div class="tabs" id="shoptabs"><button class="tab on" data-t="food">🍖 أكل</button><button class="tab" data-t="toy">🎾 ألعاب</button><button class="tab" data-t="wear">👑 ملابس</button></div>
+    <div class="grid3" id="shopgrid"></div><button class="btn alt" style="width:100%;margin-top:14px" id="shopclose">رجوع</button></div></div>
+  <div class="ov" id="dailyov"><div class="sheet"><h2>🎁 جايزة النهاردة</h2><p class="sub" id="dsub"></p><div class="week" id="dgrid"></div>
+    <button class="btn" style="width:100%;margin-top:14px" id="dclaim">خد الجايزة</button><button class="btn alt" style="width:100%;margin-top:10px" id="dclose">رجوع</button></div></div>
+  <div class="ov" id="evov"><div class="sheet" style="text-align:center"><div style="font-size:64px" id="evic"></div><h2>وإنت غايب...</h2><p id="evtx" style="font-size:17px;font-weight:700;line-height:1.8;margin:8px 0 16px"></p><button class="btn" id="evok" style="width:100%">تمام 💎 +<span id="evg"></span></button></div></div>
+  <div class="full" id="pick"><h1>اختار حيوانك</h1><p class="note" id="picknote">اختار صاحبك الجديد</p><div class="petgrid" id="petgrid"></div><button class="btn" id="petgo" style="width:80%">كمّل</button></div>
   <div class="full" id="onb">
-    <h1>اتعرّف على صاحبك الجديد</h1>
+    <h1>سمّي صاحبك الجديد</h1>
     <div class="pv" id="pv"></div>
     <div class="swatches" id="sws"></div>
     <input class="name" id="nameIn" maxlength="12" value="ريكس" aria-label="اسم الكلب">
-    <button class="btn" id="adopt" style="width:80%">خدّه معاك 🐾</button>
+    <button class="btn" id="adopt" style="width:80%">ابدأ اللعبة 🐾</button><button class="btn alt" id="petback" style="width:50%">رجوع</button>
   </div>
   <div class="full" id="lvl"><h1 id="lvT">🎉</h1><div class="pv" id="lvPv"></div><div class="note" id="lvS"></div><button class="btn" id="lvOk">كمّل</button></div>
 </div>
@@ -117,7 +142,7 @@ input.name{font:900 22px Cairo;text-align:center;padding:10px;border-radius:16px
 <script>
 /* ============ config ============ */
 const API_BASE = "https://alif-api.watchit7.workers.dev";            // ضع هنا رابط الـ Worker بعد النشر، مثال: https://pet-api.xxx.workers.dev
-const DAILY_SCENES = 3;
+const DAILY_SCENES = 1;                    // حوار واحد مجاني، والباقي (حتى MAX_EXTRA) بإعلان
 /* إعلانات Monetag (مكافأة اختيارية فقط). املأ القيم من لوحة Monetag: src و zone واسم الدالة fn (مثال: show_1234567) */
 const ADS = {src:"//libtl.com/sdk.js", zone:"12474888", fn:"show_12474888"};
 const MAX_EXTRA = 2;                       // أقصى عدد حوارات إضافية في اليوم مقابل الإعلانات
@@ -141,6 +166,13 @@ const MOUTH={n:'M150 152Q140 160 132 154M150 152Q160 160 168 154',c:'M150 152Q14
 const BROW={n:['M107 84Q120 79 133 84','M167 84Q180 79 193 84'],h:['M107 81Q120 72 133 80','M167 80Q180 72 193 81'],s:['M107 90Q120 84 133 76','M167 76Q180 84 193 90'],c:['M107 84Q120 79 133 84','M167 76Q180 66 193 74'],f:['M107 80Q120 70 133 72','M167 72Q180 70 193 80'],z:['M107 88Q120 90 133 88','M167 88Q180 90 193 88']};
 
 /* ============ dog svg ============ */
+const WEAR_SVG={
+ hat:'<g><ellipse cx="150" cy="50" rx="50" ry="10" fill="#2b2b35"/><rect x="118" y="2" width="64" height="50" rx="7" fill="#2b2b35"/><rect x="118" y="34" width="64" height="10" fill="#e5484d"/></g>',
+ crown:'<g><path d="M106 58L114 20L132 44L150 12L168 44L186 20L194 58Z" fill="#ffcf4d" stroke="#a87810" stroke-width="3" stroke-linejoin="round"/><circle cx="150" cy="30" r="5" fill="#e5484d"/><circle cx="118" cy="34" r="3.5" fill="#3aa6ff"/><circle cx="182" cy="34" r="3.5" fill="#3aa6ff"/></g>',
+ shades:'<g><rect x="98" y="90" width="42" height="28" rx="11" fill="#1d1d24"/><rect x="160" y="90" width="42" height="28" rx="11" fill="#1d1d24"/><path d="M140 100h20" stroke="#1d1d24" stroke-width="5"/><path d="M106 98l10-3M168 98l10-3" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/></g>',
+ bow:'<g><path d="M150 202L122 188V216Z" fill="#7a5cff" stroke="#3b2a99" stroke-width="2.5" stroke-linejoin="round"/><path d="M150 202L178 188V216Z" fill="#7a5cff" stroke="#3b2a99" stroke-width="2.5" stroke-linejoin="round"/><circle cx="150" cy="202" r="8" fill="#5a3fe0" stroke="#3b2a99" stroke-width="2.5"/></g>',
+ scarf:'<g><path d="M102 176Q150 202 198 176L200 196Q150 222 100 196Z" fill="#3aa6ff" stroke="#1f6fb5" stroke-width="2.5"/><path d="M176 202L192 246L168 250L162 208Z" fill="#3aa6ff" stroke="#1f6fb5" stroke-width="2.5"/><path d="M168 228l22 -4M166 238l22 -4" stroke="#fff" stroke-width="3" opacity=".7"/></g>'};
+function wornSVG(slot){const w=(typeof S!=='undefined'&&S&&S.worn)||{};return w[slot]?WEAR_SVG[w[slot]]||'':''}
 function dogSVG(coat){const k=COATS[coat]||COATS.golden;
 const heart=cx=>`M${cx} 113C${cx-16} 100 ${cx-8} 88 ${cx} 98C${cx+8} 88 ${cx+16} 100 ${cx} 113Z`;
 return `<svg class="dog" viewBox="0 0 300 300" data-tail="" data-ears="" data-head="" style="--c:${k.c}">
@@ -155,6 +187,7 @@ return `<svg class="dog" viewBox="0 0 300 300" data-tail="" data-ears="" data-he
 <ellipse cx="124" cy="284" rx="19" ry="10" fill="${k.l}" stroke="${k.ln}" stroke-width="3"/><ellipse cx="176" cy="284" rx="19" ry="10" fill="${k.l}" stroke="${k.ln}" stroke-width="3"/>
 <path d="M118 280v6M130 280v6M170 280v6M182 280v6" stroke="${k.ln}" stroke-width="2" stroke-linecap="round"/>
 <path d="M106 176Q150 196 194 176L192 189Q150 210 108 189Z" fill="#e5484d" stroke="#8c1d22" stroke-width="2.5"/><circle cx="150" cy="203" r="9" fill="#ffcf4d" stroke="#a87810" stroke-width="2.5"/><path d="M146 203h8" stroke="#a87810" stroke-width="2" stroke-linecap="round"/>
+${wornSVG("neck")}
 </g>
 <g class="head" id="hd">
 <path d="M78 118C78 66 112 44 150 44C188 44 222 66 222 118C222 160 190 176 150 176C110 176 78 160 78 118Z" fill="${k.c}" stroke="${k.ln}" stroke-width="3"/>
@@ -175,6 +208,7 @@ return `<svg class="dog" viewBox="0 0 300 300" data-tail="" data-ears="" data-he
 <path id="mth" fill="none" stroke="#2b1d14" stroke-width="3" stroke-linecap="round"/>
 <g id="mopen"><path d="M130 151Q150 155 170 151Q168 184 150 184Q132 184 130 151Z" fill="#3a1f1a" stroke="#2b1d14" stroke-width="2.5"/><ellipse cx="150" cy="177" rx="13" ry="8" fill="#f27a90"/></g>
 <ellipse class="tear" id="tear" cx="112" cy="124" rx="4" ry="6" fill="#7cc4ff" style="display:none"/>
+${wornSVG("eyes")}${wornSVG("head")}
 </g>
 <g class="zz" id="zz" style="display:none"><text x="214" y="60">z</text><text x="232" y="42">Z</text></g>
 </svg>`}
@@ -218,7 +252,7 @@ ${night?'':`<path d="M45 205L160 205L250 372L90 372Z" fill="#fff6c8" opacity=".2
 <path d="M290 176h30l-4 -22h-22z" fill="#c9784a"/><path d="M305 154Q288 130 296 114Q306 130 305 154ZM305 154Q322 134 316 116Q304 132 305 154Z" fill="#4faa68"/>
 <rect x="326" y="250" width="6" height="118" fill="#6b4a2b"/><path d="M308 252h42l-8-34h-26z" fill="#ffe3a0" stroke="#6b4a2b" stroke-width="3"/>
 ${night||t==='evening'?`<circle cx="329" cy="240" r="90" fill="url(#lg)"/>`:''}
-<g class="dust" fill="#fff">${dust}</g>
+<g class="dust" fill="#fff">${dust}</g><rect data-win="1" x="30" y="60" width="146" height="160" fill="transparent" style="cursor:pointer"/><g id="toys"></g>
 <circle cx="52" cy="418" r="13" fill="#ff7a7a" stroke="#a83a3a" stroke-width="3"/><path d="M42 414q10 8 20 0" stroke="#fff" stroke-width="3" fill="none"/>
 <path d="M300 430h40" stroke="#fff3d0" stroke-width="12" stroke-linecap="round"/><circle cx="298" cy="430" r="7" fill="#fff3d0"/><circle cx="342" cy="430" r="7" fill="#fff3d0"/>
 ${night?'<rect width="360" height="520" fill="#1a1450" opacity=".28"/>':t==='evening'?'<rect width="360" height="520" fill="#ff7a30" opacity=".1"/>':''}`}
@@ -228,8 +262,8 @@ const $=id=>document.getElementById(id);
 const KEY='alif_v1';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const today=()=>new Date().toLocaleDateString('en-CA');
-let S=null,BUNDLE={scenes:[],greetings:[]},TG=window.Telegram&&Telegram.WebApp,USER='صاحبي';
-const defState=()=>({v:1,name:'ريكس',coat:'golden',bond:0,mem:{},seen:{},traits:{},day:today(),count:0,pets:0,visit:0,streakDay:'',streak:0,first:Date.now(),upd:0});
+let S=null,BUNDLE={scenes:[],greetings:[],events:[]},TG=window.Telegram&&Telegram.WebApp,USER='صاحبي';
+const defState=()=>({v:1,name:'ريكس',coat:'golden',bond:0,mem:{},seen:{},traits:{},day:today(),count:0,pets:0,visit:0,streakDay:'',streak:0,first:Date.now(),upd:0,gems:20,inv:{},worn:{},login:{last:'',n:0},pet:'dog',lastTone:'',migrated:1,log:[],evSeen:[],quest:null});
 function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
 let saveT;function save(){S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(push,1500)}
 async function api(m,b,path){if(!API_BASE||!TG||!TG.initData)return null;try{const r=await fetch(API_BASE+(path||'/api/state'),{method:m,headers:{'content-type':'application/json','x-init-data':TG.initData},body:b?JSON.stringify(b):undefined});return r.ok?await r.json():null}catch(e){return null}}
@@ -244,13 +278,13 @@ function ok(w,hrsAway){w=w||{};const L=level(S.bond).i,t=tod();
  if(w.awayHoursMin!=null&&hrsAway<w.awayHoursMin)return false;return true}
 const wpick=a=>{const t=a.reduce((s,x)=>s+x.w,0);let r=Math.random()*t;for(const x of a){if((r-=x.w)<=0)return x.o}return a[0]&&a[0].o};
 function pickScene(){if(!Object.keys(S.seen).length){const f=BUNDLE.scenes.find(s=>s.first);if(f)return f}
- const c=BUNDLE.scenes.filter(s=>!s.first&&!S.seen[s.id]&&ok(s.when,0)).map(s=>{const w=s.when||{};let x=s.weight||1;if(w.hasMemory||w.hasAny)x*=2.5;if(w.timeOfDay)x*=1.8;return{o:s,w:x}});return c.length?wpick(c):null}
+ const c=BUNDLE.scenes.filter(s=>!s.first&&!S.seen[s.id]&&ok(s.when,0)).map(s=>{const w=s.when||{};let x=s.weight||1;if(w.hasMemory||w.hasAny)x*=2.5;if(w.timeOfDay)x*=1.8;if((s.tone||'fun')!==(S.lastTone||''))x*=2.2;return{o:s,w:x}});return c.length?wpick(c):null}
 function pickGreeting(away){const c=BUNDLE.greetings.filter(g=>ok(g.when,away)).map(g=>{const w=g.when||{};return{o:g,w:(w.hasMemory?3:1)*(w.awayHoursMin?(w.awayHoursMin>=48?6:3):1)}});return c.length?wpick(c):null}
 const left=()=>DEV?99:Math.max(0,DAILY_SCENES+(S.extra||0)-S.count);
 
 /* ============ ui ============ */
 let curLines=null,advance=null;
-function hud(){const l=level(S.bond);$('dname').textContent=S.name;$('lvname').textContent=l.name;$('bond').style.width=l.pct+'%';$('streak').textContent='🔥 '+S.streak;
+function hud(){const l=level(S.bond);$('dname').textContent=S.name;$('lvname').textContent=l.name;$('bond').style.width=l.pct+'%';$('streak').textContent='🔥 '+S.streak;$('gems').textContent=S.gems||0;$('dailydot').style.display=loginState().claimed?'none':'';
  const n=Object.keys(S.mem).length;$('memcount').textContent=n;$('memcount').style.display=n?'':'none'}
 function haptic(t){try{TG&&TG.HapticFeedback&&(t==='ok'?TG.HapticFeedback.notificationOccurred('success'):TG.HapticFeedback.impactOccurred('light'))}catch(e){}}
 async function say(line){Dog.set(line.mood||'neutral');const b=$('bubble'),t=$('btext');$('tap').style.display='none';b.classList.add('on');t.textContent='';
@@ -264,25 +298,25 @@ async function toast(ic,t){$('tic').textContent=ic;$('ttext').textContent=t;$('t
 function confetti(){for(let i=0;i<40;i++){const e=document.createElement('i');e.className='conf';e.style.cssText=`left:${Math.random()*100}%;background:hsl(${Math.random()*360},90%,62%);animation-delay:${Math.random()*.6}s`;$('app').appendChild(e);setTimeout(()=>e.remove(),3200)}}
 function hearts(n=5){const r=$('dogwrap').getBoundingClientRect(),s=$('stage').getBoundingClientRect();for(let i=0;i<n;i++){const e=document.createElement('div');e.className='heart';e.textContent=['💗','💛','🧡','💖'][i%4];e.style.left=(r.left-s.left+r.width*(.3+Math.random()*.4))+'px';e.style.top=(r.top-s.top+r.height*.1)+'px';e.style.animationDelay=i*.12+'s';$('stage').appendChild(e);setTimeout(()=>e.remove(),1800)}}
 
-async function playScene(sc){S.seen[sc.id]=Date.now();S.count++;save();$('dock').innerHTML='';
+async function playScene(sc){BUSY=true;S.lastTone=sc.tone||'fun';S.seen[sc.id]=Date.now();S.count++;save();$('dock').innerHTML='';
  await run(norm(sc.lines,sc.mood||'neutral'));
  const dock=$('dock');dock.innerHTML='';
  const ch=await new Promise(res=>{sc.choices.forEach(c=>{const b=document.createElement('button');b.className='choice';b.textContent=T(c.text);b.onclick=()=>{haptic();res(c)};dock.appendChild(b)})});
  dock.innerHTML='';const before=level(S.bond).i;
  await sleep(250);await run(norm(ch.reply,ch.mood||'neutral'));
- const gain=ch.bond||0;S.bond+=gain;Object.entries(ch.traits||{}).forEach(([k,v])=>S.traits[k]=(S.traits[k]||0)+v);
- const learn=ch.learn?[].concat(ch.learn):[];learn.forEach(l=>{if(!S.mem[l.id])S.mem[l.id]={icon:l.icon,label:l.label,ts:Date.now()}});
- save();floatText('+'+gain+' 💗','#ff6f91');hud();
+ const gain=ch.bond||0;S.bond+=gain;S.gems=(S.gems||0)+2;Object.entries(ch.traits||{}).forEach(([k,v])=>S.traits[k]=(S.traits[k]||0)+v);
+ const learn=ch.learn?[].concat(ch.learn):[];learn.forEach(l=>{if(!S.mem[l.id]){S.mem[l.id]={icon:l.icon,label:l.label,ts:Date.now()};addLog(l.icon,S.name+' اتعلّم: '+l.label)}});
+ save();floatText('+'+gain+' 💗','#ff6f91');setTimeout(()=>floatText('+2 💎','#1f6fb5'),500);hud();
  for(const l of learn){await toast(l.icon,l.label)}
  const after=level(S.bond).i;if(after>before)await levelUp(after);
- await sleep(500);idle()}
-async function levelUp(i){const el=$('lvl');Dog.mount($('lvPv'),S.coat);Dog.set('love');$('lvT').textContent='🎉 '+LEVELS[i].name;$('lvS').textContent=S.name+' بقى بيثق فيك أكتر. اتفتحت حوارات جديدة بينكم.';el.classList.add('on');confetti();haptic('ok');
+ BUSY=false;await sleep(500);idle()}
+async function levelUp(i){addLog('🎉','بقيتوا: '+LEVELS[i].name);const el=$('lvl');Dog.mount($('lvPv'),S.coat);Dog.set('love');$('lvT').textContent='🎉 '+LEVELS[i].name;$('lvS').textContent=S.name+' بقى بيثق فيك أكتر. اتفتحت حوارات جديدة بينكم.';el.classList.add('on');confetti();haptic('ok');
  await new Promise(r=>$('lvOk').onclick=r);el.classList.remove('on');Dog.mount($('dogwrap'),S.coat);bindDog()}
 function nextTalk(){const d=new Date();d.setHours(24,0,0,0);const h=Math.ceil((d-Date.now())/36e5);return h}
 function idle(){Dog.set(['happy','neutral','curious'][Math.floor(Math.random()*3)]);const dock=$('dock');dock.innerHTML='';
- const l=left(),sc=l>0?pickScene():null;
+ ensureQuest();questCard(dock);const l=left(),sc=l>0?pickScene():null;
  if(sc){const b=document.createElement('button');b.className='btn';b.textContent=S.name+' عنده كلام معاك 💬';b.onclick=()=>playScene(sc);dock.appendChild(b);if(!DEV){const n=document.createElement('div');n.className='note';n.textContent='باقي '+l+' حوار النهاردة';dock.appendChild(n)}}
- else{const n=document.createElement('div');n.className='note';n.innerHTML=l>0?S.name+' خلّص الكلام اللي عنده دلوقتي.<br>هيفكّر في حاجات جديدة.':S.name+' اتكلّم كتير النهاردة وتعب 😴<br>تعالى بعد '+nextTalk()+' ساعة.';dock.appendChild(n);
+ else{const n=document.createElement('div');n.className='note';n.innerHTML=l>0?S.name+' خلّص الكلام اللي عنده دلوقتي.<br>هيفكّر في حاجات جديدة.':S.name+' نعسان بعد الكلام الكتير 😴<br>بس لسه بيحب الدلع، وهيصحى بكرة بحكاية جديدة.';dock.appendChild(n);if(l<=0)Dog.set('sleepy');
   const p=document.createElement('button');p.className='btn alt';p.textContent='دلّعه 🤚 (اضغط على راسه)';p.onclick=()=>pet();dock.appendChild(p);if(l<=0)adBtn(dock)}
  $('bubble').classList.remove('on')}
 let adErr=false;
@@ -298,12 +332,12 @@ async function showAd(){if(ADSIM){await sleep(900);return{ok:true}}
 async function claimAd(ymid){let last=null;for(let i=0;i<7;i++){const r=await api('POST',{ymid,day:today()},'/api/ad/claim');last=r;if(r&&r.ok){S.extra=r.extra;return{ok:true}}if(r&&(r.reason==='limit'||r.reason==='used'||r.reason==='bad'))return{ok:false,why:r.reason==='limit'?'خلّصت حواراتك الإضافية النهاردة':'الإعلان ده اتحسب قبل كده'};await sleep(2500)}
  return{ok:false,why:last?'الإعلان اتشاف بس مونيتاج لسه ما أكّدهوش (اتأكد من الـ Postback أو إن الإعلان مدفوع)':'مفيش اتصال بالسيرفر'}}
 function adBtn(dock){if(!(ADSIM||(ADS.src&&ADS.zone&&ADS.fn))||(S.extra||0)>=MAX_EXTRA)return;
- const lab='📺 شاهد إعلان قصير وخلّي '+S.name+' يحكيلك حوار زيادة';
+ const lab='📺 شاهد إعلان واسمع حكاية زيادة من '+S.name;
  const b=document.createElement('button');b.className='btn';b.textContent=lab;
- const n=document.createElement('div');n.className='note';n.style.fontSize='13px';n.textContent='متاح '+(MAX_EXTRA-(S.extra||0))+' مرة النهاردة';
+ const n=document.createElement('div');n.className='note';n.style.fontSize='13px';n.textContent='في '+(MAX_EXTRA-(S.extra||0))+' حكاية زيادة النهاردة';
  b.onclick=async()=>{b.disabled=true;b.textContent='ثواني...';const r=await showAd();let ok=false,why=r.why;
   if(r.ok){if(r.server){b.textContent='بنأكّد الإعلان...';const c=await claimAd(r.ymid);ok=c.ok;why=c.why}else{S.extra=(S.extra||0)+1;ok=true}}
-  if(ok){save();floatText('حوار جديد 💬','#5cbf7a');idle()}else{b.disabled=false;b.textContent=lab;n.textContent=why||'الإعلان مش متاح دلوقتي، جرّب بعد شوية'}};
+  if(ok){save();floatText('حوار جديد 💬','#5cbf7a');idle()}else{b.disabled=false;b.textContent=lab;n.textContent=(ISADMIN&&why)?'[أدمن] '+why:'الإعلان مش متاح دلوقتي، جرّب بعد شوية'}};
  dock.appendChild(b);dock.appendChild(n)}
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function admin(){$('admov').classList.add('on');const box=$('admbody');box.textContent='بنحمّل...';const r=await api('GET',null,'/api/admin/stats');if(!r||!r.players){box.textContent='تعذّر تحميل الإحصائيات';return}
@@ -317,37 +351,109 @@ async function admin(){$('admov').classList.add('on');const box=$('admbody');box
  +'<div>'+(A.week||[]).map(x=>`<div class="trait"><span style="width:78px;font-size:12px">${esc(x.d.slice(5))}</span><div class="bar"><i style="width:${x.imp/mx*100}%;background:var(--orange)"></i></div><span style="width:70px;font-size:12px">${x.imp} · $${(x.rev||0).toFixed(3)}</span></div>`).join('')+'</div>'
  +'<h3>🏆 مستويات التعلّق</h3><div>'+P.levels.map((n,i)=>`<div class="trait"><span style="width:90px;font-size:12px">${names[i]}</span><div class="bar"><i style="width:${n/Math.max(1,P.total)*100}%"></i></div><span style="width:28px">${n}</span></div>`).join('')+'</div>'
  +'<h3>🧠 أكتر ذكريات اتعلّمها</h3><div>'+(r.topMemories||[]).map(m=>`<div class="trait"><span style="width:auto;flex:1;font-size:13px">${esc(lab[m.id]||m.id)}</span><b>${m.n}</b></div>`).join('')+'</div>'}
-function pet(){if(S.pets<5){S.pets++;S.bond+=1;save();hud();floatText('+1 💗','#ff6f91')}Dog.set('love');Dog.jump();hearts(5);haptic();setTimeout(()=>{if(Dog.mood==='love')Dog.set('happy')},1800)}
+function pet(){if(S.pets<5){S.pets++;S.bond+=1;save();hud();floatText('+1 💗','#ff6f91')}Dog.set('love');Dog.jump();hearts(5);haptic();questEvent('pet');setTimeout(()=>{if(Dog.mood==='love')Dog.set('happy')},1800)}
 function bindDog(){const w=$('dogwrap');w.onclick=e=>{const r=w.getBoundingClientRect();if(e.clientY-r.top<r.height*.6)pet();else{Dog.jump();hearts(1)}}}
 document.addEventListener('pointermove',e=>Dog.look(e.clientX,e.clientY));
 
+function ago(ts){const a=new Date(ts).toLocaleDateString('en-CA'),n=today();if(a===n)return'النهاردة';if(a===yest())return'امبارح';return'قبل '+Math.round((new Date(n)-new Date(a))/864e5)+' يوم'}
 function book(){const all=new Set();BUNDLE.scenes.forEach(s=>s.choices.forEach(c=>[].concat(c.learn||[]).forEach(l=>all.add(l.id))));
  const mine=Object.entries(S.mem).sort((a,b)=>b[1].ts-a[1].ts);$('booksub').textContent=S.name+' اتعلّم '+mine.length+' حاجة من '+Math.max(all.size,mine.length)+' ممكنة';
- const tr={brave:'شجاعة',playful:'مرح',affection:'حنيّة',curious:'فضول'};$('traits').innerHTML=Object.entries(tr).map(([k,v])=>`<div class="trait"><span>${v}</span><div class="bar"><i style="width:${Math.min(100,(S.traits[k]||0)*20)}%"></i></div></div>`).join('')+'<br>';
- $('memgrid').innerHTML=mine.map(([k,m])=>`<div class="mem"><span class="e">${m.icon}</span>${m.label}<small>${new Date(m.ts).toLocaleDateString('ar-EG')}</small></div>`).join('')+Array(Math.max(0,Math.min(4,all.size-mine.length))).fill('<div class="mem lock"><span class="e">❓</span>لسه متعرفش</div>').join('');$('bookov').classList.add('on')}
+ const tr={brave:'شجاعة',playful:'مرح',affection:'حنيّة',curious:'فضول'},lg=S.log||[];
+ $('traits').innerHTML=Object.entries(tr).map(([k,v])=>`<div class="trait"><span>${v}</span><div class="bar"><i style="width:${Math.min(100,(S.traits[k]||0)*20)}%"></i></div></div>`).join('')
+  +'<h3>🗓️ ذكريات '+esc(S.name)+' معاك</h3>'+(lg.length?lg.slice(0,20).map(x=>`<div class="tl"><span class="e">${esc(x.icon)}</span><div>${esc(x.text)}<small>${ago(x.ts)}</small></div></div>`).join(''):'<div class="note">لسه أول الحكاية...</div>')+'<h3>🧠 اللي اتعلّمه</h3>';
+ $('memgrid').innerHTML=mine.map(([k,m])=>`<div class="mem"><span class="e">${esc(m.icon)}</span>${esc(m.label)}<small>${new Date(m.ts).toLocaleDateString('ar-EG')}</small></div>`).join('')+Array(Math.max(0,Math.min(4,all.size-mine.length))).fill('<div class="mem lock"><span class="e">❓</span>لسه متعرفش</div>').join('');$('bookov').classList.add('on')}
 $('bookbtn').onclick=book;$('admbtn').onclick=admin;$('admclose').onclick=()=>$('admov').classList.remove('on');$('bookclose').onclick=()=>$('bookov').classList.remove('on');
 
 async function greet(){const away=S.visit?(Date.now()-S.visit)/36e5:0;S.visit=Date.now();
  const d=today();if(S.day!==d){S.day=d;S.count=0;S.pets=0;S.extra=0}
  if(S.streakDay!==d){const y=new Date(Date.now()-864e5).toLocaleDateString('en-CA');S.streak=S.streakDay===y?S.streak+1:1;S.streakDay=d}save();hud();
  if(TG&&TG.initData&&API_BASE){const r=await api('GET',null,'/api/ad/today?day='+d);if(r&&typeof r.extra==='number'){S.extra=r.extra;save()}}
- const g=pickGreeting(away);if(g){await run(norm(g.lines,g.mood||'neutral'));await sleep(900)}idle()}
+ const g=pickGreeting(away);BUSY=true;if(g){await run(norm(g.lines,g.mood||'neutral'));await sleep(900)}if(away>=6)await showEvent(away);BUSY=false;idle();if(!loginState().claimed)setTimeout(showDaily,700)}
 
 async function begin(){hud();Dog.mount($('dogwrap'),S.coat);bindDog();
  if(!Object.keys(S.seen).length){Dog.set('shy');$('dock').innerHTML='';const sc=pickScene();S.visit=Date.now();S.day=today();S.streak=1;S.streakDay=today();if(sc){await sleep(500);playScene(sc)}else idle()}
  else greet()}
+let ISADMIN=false,BUSY=false,shopTab='food';
+const PETS=[{id:'dog',e:'🐶',n:'كلب',ok:1},{id:'cat',e:'🐱',n:'قطة'},{id:'rabbit',e:'🐰',n:'أرنب'},{id:'parrot',e:'🦜',n:'ببغاء'},{id:'turtle',e:'🐢',n:'سلحفاة'},{id:'hamster',e:'🐹',n:'هامستر'}];
+function migrate(){if(S.migrated!==1){S.gems=(S.gems||0)+20;S.migrated=1}S.gems=S.gems||0;S.inv=S.inv||{};S.worn=S.worn||{};S.login=S.login||{last:'',n:0};S.pet=S.pet||'dog';S.log=S.log||[];S.evSeen=S.evSeen||[]}
 function onboarding(){let coat='golden';const pv=()=>{Dog.mount($('pv'),coat)};
+ $('petgrid').innerHTML=PETS.map(p=>`<button class="pet ${p.ok?'sel':'lock'}" data-id="${p.id}"><span class="pe">${p.e}</span>${p.n}${p.ok?'':'<small>🔒 قريباً</small>'}</button>`).join('');
+ $('petgrid').onclick=e=>{const b=e.target.closest('.pet');if(b&&b.classList.contains('lock'))$('picknote').textContent='ده لسه جاي قريباً 🔒 هنضيفه في تحديث جاي'};
+ $('petgo').onclick=()=>{$('pick').classList.remove('on');pv();Dog.set('happy');$('onb').classList.add('on')};
+ $('petback').onclick=()=>{$('onb').classList.remove('on');$('pick').classList.add('on')};
  $('sws').innerHTML=Object.entries(COATS).map(([k,v])=>`<button class="sw ${k===coat?'on':''}" data-k="${k}" style="background:${v.c}" aria-label="${k}"></button>`).join('');
  $('sws').onclick=e=>{const k=e.target.dataset.k;if(!k)return;coat=k;[...$('sws').children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));pv();Dog.set('happy')};
- pv();Dog.set('happy');$('onb').classList.add('on');
- $('adopt').onclick=()=>{S.coat=coat;S.name=($('nameIn').value||'ريكس').trim();S.first=Date.now();save();$('onb').classList.remove('on');begin()}}
+ $('pick').classList.add('on');
+ $('adopt').onclick=()=>{S.coat=coat;S.pet='dog';S.name=($('nameIn').value||'ريكس').replace(/[<>&"']/g,'').trim()||'ريكس';S.first=Date.now();addLog('🐾','اتقابلتوا لأول مرة');save();$('onb').classList.remove('on');begin()}}
+
+/* ============ shop / daily / toys ============ */
+const SHOP={
+ food:[{id:'bone',icon:'🦴',name:'عظمة',price:8,bond:1,line:'عظمة! النهاردة يوم حظي!'},{id:'cookie',icon:'🍪',name:'بسكويت',price:6,bond:1,line:'مممم... مقرمش! كمان واحدة؟'},{id:'steak',icon:'🥩',name:'ستيك',price:20,bond:3,line:'ده أنا أسعد كلب في العمارة كلها!'},{id:'sevenup',icon:'🥤',name:'سفن أب',price:12,bond:2,line:'الفقاقيع! الفقاقيع بتدغدغني!',mem:'likes_sevenup',line2:'فاكر إني بحبه؟! أنا هعيّط من الفرحة...'}],
+ toy:[{id:'ball',icon:'🎾',name:'كورة',price:25},{id:'teddy',icon:'🧸',name:'دبدوب',price:45},{id:'frisbee',icon:'🥏',name:'فريسبي',price:35}],
+ wear:[{id:'bow',icon:'🎀',name:'فيونكة',price:30,slot:'neck'},{id:'scarf',icon:'🧣',name:'كوفية',price:40,slot:'neck'},{id:'shades',icon:'🕶️',name:'نضارة',price:50,slot:'eyes'},{id:'hat',icon:'🎩',name:'قبعة',price:60,slot:'head'},{id:'crown',icon:'👑',name:'تاج',price:120,slot:'head'}]};
+const TOYS={ball:'<g data-toy="ball" style="cursor:pointer"><circle cx="292" cy="476" r="16" fill="#3aa6ff" stroke="#1f6fb5" stroke-width="3"/><path d="M279 470q13 9 26 0" stroke="#fff" stroke-width="3" fill="none"/></g>',
+ teddy:'<g data-toy="teddy" style="cursor:pointer"><circle cx="64" cy="470" r="19" fill="#c98b5a" stroke="#7a4a22" stroke-width="3"/><circle cx="50" cy="454" r="7" fill="#c98b5a" stroke="#7a4a22" stroke-width="2.5"/><circle cx="78" cy="454" r="7" fill="#c98b5a" stroke="#7a4a22" stroke-width="2.5"/><ellipse cx="64" cy="476" rx="9" ry="7" fill="#f0d0a8"/><circle cx="58" cy="466" r="2.2" fill="#2b1d14"/><circle cx="70" cy="466" r="2.2" fill="#2b1d14"/></g>',
+ frisbee:'<g data-toy="frisbee" style="cursor:pointer"><ellipse cx="318" cy="504" rx="26" ry="9" fill="#ff7a3c" stroke="#b24a12" stroke-width="3"/><ellipse cx="318" cy="501" rx="15" ry="4" fill="#ffb68a"/></g>'};
+function renderToys(){const g=$('room').querySelector('#toys');if(g)g.innerHTML=Object.keys(S&&S.inv||{}).filter(k=>TOYS[k]).map(k=>TOYS[k]).join('')}
+$('room').addEventListener('click',e=>{if(BUSY)return;if(e.target.closest('[data-toy]')){pet();Dog.set('excited');questEvent('toy');setTimeout(()=>Dog.mood==='excited'&&Dog.set('happy'),2000)}else if(e.target.closest('[data-win]'))windowTap()});
+function remount(){Dog.mount($('dogwrap'),S.coat);bindDog()}
+function renderShop(){$('shopgems').textContent=S.gems||0;[...$('shoptabs').children].forEach(b=>b.classList.toggle('on',b.dataset.t===shopTab));
+ $('shopgrid').innerHTML=SHOP[shopTab].map(it=>{const own=!!S.inv[it.id];let act=(own&&shopTab!=='food')?(shopTab==='wear'?(S.worn[it.slot]===it.id?'اقلعه':'البسه'):'عندك ✓'):'💎 '+it.price;
+  return `<button class="item${own&&shopTab!=='food'?' own':''}" data-id="${it.id}"><span class="e">${it.icon}</span>${it.name}<small>${act}</small></button>`}).join('')}
+const shopMsg=t=>{$('shopmsg').textContent=t};
+function openShop(){renderShop();shopMsg('اشتري حاجات لصاحبك بالجواهر 💎');$('shopov').classList.add('on')}
+$('shopbtn').onclick=openShop;$('gemb').onclick=openShop;$('shopclose').onclick=()=>$('shopov').classList.remove('on');
+$('shoptabs').onclick=e=>{const t=e.target.dataset.t;if(t){shopTab=t;renderShop()}};
+$('shopgrid').onclick=e=>{const b=e.target.closest('.item');if(!b)return;const it=SHOP[shopTab].find(x=>x.id===b.dataset.id),own=!!S.inv[it.id];
+ if(shopTab==='wear'&&own){if(S.worn[it.slot]===it.id)delete S.worn[it.slot];else S.worn[it.slot]=it.id;save();remount();renderShop();return}
+ if(own)return shopMsg('ده عندك بالفعل ✓');
+ if(shopTab==='food'&&BUSY)return shopMsg('استنى لما يخلّص كلامه الأول 😊');
+ if((S.gems||0)<it.price)return shopMsg('مش كفاية جواهر 💎 خد الجايزة اليومية وكمّل حوارات');
+ S.gems-=it.price;
+ if(shopTab==='food'){save();hud();feed(it);return}
+ S.inv[it.id]=1;if(shopTab==='wear'){S.worn[it.slot]=it.id;remount()}else renderToys();
+ save();hud();renderShop();haptic('ok');shopMsg(shopTab==='toy'?'اتحطت في الأوضة 🎉 اضغط عليها وشوفه بيلعب':'عليه حلو أوي 😍')};
+async function feed(it){BUSY=true;$('shopov').classList.remove('on');let b=it.bond||1,line=it.line;if(it.mem&&S.mem[it.mem]){b+=2;line=it.line2||line}
+ const before=level(S.bond).i;S.bond+=b;save();hud();Dog.set('excited');Dog.jump();hearts(4);await say({text:line,mood:'excited'});floatText('+'+b+' 💗','#ff6f91');
+ const after=level(S.bond).i;if(after>before)await levelUp(after);await sleep(1400);BUSY=false;idle()}
+const REWARDS=[10,10,15,15,20,20,50],yest=()=>new Date(Date.now()-864e5).toLocaleDateString('en-CA');
+function loginState(){const L=(S&&S.login)||{last:'',n:0};if(L.last===today())return{claimed:true,n:L.n};return{claimed:false,n:L.last===yest()?L.n:0}}
+function showDaily(){const st=loginState(),idx=st.claimed?(S.login.n-1)%7:st.n%7;
+ $('dgrid').innerHTML=REWARDS.map((r,i)=>{const done=i<idx||(i===idx&&st.claimed),cur=i===idx&&!st.claimed;return `<div class="day${done?' done':''}${cur?' cur':''}${i===6?' big':''}"><small>يوم ${i+1}</small><span class="e">${done?'✅':i===6?'🎁':'💎'}</span>${r}</div>`}).join('');
+ $('dsub').textContent=st.claimed?'خدت جايزة النهاردة. ارجع بكرة عشان السلسلة ماتتقطعش 🔥':'ادخل كل يوم والجوايز بتكبر، واليوم السابع فيه مفاجأة.';
+ const c=$('dclaim');c.textContent=st.claimed?'خدتها ✓':'خد '+REWARDS[idx]+' 💎';c.disabled=st.claimed;c.className=st.claimed?'btn alt':'btn';$('dailyov').classList.add('on')}
+$('dclaim').onclick=()=>{const st=loginState();if(st.claimed)return;S.gems=(S.gems||0)+REWARDS[st.n%7];S.login={last:today(),n:st.n+1};save();hud();haptic('ok');confetti();showDaily()};
+$('dailybtn').onclick=showDaily;$('dclose').onclick=()=>$('dailyov').classList.remove('on');
+
+/* ============ log / events / quests ============ */
+function addLog(icon,text){S.log=S.log||[];S.log.unshift({ts:Date.now(),icon,text});S.log=S.log.slice(0,80)}
+async function showEvent(away){const seen=(S.evSeen||[]).slice(-4),c=(BUNDLE.events||[]).filter(e=>ok(e.when,away)&&!seen.includes(e.id)).map(e=>({o:e,w:(e.when&&(e.when.hasMemory||e.when.hasAny))?3:1})),e=c.length?wpick(c):null;if(!e)return;
+ const g=e.gems||4;$('evic').textContent=e.icon;$('evtx').textContent=T(e.text);$('evg').textContent=g;Dog.set(e.mood||'happy');$('evov').classList.add('on');haptic();
+ await new Promise(r=>$('evok').onclick=r);$('evov').classList.remove('on');S.gems=(S.gems||0)+g;S.evSeen=[...(S.evSeen||[]),e.id].slice(-10);addLog(e.icon,T(e.text));save();hud();floatText('+'+g+' 💎','#1f6fb5')}
+const QUESTS=[
+ {id:'window',text:'نفسي أشم الهوا... ممكن تفتحلي الشباك؟',hint:'اضغط على الشباك في الأوضة',done:'آاااه! ريحة الدنيا حلوة أوي. شكراً!'},
+ {id:'pet3',text:'محتاج شوية دلع النهاردة.',hint:'دلّعه 3 مرات (اضغط على راسه)',need:3,done:'ده أحلى دلع! حاسس إني أخف 10 كيلو.'},
+ {id:'moon',text:'نفسي أشوف القمر... تبصّ معايا من الشباك؟',hint:'اضغط على الشباك بالليل',night:1,done:'القمر لسه ماشي ورايا. قلتلك!'},
+ {id:'toy',text:'عايز ألعب... فيه لعبة نلعب بيها؟',hint:'اضغط على لعبة في الأوضة (اشتري واحدة من المتجر)',toy:1,done:'هاف! أحسن لعبة في حياتي!'}];
+const hash=t=>[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+function ensureQuest(){const d=today();if(S.quest&&S.quest.day===d)return;const t=tod(),own=Object.keys(S.inv||{}).some(k=>TOYS[k]),el=QUESTS.filter(q=>(!q.night||t==='night'||t==='evening')&&(!q.toy||own));S.quest={day:d,id:el[hash(d+S.name)%el.length].id,n:0,done:0};save()}
+function questCard(dock){const q=S.quest,def=q&&QUESTS.find(x=>x.id===q.id);if(!def||q.day!==today())return;const d=document.createElement('div');d.className='quest';
+ d.innerHTML=q.done?'✅ لبّيت طلب النهاردة':'🎯 '+esc(def.text)+'<small>'+esc(def.hint)+(def.need?' ('+(q.n||0)+'/'+def.need+')':'')+'</small>';dock.appendChild(d)}
+function questEvent(t){const q=S.quest;if(!q||q.done||q.day!==today())return;const def=QUESTS.find(x=>x.id===q.id);if(!def)return;
+ if(def.id==='pet3'&&t==='pet'){q.n=(q.n||0)+1;if(q.n>=def.need)questDone();else save()}else if(def.id==='toy'&&t==='toy')questDone()}
+async function questDone(){const q=S.quest,def=QUESTS.find(x=>x.id===q.id);q.done=1;S.gems=(S.gems||0)+5;addLog('🎯',S.name+' طلب: '+def.text.replace('...','')+' وإنت لبّيت طلبه');save();hud();floatText('+5 💎','#1f6fb5');haptic('ok');
+ if(!BUSY){BUSY=true;Dog.set('excited');Dog.jump();hearts(4);await say({text:def.done,mood:'excited'});await sleep(1600);BUSY=false;idle()}}
+async function flavor(t){if(BUSY)return;BUSY=true;Dog.set('curious');await say({text:t,mood:'curious'});await sleep(1500);BUSY=false;idle()}
+function windowTap(){const q=S.quest,def=q&&QUESTS.find(x=>x.id===q.id);
+ if(def&&!q.done&&q.day===today()&&(def.id==='window'||def.id==='moon')){if(def.id==='moon'&&!['night','evening'].includes(tod()))return flavor('استنى لما القمر يطلع 🌙');return questDone()}
+ flavor(['الهوا حلو النهاردة!','في ناس كتير تحت... مين فيهم صاحبي؟','هاف! شكلها هتمطر.'][Math.floor(Math.random()*3)])}
 
 (async function init(){
  if(TG){TG.ready();TG.expand();try{TG.setHeaderColor('#fffaf0');TG.setBackgroundColor('#fff6e6');TG.disableVerticalSwipes&&TG.disableVerticalSwipes()}catch(e){}const u=TG.initDataUnsafe&&TG.initDataUnsafe.user;if(u&&u.first_name)USER=u.first_name}
  buildRoom(tod());initAds();
- try{const m=await (await fetch('data/manifest.json')).json();for(const f of m){const d=await (await fetch('data/'+f)).json();if(f.startsWith('greet'))BUNDLE.greetings.push(...d);else BUNDLE.scenes.push(...d)}}catch(e){console.error(e)}
- S=load();const remote=await api('GET');if(remote&&remote.admin)$('admbtn').style.display='';if(remote&&remote.state&&(!S||(remote.state.upd||0)>(S.upd||0)))S=remote.state;
- if(!S){S=defState();onboarding()}else begin()})();
+ try{const m=await (await fetch('data/manifest.json')).json();for(const f of m){const d=await (await fetch('data/'+f)).json();if(f.startsWith('greet'))BUNDLE.greetings.push(...d);else if(f.startsWith('event'))BUNDLE.events.push(...d);else BUNDLE.scenes.push(...d)}}catch(e){console.error(e)}
+ S=load();const remote=await api('GET');if(remote&&remote.admin){ISADMIN=true;$('admbtn').style.display=''}if(remote&&remote.state&&(!S||(remote.state.upd||0)>(S.upd||0)))S=remote.state;
+ if(S)migrate();if(!S){S=defState();renderToys();onboarding()}else{renderToys();begin()}})();
 </script>
 </body>
 </html>

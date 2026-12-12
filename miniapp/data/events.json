@@ -1,0 +1,13 @@
+[
+{"id":"ev-butterfly","icon":"🦋","mood":"happy","gems":4,"text":"وإنت غايب، {name} لقى فراشة وجري وراها نص ساعة. وقعت منه، وفضل يبصلها وهي بتطير. كان مبسوط."},
+{"id":"ev-sock","icon":"🧦","mood":"shy","gems":3,"text":"{name} خبّى شراب جديد تحت السجادة. فاكر إنك مش واخد بالك."},
+{"id":"ev-gift","icon":"📦","mood":"love","gems":6,"text":"{name} سابلك هدية قدام الباب: كورة مبلولة وعليها ورقة مكتوب فيها 'وحشتني'."},
+{"id":"ev-pigeon","icon":"🕊️","mood":"proud","gems":4,"text":"حمامة وقفت على الشباك، و{name} قعد يتفرج عليها من غير ما يزعق. فخور بنفسه جداً."},
+{"id":"ev-couch","icon":"🛋️","mood":"sleepy","gems":3,"text":"{name} نام على مكانك على الكنبة، وقاعد مستنيك تلاقيه."},
+{"id":"ev-ant","icon":"🐜","mood":"curious","gems":4,"text":"{name} لقى نملة ومشي وراها لحد الحيطة. دلوقتي هو متأكد إن في عالم تاني ورا الحيطة."},
+{"id":"ev-count","icon":"🔢","mood":"shy","gems":5,"when":{"awayHoursMin":24},"text":"إنت غبت كتير. {name} عدّ لحد 100 تلات مرات، وبعدين نام قدام الباب."},
+{"id":"ev-sevenup","icon":"🥤","mood":"curious","gems":4,"when":{"hasMemory":["likes_sevenup"]},"text":"{name} شمّ علبة السفن أب الفاضية للمرة العاشرة. مصمّم إن لسه فيها أمل."},
+{"id":"ev-vacuum","icon":"🧹","mood":"proud","gems":4,"when":{"hasAny":["knows_vacuum","beat_vacuum_fear"]},"text":"المكنسة اتحرّكت من مكانها، و{name} قعد يحرسها طول اليوم عشان محدش يتخض."},
+{"id":"ev-scent","icon":"🧣","mood":"love","gems":5,"when":{"hasMemory":["sleeps_on_your_scent"]},"text":"{name} نام على حاجة من ريحتك، ومحدش قدر يصحّيه."},
+{"id":"ev-book","icon":"📚","mood":"curious","gems":5,"when":{"hasMemory":["reads_books"]},"text":"{name} رجع للكتاب وقعد يقلّب فيه. بيقول إن الصفحات ريحتها أحسن من الأول."}
+]
