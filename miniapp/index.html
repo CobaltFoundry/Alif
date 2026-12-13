@@ -75,6 +75,9 @@ input.name{font:900 22px Cairo;text-align:center;padding:10px;border-radius:16px
 .tl{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:2px dashed #f1dcb8;font-weight:700;font-size:14px;line-height:1.6}.tl .e{font-size:24px}.tl small{display:block;color:#9a7a55;font-size:12px}
 #room>rect:not([data-win]){pointer-events:none}.winfx .sashL{animation:swL 2.4s ease-in-out forwards}.winfx .sashR{animation:swR 2.4s ease-in-out forwards}.winfx .gust{animation:gust 2.4s ease-in-out forwards}
 @keyframes swL{0%{transform:scaleX(1)}20%,80%{transform:scaleX(.18)}100%{transform:scaleX(1)}}@keyframes swR{0%{transform:scaleX(1)}20%,80%{transform:scaleX(.18)}100%{transform:scaleX(1)}}@keyframes gust{0%{opacity:0;transform:translateX(-30px)}30%,70%{opacity:.9}100%{opacity:0;transform:translateX(50px)}}
+.prop{position:absolute;left:14%;bottom:20%;font-size:38px;z-index:5;pointer-events:none;animation:propb 1.4s ease-in-out infinite;filter:drop-shadow(0 3px 3px #0004)}@keyframes propb{50%{transform:translateY(-10px) rotate(8deg)}}
+.actchip{position:absolute;left:50%;transform:translateX(-50%);bottom:4px;z-index:5;background:#fffaf0ee;border:2px solid #e8b878;border-radius:14px;padding:3px 12px;font-weight:800;font-size:13px;pointer-events:none;white-space:nowrap}
+.stage.talk .prop,.stage.talk .actchip{display:none!important}
 .qchip{position:absolute;top:8px;left:8px;z-index:4;background:#fffaf0ee;border:3px dashed #e8b878;border-radius:16px;padding:5px 10px;font-weight:800;font-size:13px;max-width:62%;line-height:1.5;cursor:pointer}.qchip small{font-weight:700;color:#9a7a55;font-size:12px;margin-top:2px}.qchip.done{opacity:.65}.stage.talk .qchip{display:none!important}
 .paw{position:absolute;left:10px;bottom:12px;z-index:6;width:68px;height:68px;border-radius:20px;background:none;padding:0;filter:drop-shadow(0 6px 8px #7a4a2255);animation:pawp 2.6s ease-in-out infinite}.paw img{width:100%;height:100%;display:block}.paw:active{transform:scale(.9);animation:none}@keyframes pawp{50%{transform:scale(1.07)}}
 .inv{position:fixed;inset:0;background:#0007;z-index:50;display:flex;align-items:flex-end}.inv>div{background:var(--card);width:100%;border-radius:26px 26px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 18px);text-align:center}.inv h3{margin:0 0 6px;font-size:21px}.inv p{margin:6px 0 12px;color:#8a6a4a;font-size:14px;line-height:1.7}.inv .btn{margin-top:8px}
@@ -463,7 +466,7 @@ let curLines=null,advance=null;
 function hud(){const l=level(S.bond);$('dname').textContent=S.name;$('lvname').textContent=l.name;$('bond').style.width=l.pct+'%';$('streak').textContent='🔥 '+S.streak;$('gems').textContent=S.gems||0;$('dailydot').style.display=loginState().claimed?'none':'';
  const n=Object.keys(S.mem).length;$('memcount').textContent=n;$('memcount').style.display=n?'':'none'}
 function haptic(t){try{if(typeof sfx==='function'){if(t==='ok')sfx('coin');else if(t!=='quiet')sfx('tap')}}catch(e){}try{TG&&TG.HapticFeedback&&(t==='ok'?TG.HapticFeedback.notificationOccurred('success'):TG.HapticFeedback.impactOccurred('light'))}catch(e){}}
-async function say(line){Dog.set(line.mood||'neutral');const b=$('bubble'),t=$('btext');$('tap').style.display='none';b.classList.add('on');$('stage').classList.add('talk');t.textContent='';
+async function say(line){Dog.set(line.mood||'neutral');const b=$('bubble'),t=$('btext');$('tap').style.display='none';b.classList.add('on');$('stage').classList.add('talk');showAct(null);t.textContent='';
  const txt=T(line.text);let skip=false;const h=()=>skip=true;b.addEventListener('pointerdown',h,{once:true});
  for(const ch of txt){if(skip){t.textContent=txt;break}t.textContent+=ch;await sleep(/[،.!؟?…]/.test(ch)?110:28)}
  b.removeEventListener('pointerdown',h);haptic()}
@@ -489,13 +492,13 @@ async function playScene(sc){BUSY=true;S.lastTone=sc.tone||'fun';S.seen[sc.id]=D
 async function levelUp(i){addLog('🎉','بقيتوا: '+LEVELS[i].name);const el=$('lvl');Dog.mount($('lvPv'),S.coat);Dog.set('love');$('lvT').textContent='🎉 '+LEVELS[i].name;$('lvS').textContent=S.name+' بقى بيثق فيك أكتر. اتفتحت حوارات جديدة بينكم.';el.classList.add('on');confetti();haptic('ok');
  await new Promise(r=>$('lvOk').onclick=r);el.classList.remove('on');Dog.mount($('dogwrap'),S.coat);bindDog()}
 function nextTalk(){const d=new Date();d.setHours(24,0,0,0);const h=Math.ceil((d-Date.now())/36e5);return h}
+let NAP=false;
 function idle(){const dock=$('dock');dock.innerHTML='';$('stage').classList.remove('talk');$('bubble').classList.remove('on');ensureQuest();questChip();
- const l=left(),sc=l>0?pickScene():null,sleepy=!sc&&l<=0;
+ const l=left(),sc=l>0?pickScene():null,sleepy=NAP&&!sc;if(sc)NAP=false;
  const note=t=>{const n=document.createElement('div');n.className='note';n.textContent=t;dock.appendChild(n)};
  setSleep(sleepy);if(!sleepy)Dog.set(['happy','neutral','curious'][Math.floor(Math.random()*3)]);
  if(sc){const b=document.createElement('button');b.className='btn';b.textContent='💬 '+S.name+' عنده كلام معاك';b.onclick=()=>playScene(sc);dock.appendChild(b);if(!DEV)note('باقي '+l+' حوار النهاردة')}
- else if(sleepy){note('😴 '+S.name+' نايم... اضغط عليه يتدلّع');adBtn(dock)}
- else note(S.name+' خلّص الكلام اللي عنده دلوقتي. هيفكّر في حاجات جديدة.')}
+ else{if(l<=0)adBtn(dock);if(sleepy)note('😴 '+S.name+' بياخد قيلولة... اضغط عليه يتدلّع');else note(S.name+(l<=0?' خلّص حكايات النهاردة وراجع للعب 🎾':' بيفكّر في حاجات جديدة...'))}}
 let adErr=false;
 function initAds(){if(!ADS.src||!ADS.zone||!ADS.fn)return;const e=document.createElement('script');e.src=ADS.src;e.dataset.zone=ADS.zone;e.dataset.sdk=ADS.fn;e.onerror=()=>{adErr=true};document.head.appendChild(e)}
 const errMsg=e=>{try{return String(e&&(e.message||e.error||e.reason)||(typeof e==='string'?e:JSON.stringify(e))||'').slice(0,60)}catch(x){return''}};
@@ -685,7 +688,7 @@ function startSnore(){stopSnore();snoreT=setInterval(snoreOnce,3800);setTimeout(
 function stopSnore(){clearInterval(snoreT);snoreT=null}
 const isSleep=()=>!!(Dog.el&&Dog.el.dataset.pose==='sleep');
 function setSleep(on){const w=$('dogwrap'),cur=isSleep();if(on&&!cur){Dog.sleep(w,S.coat);bindDog();startSnore()}else if(!on&&cur){stopSnore();remount()}}
-async function wakeUp(){if(BUSY)return;BUSY=true;stopSnore();remount();Dog.set('sleepy');hearts(3);haptic();if(S.pets<5){S.pets++;S.bond+=1;save();hud();floatText('+1 💗','#ff6f91')}
+async function wakeUp(){if(BUSY)return;BUSY=true;NAP=false;showAct(null);stopSnore();remount();Dog.set('sleepy');hearts(3);haptic();if(S.pets<5){S.pets++;S.bond+=1;save();hud();floatText('+1 💗','#ff6f91')}
  say({text:['هممم... خمس دقايق كمان...','زززز... هاه؟ إنت؟ ...حلو.','ما تصحّينيش... ادلّعني بس.'][Math.floor(Math.random()*3)],mood:'sleepy'});questEvent('pet');await sleep(3200);BUSY=false;idle()}
 $('sndbtn').textContent=SND?'🔊':'🔇';
 $('sndbtn').onclick=()=>{SND=!SND;try{localStorage.setItem('alif_snd',SND?'1':'0')}catch(e){}$('sndbtn').textContent=SND?'🔊':'🔇';if(SND){actx();if(isSleep())startSnore()}else stopSnore()};
@@ -693,7 +696,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSnore()
 ['pointerdown','touchstart','click'].forEach(ev=>document.addEventListener(ev,()=>{if(SND)actx()},{passive:true}));
 
 $('pawbtn').onclick=()=>{if(isSleep())return wakeUp();if(BUSY)return;pet()};
-const REF_GEMS=40,NEW_GEMS=30,BOT_USER='';
+const REF_GEMS=40,NEW_GEMS=30,BOT_USER='Alifappbot';
 async function refSync(){const c=await api('POST',{}, '/api/ref/claim');if(!c)return;let g=0;if(c.inviter)g+=c.inviter*REF_GEMS;if(c.invitee)g+=NEW_GEMS;if(g){S.gems=(S.gems||0)+g;save();hud();floatText('+'+g+' 💎','#2fa8ff');haptic('ok');if(c.invitee)addLog&&addLog('🎁','انضميت بدعوة صديق وخدت '+NEW_GEMS+' 💎');if(c.inviter)addLog&&addLog('👥','صديق انضم بدعوتك! +'+(c.inviter*REF_GEMS)+' 💎')}}
 async function openInvite(){const ov=document.createElement('div');ov.className='inv';ov.innerHTML='<div><h3>👥 ادعو صاحب</h3><p>كل صديق يدخل أليف من لينك دعوتك تاخد <b>'+REF_GEMS+' 💎</b> وهو ياخد <b>'+NEW_GEMS+' 💎</b> هدية ترحيب. (لحد 10 أصدقاء)</p><div id="invb">⏳</div><button class="btn" id="invx" style="background:#ffe3b8;color:#6b4423;box-shadow:0 4px 0 #e8b878">رجوع</button></div>';document.body.appendChild(ov);$('invx').onclick=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)ov.remove()};
  let r=await api('GET',null,'/api/ref/info');const b=$('invb');if(!b)return;const uid=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user&&TG.initDataUnsafe.user.id;if((!r||!r.link)&&BOT_USER&&uid)r=Object.assign({total:0,max:10},r||{},{link:'https://t.me/'+BOT_USER+'?start=ref_'+uid});if(!r||!r.link){b.innerHTML='<p style="color:#c0392b">اللينك مش جاهز لسه: لازم السيرفر يتحدّث ويتحط اسم البوت.</p>';return}
@@ -701,12 +704,31 @@ async function openInvite(){const ov=document.createElement('div');ov.className=
  $('invs').onclick=()=>{const txt='تعالى اتعرّف على حيوانك الأليف في أليف 🐾 حيوان بيفتكرك بجد!';const u='https://t.me/share/url?url='+encodeURIComponent(r.link)+'&text='+encodeURIComponent(txt);if(TG&&TG.openTelegramLink)TG.openTelegramLink(u);else window.open(u,'_blank')}}
 $('invbtn').onclick=openInvite;
 
+/* ===== حياة الحيوان: بيعمل حاجات بدل ما ينام ===== */
+const ACTS=()=>{const pt=S.pet||'dog',P={dog:['⚽','🦴'],cat:['🧶','🐟'],rabbit:['🥕','🌿'],hamster:['🌻','🎡'],turtle:['🍃','🍓'],parrot:['🎵','🌰']}[pt]||['⚽','🦴'];
+ const a=[{p:P[0],t:'بيلعب',m:'excited',j:1},{p:P[1],t:'بياكل حاجة حلوة',m:'happy'},{p:'🪟',t:'بيبص من الشباك',m:'curious'},{p:'📖',t:'بيتفرج على كتاب',m:'curious'},{p:'💭',t:'سرحان في حاجة',m:'neutral'},{p:'🌀',t:'بيلف حوالين نفسه',m:'excited',j:1},{p:'👀',t:'بيراقب الأوضة',m:'curious'}];
+ if(S.room&&S.room.tv)a.push({p:'🎮',t:'بيلعب بلايستيشن',m:'excited',j:1},{p:'🎮',t:'مستني دوره في البلايستيشن',m:'curious'});
+ if(S.room&&S.room.desk)a.push({p:'💻',t:'قاعد على الكمبيوتر',m:'curious'});
+ if(S.room&&S.room.bed)a.push({p:'🛏️',t:'بيجرّب السرير',m:'happy'});
+ return a};
+let lastAct=-1,actT=null;
+function showAct(a){let pr=$('prop');if(!pr){pr=document.createElement('div');pr.id='prop';pr.className='prop';$('stage').appendChild(pr);const ac=document.createElement('div');ac.id='actchip';ac.className='actchip';$('stage').appendChild(ac)}
+ pr.textContent=a?a.p:'';pr.style.display=a?'':'none';const c=$('actchip');c.textContent=a?S.name+' '+a.t:'';c.style.display=a?'':'none'}
+function lifeTick(){if(document.hidden||BUSY||!S||!Dog.el)return;if(['onb','pick'].some(i=>$(i)&&$(i).classList.contains('on')))return;
+ if(document.querySelector('.inv,.ov.on'))return;
+ const nightish=tod()==='night';
+ if(isSleep()){if(Math.random()<.5){NAP=false;setSleep(false);pickAct()}return}
+ if((left()<=0||nightish)&&Math.random()<(nightish?.3:.15)){NAP=true;showAct(null);setSleep(true);const g=$('actchip');return}
+ pickAct()}
+function pickAct(){const A=ACTS();let i;do{i=Math.floor(Math.random()*A.length)}while(i===lastAct&&A.length>1);lastAct=i;const a=A[i];showAct(a);Dog.set(a.m);if(a.j)Dog.jump();haptic('quiet')}
+function startLife(){clearInterval(actT);actT=setInterval(lifeTick,11000);setTimeout(lifeTick,1800)}
+
 (async function init(){
  if(TG){TG.ready();TG.expand();try{TG.setHeaderColor('#fffaf0');TG.setBackgroundColor('#fff6e6');TG.disableVerticalSwipes&&TG.disableVerticalSwipes()}catch(e){}const u=TG.initDataUnsafe&&TG.initDataUnsafe.user;if(u&&u.first_name)USER=u.first_name}
  buildRoom(tod());initAds();
  try{const m=await (await fetch('data/manifest.json')).json();for(const f of m){const d=await (await fetch('data/'+f)).json();if(f.startsWith('greet'))BUNDLE.greetings.push(...d);else if(f.startsWith('event'))BUNDLE.events.push(...d);else BUNDLE.scenes.push(...d)}}catch(e){console.error(e)}
  S=load();const remote=await api('GET');if(remote&&remote.admin){ISADMIN=true;$('admbtn').style.display=''}if(remote&&remote.state&&(!S||(remote.state.upd||0)>(S.upd||0)))S=remote.state;
- if(S)migrate();if(!S){S=defState();redraw();onboarding()}else{redraw();begin()}setTimeout(refSync,2500)})();
+ if(S)migrate();if(!S){S=defState();redraw();onboarding()}else{redraw();begin()}setTimeout(refSync,2500);startLife()})();
 </script>
 </body>
 </html>
