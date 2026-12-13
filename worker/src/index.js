@@ -82,6 +82,40 @@ async function stats(env) {
     ads:{week, claims, viewers7:viewers, totalRevenue:total.r, totalEvents:total.n, mode:(await env.DB.prepare('SELECT 1 x FROM ad_events LIMIT 1').first()) ? 'verified' : 'trusted'}};
 }
 
+let refsReady = false;
+async function ensureRefs(env) {
+  if (refsReady) return;
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS refs(invitee INTEGER PRIMARY KEY, inviter INTEGER, ts INTEGER, c_inv INTEGER DEFAULT 0, c_new INTEGER DEFAULT 0)').run();
+  refsReady = true;
+}
+const REF_MAX = 10;
+let botUser = '';
+async function botName(env) {
+  if (env.BOT_USERNAME) return env.BOT_USERNAME;
+  if (!botUser) { try { const r = await (await tg(env, 'getMe', {})).json(); botUser = (r.result && r.result.username) || ''; } catch {} }
+  return botUser;
+}
+async function refInfo(env, user) {
+  await ensureRefs(env);
+  const a = await env.DB.prepare('SELECT COUNT(*) n FROM refs WHERE inviter=?').bind(user.id).first();
+  const b = await env.DB.prepare('SELECT COUNT(*) n FROM refs WHERE inviter=? AND c_inv=0').bind(user.id).first();
+  const c = await env.DB.prepare('SELECT COUNT(*) n FROM refs WHERE invitee=? AND c_new=0').bind(user.id).first();
+  const nm = await botName(env);
+  return {link: nm ? `https://t.me/${nm}?start=ref_${user.id}` : '', total: a.n, pending: b.n, bonus: c.n, max: REF_MAX};
+}
+async function refClaim(env, user) {
+  await ensureRefs(env);
+  const done = (await env.DB.prepare('SELECT COUNT(*) n FROM refs WHERE inviter=? AND c_inv=1').bind(user.id).first()).n;
+  let inviter = 0;
+  const room = Math.max(0, REF_MAX - done);
+  if (room > 0) {
+    const rows = (await env.DB.prepare('SELECT invitee FROM refs WHERE inviter=? AND c_inv=0 ORDER BY ts LIMIT ?').bind(user.id, room).all()).results || [];
+    for (const r of rows) { const u = await env.DB.prepare('UPDATE refs SET c_inv=1 WHERE invitee=? AND c_inv=0').bind(r.invitee).run(); if (u.meta && u.meta.changes) inviter++; }
+  }
+  const nw = await env.DB.prepare('UPDATE refs SET c_new=1 WHERE invitee=? AND c_new=0').bind(user.id).run();
+  return {inviter, invitee: nw.meta && nw.meta.changes ? 1 : 0};
+}
+
 async function api(req, env, url) {
   const user = await verify(req.headers.get('x-init-data') || '', env.BOT_TOKEN); if (!user) return json({error:'auth'}, 401);
   const path = url.pathname;
@@ -95,6 +129,8 @@ async function api(req, env, url) {
       return json({ok:true});
     }
   }
+  if (path === '/api/ref/info' && req.method === 'GET') return json(await refInfo(env, user));
+  if (path === '/api/ref/claim' && req.method === 'POST') return json(await refClaim(env, user));
   if (path === '/api/ad/today' && req.method === 'GET') { await ensureAds(env); const d = url.searchParams.get('day') || ''; return json({extra: /^\d{4}-\d{2}-\d{2}$/.test(d) ? await dayCount(env, user.id, d) : 0}); }
   if (path === '/api/ad/claim' && req.method === 'POST') return adClaim(req, env, user);
   if (path === '/api/admin/stats' && req.method === 'GET') return isAdmin(env, user.id) ? json(await stats(env)) : json({error:'forbidden'}, 403);
@@ -106,7 +142,9 @@ async function webhook(req, env) {
   try {
     const u = await req.json(), m = u.message; if (!m || !m.text) return new Response('ok');
     const chat = m.chat.id, t = m.text.trim();
-    if (t.startsWith('/start')) { await env.DB.prepare('INSERT INTO players(user_id,chat_id,first_name) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET chat_id=excluded.chat_id,notify=1').bind(m.from.id, chat, m.from.first_name).run();
+    if (t.startsWith('/start')) {
+      try { const mm = /^\/start(?:@\w+)?\s+ref_(\d+)/.exec(t); if (mm && Number(mm[1]) !== m.from.id) { await ensureRefs(env); const ex = await env.DB.prepare('SELECT 1 x FROM players WHERE user_id=?').bind(m.from.id).first(); if (!ex) await env.DB.prepare('INSERT OR IGNORE INTO refs(invitee,inviter,ts) VALUES(?,?,?)').bind(m.from.id, Number(mm[1]), Date.now()).run(); } } catch (e) { console.log('ref error', e && e.message); }
+      await env.DB.prepare('INSERT INTO players(user_id,chat_id,first_name) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET chat_id=excluded.chat_id,notify=1').bind(m.from.id, chat, m.from.first_name).run();
       await tg(env, 'sendMessage', {chat_id:chat, text:'أهلاً يا ' + m.from.first_name + ' 🐶\nفي صاحب جديد مستنيك... اضغط وتعرّف عليه.', reply_markup:openBtn(env, 'افتح أليف 🐾')}); }
     else if (t.startsWith('/stop')) { await env.DB.prepare('UPDATE players SET notify=0 WHERE user_id=?').bind(m.from.id).run(); await tg(env, 'sendMessage', {chat_id:chat, text:'تمام، مش هبعتلك إشعارات. ابعت /start لو غيّرت رأيك.'}); }
     else if (t.startsWith('/id')) await tg(env, 'sendMessage', {chat_id:chat, text:'رقمك على تليجرام: ' + m.from.id});
