@@ -407,6 +407,15 @@ return `<svg class="dog sleepdog" viewBox="0 0 300 300" data-pose="sleep">
 <path d="M82 214Q92 224 102 214M116 212Q126 222 136 212" fill="none" stroke="#2b1d14" stroke-width="4.5" stroke-linecap="round"/><path d="M62 250Q72 258 84 250" fill="none" stroke="#2b1d14" stroke-width="3" stroke-linecap="round"/>
 <path d="M108 184C154 170 170 226 142 252C126 258 112 242 108 222Z" fill="${k.e}" stroke="${k.ln}" stroke-width="3"/>
 </g><g class="zz"><text x="38" y="190">z</text><text x="62" y="160">Z</text><text x="90" y="126">Z</text></g></svg>`}
+function lakeArt(t){const C={morning:['#9fcfb0','#6fb28a','#b6e0f2','#fff6d0'],afternoon:['#7cc77f','#4fa862','#63bdf0','#ffffff'],evening:['#9b6a8c','#6e4668','#f3a57c','#ffe0a0'],night:['#27585a','#173a3d','#1d3270','#ffe9a8']}[t],lit=t==='night'||t==='evening';
+return `<clipPath id="wcl"><rect x="45" y="73" width="116" height="132" rx="4"/></clipPath><g clip-path="url(#wcl)">
+<path d="M45 156Q62 126 84 144Q100 128 122 148Q140 132 161 150V205H45Z" fill="${C[0]}"/>
+<path d="M45 166Q70 146 96 162Q124 144 161 164V205H45Z" fill="${C[1]}"/>
+<rect x="45" y="168" width="116" height="37" fill="${C[2]}"/>
+<ellipse cx="${t==='night'?'128':'118'}" cy="176" rx="${t==='night'?'8':'14'}" ry="2.4" fill="#fff" opacity=".45"/><path d="M58 182h22M92 190h30M70 196h24" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".4"/>
+<path d="M104 205L112 174H138L146 205Z" fill="#9a6a3a"/><path d="M112 174H138M110 182H140M108 190H142M106 198H144" stroke="#6b4423" stroke-width="1.6"/>
+<rect x="140" y="152" width="3.6" height="24" fill="#6b4423"/><rect x="134" y="150" width="14" height="3" rx="1.5" fill="#6b4423"/>
+${lit?'<circle cx="141" cy="160" r="12" fill="url(#lg)"/>':''}<rect x="138.4" y="154" width="6.4" height="9" rx="2" fill="${lit?'#ffd45a':'#d9c9a8'}" stroke="#6b4423" stroke-width="1.2"/></g>`}
 function buildRoom(t){
  const sky={morning:['#9fd8ff','#e6f6ff'],afternoon:['#6cc0ff','#bfe6ff'],evening:['#ff9a5c','#ffd29a'],night:['#10173a','#2a3a7a']}[t];
  const wall={morning:'#ffe9c7',afternoon:'#ffe3b5',evening:'#f9c99a',night:'#8f7bb0'}[t];
@@ -422,7 +431,7 @@ ${floorArt(R.floor,floor)}
 ${rugArt(R.rug)}${bedArt(R.bed)}
 <rect x="38" y="66" width="130" height="146" rx="10" fill="#fff" stroke="#8b5a2b" stroke-width="7"/><rect x="45" y="73" width="116" height="132" rx="4" fill="url(#sk)"/>
 ${night?`<circle cx="130" cy="108" r="16" fill="#fff6c8"/><circle cx="138" cy="102" r="14" fill="#1a2250"/>${stars}`:t==='evening'?`<circle cx="103" cy="190" r="24" fill="#ffefb0"/>`:`<circle cx="130" cy="106" r="17" fill="#fff7b0"/><ellipse cx="80" cy="130" rx="22" ry="8" fill="#fff" opacity=".9"/><ellipse cx="94" cy="124" rx="14" ry="8" fill="#fff" opacity=".9"/>`}
-<path d="M103 73v132M45 139h116" stroke="#8b5a2b" stroke-width="5"/><rect x="30" y="208" width="146" height="9" rx="3" fill="#8b5a2b"/>
+${lakeArt(t)}<path d="M103 73v132M45 139h116" stroke="#8b5a2b" stroke-width="5"/><rect x="30" y="208" width="146" height="9" rx="3" fill="#8b5a2b"/>
 <path d="M30 60Q58 70 50 140Q46 190 32 200Z" fill="#e87b6b" opacity=".92"/><path d="M176 60Q148 70 156 140Q160 190 174 200Z" fill="#e87b6b" opacity=".92"/>
 ${night?'':`<path d="M45 205L160 205L250 372L90 372Z" fill="#fff6c8" opacity=".2"/>`}
 <rect x="214" y="70" width="46" height="56" rx="4" fill="#fff" stroke="#8b5a2b" stroke-width="5"/><circle cx="237" cy="94" r="14" fill="#ffb86b"/><path d="M220 118Q237 100 254 118Z" fill="#6bbf7a"/>
