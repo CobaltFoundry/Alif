@@ -153,14 +153,22 @@ async function webhook(req, env) {
 }
 
 const MSGS = [
-  {t:'{dog} قاعد قدام الباب من الصبح... بيقول إنه مش مستني حد. (بس هو مستنيك) 🐶'},
+  {t:'{dog} قاعد قدام الباب من الصبح... بيقول إنه مش مستني حد. (بس هو مستنيك) {e}'},
   {t:'{dog} عنده كلام عاوز يقوله... ومش هيقوله غيرك 💬'},
   {t:'{dog} شمّ ريحة فقاقيع وبقاله ساعة بيدوّر عليك 🥤', m:'likes_sevenup'},
   {t:'{dog} عدّ لحد 100 وبدأ من الأول. تعالى بقى 🔢', m:'fears_being_alone'},
   {t:'{dog} لقى شراب جديد! (مش هيقول مين صاحبه) 🧦', m:'hoards_socks'},
   {t:'القمر سلّم عليك... و{dog} بيقولك تصبح على خير 🌙', m:'believes_moon_friend'},
   {t:'{dog} فاكر إنك نسيته... ماتخيّبش ظنه 🥺', away:48},
+  {t:'{dog} كان بيسأل عليك الصبح 💛', },
+  {t:'{dog} حاسس بنشاط النهاردة وعاوز يحكيلك حاجة {e}'},
+  {t:'ستريك {n} أيام 🔥 ماتسيبش {dog} يفقد الأمل فيك!', s:3},
+  {t:'{n} يوم ورا بعض مع {dog}... مين يصدّق؟ تعالى كمّل 🔥', s:5},
+  {t:'{dog} مستنيك تقوله عملت إيه في عاداتك النهاردة ✅', h:1},
+  {t:'{dog} فخور بيك... وعاوز يسمع إنك خلّصت عاداتك ✅💛', h:1},
+  {t:'تصبح على خير... {dog} هينام لما تقوله تصبح على خير 🌙', late:1},
 ];
+const EMO = {dog:'🐶', cat:'🐱', rabbit:'🐰', hamster:'🐹', turtle:'🐢', parrot:'🦜'};
 
 async function notify(env) {
   const now = Date.now(), rows = await env.DB.prepare('SELECT * FROM players WHERE notify=1 AND chat_id IS NOT NULL AND last_visit>0 AND last_visit<? AND last_notified<? LIMIT 40').bind(now - 18 * 36e5, now - 22 * 36e5).all();
@@ -168,9 +176,9 @@ async function notify(env) {
     const hour = new Date(now + (p.tz || 0) * 6e4).getUTCHours(); if (hour < 10 || hour >= 22) continue;
     let st = {}; try { st = JSON.parse(p.state) || {}; } catch {}
     const away = (now - p.last_visit) / 36e5, mem = st.mem || {};
-    const pool = MSGS.filter(x => (!x.m || mem[x.m]) && (!x.away || away >= x.away)), special = pool.filter(x => x.m || x.away);
+    const pool = MSGS.filter(x => (!x.m || mem[x.m]) && (!x.away || away >= x.away) && (!x.s || (st.streak || 0) >= x.s) && (!x.h || (st.habs || []).length) && (!x.late || hour >= 19)), special = pool.filter(x => x.m || x.away || x.s || x.h || x.late);
     const src = special.length && Math.random() < .6 ? special : pool, pick = src[Math.floor(Math.random() * src.length)] || MSGS[0];
-    const r = await tg(env, 'sendMessage', {chat_id:p.chat_id, text:pick.t.replace('{dog}', st.name || 'ريكس'), reply_markup:openBtn(env, 'روح له 🐾')});
+    const r = await tg(env, 'sendMessage', {chat_id:p.chat_id, text:pick.t.replace(/\{dog\}/g, st.name || 'صاحبك').replace(/\{e\}/g, EMO[st.pet] || '🐾').replace(/\{n\}/g, st.streak || 1), reply_markup:openBtn(env, 'روح له 🐾')});
     await env.DB.prepare('UPDATE players SET last_notified=?, notify=? WHERE user_id=?').bind(now, r.status === 403 ? 0 : 1, p.user_id).run();
   }
 }
