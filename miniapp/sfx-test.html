@@ -1,0 +1,8 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اختبار الأصوات</title>
+<style>body{font-family:system-ui,sans-serif;background:#fff7ea;color:#5a3512;margin:0;padding:16px}h1{font-size:20px}p{font-size:14px;line-height:1.6}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button{border:0;border-radius:14px;padding:14px 6px;background:#ffb85c;color:#5a3512;font-weight:800;font-size:18px;box-shadow:0 3px 0 #e8a860}button small{display:block;font-size:11px;opacity:.7;font-weight:600}</style></head><body>
+<h1>🔊 اختبار أصوات الواجهة</h1><p>دوس على كل حرف واسمع. اكتبلي لكل حرف مناسب لإيه: نقرة، فتح، قفل، جواهر، فرحة، تنبيه، غلط، نوم...</p><div class="g" id="g"></div>
+<script>
+const L='a b c d e f g h h2 i i2 j k l m n o p q r s t u u2 v w'.split(' ');let ac,bufs={};
+const g=document.getElementById('g');
+L.forEach(n=>{const b=document.createElement('button');b.innerHTML=n+'<small>…</small>';b.onclick=async()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')await ac.resume();if(!bufs[n])bufs[n]=await ac.decodeAudioData(await (await fetch('sounds/ui/'+n+'.mp3')).arrayBuffer());const s=ac.createBufferSource();s.buffer=bufs[n];s.connect(ac.destination);s.start();b.querySelector('small').textContent=bufs[n].duration.toFixed(1)+'s'};g.appendChild(b)});
+</script></body></html>
