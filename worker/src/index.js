@@ -170,6 +170,28 @@ const MSGS = [
 ];
 const EMO = {dog:'🐶', cat:'🐱', rabbit:'🐰', hamster:'🐹', turtle:'🐢', parrot:'🦜'};
 
+const SERIES = [
+  ['{dog} لقى ورقة صغيرة تحت السجادة... وعليها رسمة خريطة 🗺️ (الحلقة 1/5)',
+   '{dog} مشي ورا الخريطة لحد آخر الأوضة، ولقى سهم مرسوم بالطباشير ➡️ (2/5)',
+   '{dog} حفر تحت النبتة... ولقى صندوق صغير مقفول 📦 مش عارف مفتاحه فين (3/5)',
+   'المفتاح كان طول الوقت في جيبك يا صاحبي! 🔑 {dog} مستنيك تيجي تفتح الصندوق (4/5)',
+   'اتفتح الصندوق... وجواه حاجة هتفرّحك. تعالى شوف، {dog} مش قادر يستنى 🎁 (5/5)'],
+  ['{dog} صحي الصبح وقال إنه شاف حلم غريب... بس نسي نصه 💭 (الحلقة 1/5)',
+   '{dog} افتكر حته من الحلم: كان فيه سلم بيطلع للسحاب ☁️ (2/5)',
+   '{dog} افتكر إنه كان طالع السلم ده ومعاه حد... بس مش فاكر مين 🪜 (3/5)',
+   'خلاص افتكر! الحد ده كان "إنت" 💛 {dog} مبسوط لدرجة مش قادر يوصفها (4/5)',
+   '{dog} عاوز يحكيلك الحلم كله بنفسه. تعالى اسمعه 🌙 (5/5)']
+];
+async function nextChapter(env, p) {
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS story(user_id TEXT PRIMARY KEY, series INTEGER, ch INTEGER)').run();
+  let r = await env.DB.prepare('SELECT series,ch FROM story WHERE user_id=?').bind(String(p.user_id)).first();
+  let se = r ? r.series : Math.floor(Math.random() * SERIES.length), ch = r ? r.ch : 0;
+  if (ch >= SERIES[se % SERIES.length].length) { se = (se + 1) % SERIES.length; ch = 0; }
+  const t = SERIES[se % SERIES.length][ch];
+  await env.DB.prepare('INSERT OR REPLACE INTO story(user_id,series,ch) VALUES(?,?,?)').bind(String(p.user_id), se, ch + 1).run();
+  return {t};
+}
+
 async function notify(env) {
   const now = Date.now(), rows = await env.DB.prepare('SELECT * FROM players WHERE notify=1 AND chat_id IS NOT NULL AND last_visit>0 AND last_visit<? AND last_notified<? LIMIT 40').bind(now - 18 * 36e5, now - 22 * 36e5).all();
   for (const p of rows.results) {
@@ -177,7 +199,10 @@ async function notify(env) {
     let st = {}; try { st = JSON.parse(p.state) || {}; } catch {}
     const away = (now - p.last_visit) / 36e5, mem = st.mem || {};
     const pool = MSGS.filter(x => (!x.m || mem[x.m]) && (!x.away || away >= x.away) && (!x.s || (st.streak || 0) >= x.s) && (!x.h || (st.habs || []).length) && (!x.late || hour >= 19)), special = pool.filter(x => x.m || x.away || x.s || x.h || x.late);
-    const src = special.length && Math.random() < .6 ? special : pool, pick = src[Math.floor(Math.random() * src.length)] || MSGS[0];
+    const src = special.length && Math.random() < .6 ? special : pool; let pick = src[Math.floor(Math.random() * src.length)] || MSGS[0];
+    let storyPick = null; try { if (Math.random() < .5 && !(st.cap || []).some(c => !c.done && c.at <= now)) storyPick = await nextChapter(env, p); } catch (e) { console.log('story', e && e.message); }
+    if (storyPick) pick = storyPick;
+    const due = (st.cap || []).some(c => !c.done && c.at <= now); if (due) pick = {t:'وصلتك رسالة من نفسك 💌 {dog} كان حافظها لحد ما جه وقتها... تعالى افتحها'};
     const r = await tg(env, 'sendMessage', {chat_id:p.chat_id, text:pick.t.replace(/\{dog\}/g, st.name || 'صاحبك').replace(/\{e\}/g, EMO[st.pet] || '🐾').replace(/\{n\}/g, st.streak || 1), reply_markup:openBtn(env, 'روح له 🐾')});
     await env.DB.prepare('UPDATE players SET last_notified=?, notify=? WHERE user_id=?').bind(now, r.status === 403 ? 0 : 1, p.user_id).run();
   }
