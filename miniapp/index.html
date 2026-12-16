@@ -39,7 +39,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .btn{padding:14px 18px;border-radius:18px;background:var(--orange);color:#fff;font-size:18px;font-weight:900;border-bottom:6px solid var(--orange-d);text-shadow:0 2px 0 rgba(0,0,0,.15)}
 .btn:active{transform:translateY(3px);border-bottom-width:3px}
 .btn.alt{background:#ffe3b8;color:var(--ink);border-color:#e8b878;text-shadow:none}
-.note{text-align:center;font-weight:700;color:#9a7a55;font-size:15px;line-height:1.6}
+.mchips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}.mc{border:0;background:#fff7ea;border-radius:16px;padding:8px 6px;min-width:58px;font:inherit;font-weight:800;font-size:12px;color:#6b4423;box-shadow:0 3px 0 #e8c9a0}.mc b{display:block;font-size:26px;line-height:1.2}.ghost{border:0;background:none;color:#9a7a55;font:inherit;font-size:13px;font-weight:700;text-decoration:underline;margin-top:2px}.note{text-align:center;font-weight:700;color:#9a7a55;font-size:15px;line-height:1.6}
 .toast{position:absolute;top:84px;left:50%;transform:translate(-50%,-30px) scale(.8);background:#fff;border:3px solid var(--green);border-radius:20px;padding:10px 16px;display:flex;gap:10px;align-items:center;font-weight:700;z-index:9;opacity:0;transition:.35s cubic-bezier(.2,1.4,.4,1);max-width:92%;box-shadow:0 6px 0 var(--shadow)}
 .toast.on{opacity:1;transform:translate(-50%,0) scale(1)}.toast .ic{font-size:30px}.toast small{display:block;color:var(--green);font-size:12px}
 .float{position:absolute;pointer-events:none;font-weight:900;z-index:8;animation:up 1.6s forwards}
@@ -515,12 +515,33 @@ async function playScene(sc){BUSY=true;S.lastTone=sc.tone||'fun';S.seen[sc.id]=D
 async function levelUp(i){sfx('levelup');addLog('🎉','بقيتوا: '+LEVELS[i].name);const el=$('lvl');Dog.mount($('lvPv'),S.coat);Dog.set('love');$('lvT').textContent='🎉 '+LEVELS[i].name;$('lvS').textContent=S.name+' بقى بيثق فيك أكتر. اتفتحت حوارات جديدة بينكم.';el.classList.add('on');confetti();haptic('ok');
  await new Promise(r=>$('lvOk').onclick=r);el.classList.remove('on');Dog.mount($('dogwrap'),S.coat);bindDog()}
 function nextTalk(){const d=new Date();d.setHours(24,0,0,0);const h=Math.ceil((d-Date.now())/36e5);return h}
+
+/* ===== مزاجك أنت + وضع الراحة + سهر الليل ===== */
+const MYMOODS=[['😄','رايق','happy'],['🙂','عادي','ok'],['😮‍💨','مضغوط','stress'],['😔','زعلان','sad'],['😴','تعبان','tired']];
+const MOODSAY={happy:'{n} فرحان إنك رايق! الجو ده بيعدّي عليّا 💛',ok:'{n}: عادي كويس. العادي ساعات أحلى حاجة 🙂',stress:'{n}: ماشي، مش هضغط عليك أبداً. نتكلم ولا نقعد ساكتين؟',sad:'{n}: أنا جنبك. مش لازم تقول حاجة. نتكلم ولا نقعد ساكتين؟',tired:'{n}: خد راحتك. نتكلم شوية خفيفة ولا نقعد ساكتين؟'};
+const QUIET=['قاعد جنبك. مفيش كلام النهاردة، بس أنا هنا 🤍','هادي معاك. لما تحب نتكلم، قولي.','مش محتاجين كلام. وجودك كفاية.','هقعد جنبك وأسكت. خد راحتك 🤍'];
+const LATE=['psst... الساعة اتأخرت. أنا لسه صاحي عشانك، بس عينك محتاجة راحة 🌙','يا صاحبي، الليل ده بتاعنا بس بكرة أحلى لو نمت. هنام جنبك 💤','أنا هوطّي صوتي عشان الوقت متأخر. يلا نقول تصبح على خير؟ 🌙'];
+function lateNow(){const h=new Date().getHours();return h>=1&&h<5}
+function setMood(k){S.moodDay=today();S.mood=k;S.moods=S.moods||{};S.moods[today()]=k;S.bond=(S.bond||0)+1;save()}
+function moodUI(dock){const n=document.createElement('div');n.className='note';n.textContent=S.name+' بيسألك: إنت عامل إيه النهاردة؟';dock.appendChild(n);
+ const w=document.createElement('div');w.className='mchips';MYMOODS.forEach(m=>{const b=document.createElement('button');b.className='mc';b.innerHTML='<b>'+m[0]+'</b>'+m[1];b.onclick=()=>moodPick(m[2]);w.appendChild(b)});dock.appendChild(w);
+ const g=document.createElement('button');g.className='ghost';g.textContent='بعدين';g.onclick=()=>{S.moodDay=today();save();idle()};dock.appendChild(g)}
+async function moodPick(k){if(BUSY)return;sfx('ding');setMood(k);hud();BUSY=true;$('dock').innerHTML='';
+ await run(norm([MOODSAY[k].replace('{n}',S.name)],(k==='happy'||k==='ok')?'happy':'love'));BUSY=false;
+ if(k==='stress'||k==='sad'||k==='tired'){const dock=$('dock');dock.innerHTML='';
+  const a=document.createElement('button');a.className='btn';a.textContent='💬 نتكلم';a.onclick=()=>idle();
+  const b=document.createElement('button');b.className='btn';b.style.cssText='background:#e8f0ff;color:#2d4a7a;box-shadow:0 4px 0 #b4c8ee';b.textContent='🤍 نقعد ساكتين';b.onclick=()=>{S.quiet=today();save();sfx('sleep');idle()};dock.appendChild(a);dock.appendChild(b)}
+ else idle()}
+function quietUI(dock){setSleep(false);Dog.set('neutral');const n=document.createElement('div');n.className='note';n.textContent=S.name+': '+QUIET[Math.floor((new Date().getDate()+S.name.length)%QUIET.length)];dock.appendChild(n);
+ const b=document.createElement('button');b.className='ghost';b.textContent='رجعت أتكلم';b.onclick=()=>{S.quiet='';save();idle()};dock.appendChild(b)}
 let NAP=false;
 function idle(){const dock=$('dock');dock.innerHTML='';$('stage').classList.remove('talk');$('bubble').classList.remove('on');ensureQuest();questChip();
+ if(S.quiet===today()){quietUI(dock);return}
+ if(S.moodDay!==today()&&!lateNow()&&Object.keys(S.seen).length&&left()>0){setSleep(false);Dog.set('curious');moodUI(dock);return}
  const l=left(),sc=l>0?pickScene():null,sleepy=NAP&&!sc;if(sc)NAP=false;
  const note=t=>{const n=document.createElement('div');n.className='note';n.textContent=t;dock.appendChild(n)};
  setSleep(sleepy);if(!sleepy)Dog.set(['happy','neutral','curious'][Math.floor(Math.random()*3)]);
- if(sc){const b=document.createElement('button');b.className='btn';b.textContent='💬 '+S.name+' عنده كلام معاك';b.onclick=()=>playScene(sc);dock.appendChild(b);if(!DEV)note('باقي '+l+' حوار النهاردة')}
+ if(sc){const b=document.createElement('button');b.className='btn';b.textContent='💬 '+S.name+' عنده كلام معاك';b.onclick=()=>playScene(sc);dock.appendChild(b);if(!DEV)note('باقي '+l+' حوار النهاردة');const q=document.createElement('button');q.className='ghost';q.textContent='🤍 سيبني النهاردة';q.onclick=()=>{S.quiet=today();save();sfx('sleep');idle()};dock.appendChild(q)}
  else{if(l<=0)adBtn(dock);if(sleepy)note('😴 '+S.name+' بياخد قيلولة... اضغط عليه يتدلّع');else note(S.name+(l<=0?' خلّص حكايات النهاردة وراجع للعب 🎾':' بيفكّر في حاجات جديدة...'))}}
 let adErr=false;
 function initAds(){if(!ADS.src||!ADS.zone||!ADS.fn)return;const e=document.createElement('script');e.src=ADS.src;e.dataset.zone=ADS.zone;e.dataset.sdk=ADS.fn;e.onerror=()=>{adErr=true};document.head.appendChild(e)}
@@ -571,7 +592,7 @@ async function greet(){const away=S.visit?(Date.now()-S.visit)/36e5:0;S.visit=Da
  const d=today();if(S.day!==d){S.day=d;S.count=0;S.pets=0;S.extra=0}
  if(S.streakDay!==d)streakStep(d);save();hud();
  if(TG&&TG.initData&&API_BASE){const r=await api('GET',null,'/api/ad/today?day='+d);if(r&&typeof r.extra==='number'){S.extra=r.extra;save()}}
- const g=pickGreeting(away);BUSY=true;if(g){await run(norm(g.lines,g.mood||'neutral'));await sleep(900)}if(away>=6)await showEvent(away);BUSY=false;idle();if(!loginState().claimed)setTimeout(showDaily,700);flushQ()}
+ const late=lateNow(),g=late?null:pickGreeting(away);BUSY=true;if(late){Dog.set('sleepy');await run(norm([LATE[new Date().getDate()%LATE.length]],'sleepy'));await sleep(500)}else if(g){await run(norm(g.lines,g.mood||'neutral'));await sleep(900)}if(away>=6)await showEvent(away);BUSY=false;idle();if(!loginState().claimed)setTimeout(showDaily,700);flushQ()}
 
 async function begin(){hud();Dog.mount($('dogwrap'),S.coat);bindDog();
  if(!Object.keys(S.seen).length){Dog.set('shy');$('dock').innerHTML='';const sc=pickScene();S.visit=Date.now();S.day=today();S.streak=1;S.streakDay=today();if(sc){await sleep(500);playScene(sc)}else idle()}
@@ -733,6 +754,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
 function pawIcon(){const i=$('pawimg');if(i&&PETICON[S.pet])i.src=PETICON[S.pet]}
 $('pawbtn').onclick=()=>{if(isSleep())return wakeUp();if(BUSY)return;pet()};
+const STK_URL='https://t.me/addstickers/AlifAppBot';function openStk(){sfx('open');if(TG&&TG.openTelegramLink)TG.openTelegramLink(STK_URL);else window.open(STK_URL,'_blank')}
 const REF_GEMS=40,NEW_GEMS=30,BOT_USER='Alifappbot';
 async function refSync(){const c=await api('POST',{}, '/api/ref/claim');if(!c)return;let g=0;if(c.inviter)g+=c.inviter*REF_GEMS;if(c.invitee)g+=NEW_GEMS;if(g){sfx('bonus');S.gems=(S.gems||0)+g;save();hud();floatText('+'+g+' 💎','#2fa8ff');haptic('ok');if(c.invitee)addLog&&addLog('🎁','انضميت بدعوة صديق وخدت '+NEW_GEMS+' 💎');if(c.inviter)addLog&&addLog('👥','صديق انضم بدعوتك! +'+(c.inviter*REF_GEMS)+' 💎')}}
 
@@ -779,12 +801,12 @@ function shareCard(){const W=800,c=document.createElement('canvas');c.width=W;c.
  function fin(){x.textAlign='center';x.direction='rtl';x.fillStyle='#5a3512';x.font='800 76px Cairo,sans-serif';x.fillText(S.name,400,610);
   x.font='700 40px Cairo,sans-serif';x.fillText('ستريك '+S.streak+' يوم 🔥  ·  '+level(S.bond).name,400,675);x.font='600 32px Cairo,sans-serif';x.fillStyle='#8a5a2a';x.fillText('أليف 🐾  @'+BOT_USER,400,745);
   const ov=document.createElement('div');ov.className='inv';ov.innerHTML='<div><h3>📤 بطاقتي</h3></div>';const d=ov.firstChild;c.className='shc';d.appendChild(c);
-  d.insertAdjacentHTML('beforeend','<button class="btn" id="shgo">📤 شارك</button><button class="btn" id="shx" style="background:#ffe3b8;color:#6b4423;box-shadow:0 4px 0 #e8b878">رجوع</button>');document.body.appendChild(ov);
-  $('shx').onclick=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)ov.remove()};
+  d.insertAdjacentHTML('beforeend','<button class="btn" id="shgo">📤 شارك</button><button class="btn" id="shstk" style="background:#d7ecff;color:#1d4a73;box-shadow:0 4px 0 #9cc4e8">🎨 ملصقات أليف</button><button class="btn" id="shx" style="background:#ffe3b8;color:#6b4423;box-shadow:0 4px 0 #e8b878">رجوع</button>');document.body.appendChild(ov);
+  $('shx').onclick=()=>ov.remove();$('shstk').onclick=openStk;ov.onclick=e=>{if(e.target===ov)ov.remove()};
   $('shgo').onclick=()=>{const link='https://t.me/'+BOT_USER+(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user?'?start=ref_'+TG.initDataUnsafe.user.id:''),txt=S.name+' صاحبي في أليف 🐾 ستريك '+S.streak+' يوم! تعالى اتبنّى حيوانك:';
    c.toBlob(async b=>{try{const f=new File([b],'alif.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt+' '+link});return}}catch(e){}
     const u='https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent(txt);if(TG&&TG.openTelegramLink)TG.openTelegramLink(u);else window.open(u,'_blank')})}}}
-async function openInvite(){const ov=document.createElement('div');ov.className='inv';ov.innerHTML='<div><h3>👥 ادعو صاحب</h3><p>كل صديق يدخل أليف من لينك دعوتك تاخد <b>'+REF_GEMS+' 💎</b> وهو ياخد <b>'+NEW_GEMS+' 💎</b> هدية ترحيب. (لحد 10 أصدقاء)</p><div id="invb">⏳</div><button class="btn" id="invx" style="background:#ffe3b8;color:#6b4423;box-shadow:0 4px 0 #e8b878">رجوع</button></div>';document.body.appendChild(ov);$('invx').onclick=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)ov.remove()};
+async function openInvite(){const ov=document.createElement('div');ov.className='inv';ov.innerHTML='<div><h3>👥 ادعو صاحب</h3><p>كل صديق يدخل أليف من لينك دعوتك تاخد <b>'+REF_GEMS+' 💎</b> وهو ياخد <b>'+NEW_GEMS+' 💎</b> هدية ترحيب. (لحد 10 أصدقاء)</p><div id="invb">⏳</div><button class="btn" id="stkb" style="background:#d7ecff;color:#1d4a73;box-shadow:0 4px 0 #9cc4e8">🎨 ملصقات أليف على تليجرام</button><button class="btn" id="invx" style="background:#ffe3b8;color:#6b4423;box-shadow:0 4px 0 #e8b878">رجوع</button></div>';document.body.appendChild(ov);$('invx').onclick=()=>ov.remove();$('stkb').onclick=openStk;ov.onclick=e=>{if(e.target===ov)ov.remove()};
  let r=await api('GET',null,'/api/ref/info');const b=$('invb');if(!b)return;const uid=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user&&TG.initDataUnsafe.user.id;if((!r||!r.link)&&BOT_USER&&uid)r=Object.assign({total:0,max:10},r||{},{link:'https://t.me/'+BOT_USER+'?start=ref_'+uid});if(!r||!r.link){b.innerHTML='<p style="color:#c0392b">اللينك مش جاهز لسه: لازم السيرفر يتحدّث ويتحط اسم البوت.</p>';return}
  b.innerHTML='<p style="margin:0 0 8px">انضم بدعوتك: <b>'+r.total+'</b> / '+r.max+'</p><button class="btn" id="invs">📤 ابعت اللينك لصاحبك</button>';
  $('invs').onclick=()=>{const txt='تعالى اتعرّف على حيوانك الأليف في أليف 🐾 حيوان بيفتكرك بجد!';const u='https://t.me/share/url?url='+encodeURIComponent(r.link)+'&text='+encodeURIComponent(txt);if(TG&&TG.openTelegramLink)TG.openTelegramLink(u);else window.open(u,'_blank')}}
