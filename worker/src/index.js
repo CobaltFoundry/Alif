@@ -167,7 +167,12 @@ const MSGS = [
   {t:'{dog} مستنيك تقوله عملت إيه في عاداتك النهاردة ✅', h:1},
   {t:'{dog} فخور بيك... وعاوز يسمع إنك خلّصت عاداتك ✅💛', h:1},
   {t:'تصبح على خير... {dog} هينام لما تقوله تصبح على خير 🌙', late:1},
+  {t:'رمضان كريم 🌙 {dog} علّق الفوانيس وبيستناك تيجي تفطروا مع بعض 🏮', ram:1},
+  {t:'{dog} حضّر لك سؤال رمضاني النهاردة 🥮 تعالى جاوب', ram:1},
+  {t:'لسه ماخدتش هدية رمضان النهاردة 🌙 {dog} مخبّيها لك', ram:1},
+  {t:'كل سنة وإنت طيب 🎉 {dog} جايب لك عيدية، تعالى خدها 💛', eid:1},
 ];
+function hij(d){try{const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric'}).formatToParts(d);const g=t=>parseInt(f.find(x=>x.type===t).value);return{d:g('day'),m:g('month')}}catch(e){return{d:0,m:0}}}
 const EMO = {dog:'🐶', cat:'🐱', rabbit:'🐰', hamster:'🐹', turtle:'🐢', parrot:'🦜'};
 
 const SERIES = [
@@ -198,7 +203,8 @@ async function notify(env) {
     const hour = new Date(now + (p.tz || 0) * 6e4).getUTCHours(); if (hour < 10 || hour >= 22) continue;
     let st = {}; try { st = JSON.parse(p.state) || {}; } catch {}
     const away = (now - p.last_visit) / 36e5, mem = st.mem || {};
-    const pool = MSGS.filter(x => (!x.m || mem[x.m]) && (!x.away || away >= x.away) && (!x.s || (st.streak || 0) >= x.s) && (!x.h || (st.habs || []).length) && (!x.late || hour >= 19)), special = pool.filter(x => x.m || x.away || x.s || x.h || x.late);
+    const H = hij(new Date(now)), isRam = H.m === 9, isEid = (H.m === 10 && H.d <= 3) || (H.m === 12 && H.d >= 9 && H.d <= 13);
+    const pool = MSGS.filter(x => (!x.ram || isRam) && (!x.eid || isEid) && (!x.m || mem[x.m]) && (!x.away || away >= x.away) && (!x.s || (st.streak || 0) >= x.s) && (!x.h || (st.habs || []).length) && (!x.late || hour >= 19)), special = pool.filter(x => x.m || x.away || x.s || x.h || x.late);
     const src = special.length && Math.random() < .6 ? special : pool; let pick = src[Math.floor(Math.random() * src.length)] || MSGS[0];
     let storyPick = null; try { if (Math.random() < .5 && !(st.cap || []).some(c => !c.done && c.at <= now)) storyPick = await nextChapter(env, p); } catch (e) { console.log('story', e && e.message); }
     if (storyPick) pick = storyPick;
