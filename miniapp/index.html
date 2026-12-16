@@ -522,7 +522,22 @@ const MOODSAY={happy:'{n} فرحان إنك رايق! الجو ده بيعدّي
 const QUIET=['قاعد جنبك. مفيش كلام النهاردة، بس أنا هنا 🤍','هادي معاك. لما تحب نتكلم، قولي.','مش محتاجين كلام. وجودك كفاية.','هقعد جنبك وأسكت. خد راحتك 🤍'];
 const LATE=['psst... الساعة اتأخرت. أنا لسه صاحي عشانك، بس عينك محتاجة راحة 🌙','يا صاحبي، الليل ده بتاعنا بس بكرة أحلى لو نمت. هنام جنبك 💤','أنا هوطّي صوتي عشان الوقت متأخر. يلا نقول تصبح على خير؟ 🌙'];
 function lateNow(){const h=new Date().getHours();return h>=1&&h<5}
-function setMood(k){S.moodDay=today();S.mood=k;S.moods=S.moods||{};S.moods[today()]=k;S.bond=(S.bond||0)+1;save()}
+
+/* ===== حلم الصبح + مفاجأة + مذكرات الحيوان ===== */
+const DREAM_GEN=[['حلمت إن المطر بيمشي لفوق','وأنا كنت بجري وراه وبحاول أمسكه… طلع سحابة!'],['حلمت إن الكنبة بقت مركب','وإحنا بنعدّي بيها البحر وإنت بتجدّف 😂'],['حلمت إن الشباك بقى بحر','وكل ما أبص منه لاقي سمكة بتبصلي'],['حلمت إن الدنيا كلها بقت بسكوت','وأنا مش عارف آكل منين الأول'],['حلمت إني بقيت طويل أوي','لحد ما لمست السقف وقلتله صباح الخير'],['حلمت إن النجوم نزلت تلعب معانا','وإنت كنت الحكم بتاعهم'],['حلمت إني بقيت أقدر أتكلم مع الغيم','وهو قاللي سلّم على صاحبك'],['حلمت إن البيت كله بيطير','وإنت ماسك الباب عشان ماننساش حاجة']];
+const DREAM_MEM={user_likes_tea:['حلمت إنك عملتلي كوباية شاي أنا قدها','وقعدت أشرب منها وأنا فرحان'],user_likes_coffee:['حلمت إن ريحة القهوة سابت المطبخ وجت تقعد جنبنا','وكانت ساكتة وحنينة'],user_loves_rain:['حلمت إن المطر نزل ولعبنا فيه سوا','ومحدش قال كفاية'],user_loves_food:['حلمت إنك عملت سفرة طولها كيلومتر','وأنا أول واحد قعد عليها 😋'],user_sweet_tooth:['حلمت إن الحلويات نزلت من السما','وإنت كنت بتجري تلمّها في طبق'],user_plays_games:['حلمت إننا جوه لعبة','وأنا كنت الجوكر الوحيد اللي بيكسب'],user_reads:['حلمت إن كتابك فتح وطلعت منه حكايات','قعدنا نسمعها لحد الصبح'],user_music_lover:['حلمت إن كل حاجة بتغنّي','حتى المروحة كانت بتغني معاك'],user_afraid_of_dark:['حلمت إنك نورت الضلمة بإيدك','ومبقاش في حاجة تخوّف'],user_night_owl:['حلمت إننا صاحيين الفجر سوا','والدنيا كانت بتاعتنا لوحدنا'],user_homebody:['حلمت إن البيت كبر وكبر','ومحدش كان محتاج يخرج منه'],user_traveler:['حلمت إننا ركبنا قطر لمكان مجهول','وإنت كنت ماسك الخريطة بالمقلوب 😂']};
+const SURP=['لقى عملة تحت الكنبة وقال «دي ليك» 🪙','جابلك وردة من البلكونة 🌼','حاول يعملك شاي… ووقّع الكوباية، بس النية موجودة ☕','رتّب الأوضة على طريقته. (محدش يسأل فين راح الحاجات)','حافظ لك مكانك على الكنبة طول اليوم 🛋️','قالك سر صغير: «النهاردة أحلى من إمبارح» 💛'];
+function addDiary(key,icon,text){S.dia=S.dia||[];const d=today();if(key&&S.dia.some(x=>x.d===d&&x.k===key))return;S.dia.unshift({d,k:key,i:icon,t:text});S.dia=S.dia.slice(0,40);save()}
+const DIA={happy:['النهاردة {user} كان رايق. وأنا حاسس إني أخف من الريش.','قعدت جنبه وهو مبسوط، وده أحلى نشاط في اليوم.'],ok:['{user} كان عادي النهاردة. العادي كويس، أنا بحبه.'],stress:['{user} كان مضغوط. ماقلتش كتير، قعدت جنبه بس.','حاولت أبقى هادي عشان ماضغطش عليه أكتر.'],sad:['{user} كان زعلان النهاردة. مش عارف أصلّح، فقعدت قريب.','كتبت هنا عشان أفتكر: أفضل جنبه.'],tired:['{user} كان تعبان. وطّيت صوتي النهاردة.','نام بدري لو تقدر يا صاحبي.']};
+const DIAG=['{user} قالي تصبح على خير. نمت وأنا مبسوط.','اتغطيت وفكرت في النهاردة. كان يوم حلو.'];
+function pickA(a){return a[Math.floor(Math.random()*a.length)]}
+async function dailyStory(){const d=today(),h=new Date().getHours();
+ if(h>=5&&h<12&&S.dreamDay!==d){S.dreamDay=d;const mk=Object.keys(DREAM_MEM).filter(k=>S.mem[k]);const dr=(mk.length&&Math.random()<.65)?DREAM_MEM[pickA(mk)]:pickA(DREAM_GEN);
+  await run(norm(['{name} صحي وعنده حلم يحكيهولك 🌙',dr[0],dr[1]].map(T),'curious'));addDiary('dream','🌙','حلمت حلم غريب. '+dr[0]+'.');S.bond=(S.bond||0)+1;save();await sleep(500)}
+ else if(h>=12&&S.surDay!==d){S.surDay=d;const t=pickA(SURP);await run(norm(['{name} كان مستخبي ومعاه مفاجأة ليك 🎁','النهاردة: '+t].map(T),'excited'));S.gems=(S.gems||0)+3;S.bond=(S.bond||0)+1;save();hud();sfx('coin');QM.push(['🎁','+3💎 من '+S.name]);addDiary('surp','🎁',t.replace(/ [^\s]+$/,'')+'.')}}
+function openDiary(){sfx('open');const ov=document.createElement('div');ov.className='inv';document.body.appendChild(ov);ov.onclick=e=>{if(e.target===ov)ov.remove()};const L=S.dia||[];
+ ov.innerHTML='<div><h3>📓 مذكرات '+S.name+'</h3>'+(L.length?L.map(x=>'<div class="hab" style="display:block"><small style="opacity:.6">'+new Date(x.d+'T12:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long'})+' '+x.i+'</small><div style="margin-top:4px;font-weight:600">'+T(x.t)+'</div></div>').join(''):'<p>لسه مفيش مذكرات. '+S.name+' هيبدأ يكتب أول ما تعدي عليه 💛</p>')+'<button class="btn" id="dx" style="background:#ffe3b8;color:#6b4423;box-shadow:0 4px 0 #e8b878">رجوع</button></div>';$('dx').onclick=()=>ov.remove()}
+function setMood(k){S.moodDay=today();S.mood=k;S.moods=S.moods||{};S.moods[today()]=k;S.bond=(S.bond||0)+1;addDiary('mood','💭',pickA(DIA[k]||DIA.ok));save()}
 function moodUI(dock){const n=document.createElement('div');n.className='note';n.textContent=S.name+' بيسألك: إنت عامل إيه النهاردة؟';dock.appendChild(n);
  const w=document.createElement('div');w.className='mchips';MYMOODS.forEach(m=>{const b=document.createElement('button');b.className='mc';b.innerHTML='<b>'+m[0]+'</b>'+m[1];b.onclick=()=>moodPick(m[2]);w.appendChild(b)});dock.appendChild(w);
  const g=document.createElement('button');g.className='ghost';g.textContent='بعدين';g.onclick=()=>{S.moodDay=today();save();idle()};dock.appendChild(g)}
@@ -592,7 +607,7 @@ async function greet(){const away=S.visit?(Date.now()-S.visit)/36e5:0;S.visit=Da
  const d=today();if(S.day!==d){S.day=d;S.count=0;S.pets=0;S.extra=0}
  if(S.streakDay!==d)streakStep(d);save();hud();
  if(TG&&TG.initData&&API_BASE){const r=await api('GET',null,'/api/ad/today?day='+d);if(r&&typeof r.extra==='number'){S.extra=r.extra;save()}}
- const late=lateNow(),g=late?null:pickGreeting(away);BUSY=true;if(late){Dog.set('sleepy');await run(norm([LATE[new Date().getDate()%LATE.length]],'sleepy'));await sleep(500)}else if(g){await run(norm(g.lines,g.mood||'neutral'));await sleep(900)}if(away>=6)await showEvent(away);BUSY=false;idle();if(!loginState().claimed)setTimeout(showDaily,700);flushQ()}
+ const late=lateNow(),g=late?null:pickGreeting(away);BUSY=true;if(late){Dog.set('sleepy');await run(norm([LATE[new Date().getDate()%LATE.length]],'sleepy'));await sleep(500)}else if(g){await run(norm(g.lines,g.mood||'neutral'));await sleep(900)}if(away>=6)await showEvent(away);if(!late)await dailyStory();BUSY=false;idle();if(!loginState().claimed)setTimeout(showDaily,700);flushQ()}
 
 async function begin(){hud();Dog.mount($('dogwrap'),S.coat);bindDog();
  if(!Object.keys(S.seen).length){Dog.set('shy');$('dock').innerHTML='';const sc=pickScene();S.visit=Date.now();S.day=today();S.streak=1;S.streakDay=today();if(sc){await sleep(500);playScene(sc)}else idle()}
@@ -773,7 +788,7 @@ function streakStep(d){const gap=S.streakDay?dayDiff(S.streakDay,d):1;S.freeze=S
  else if(gap===2&&S.freeze>0){S.freeze--;S.streak=(S.streak||0)+1;ok=true;QM.push(['❄️','حمت الأمانة الستريك! فاضل '+S.freeze])}
  else{if(S.streak>2)QM.push(['💛',S.name+': وحشتني! نبدأ من جديد سوا؟']);S.streak=1}
  S.streakDay=d;
- if(ok){const m=MILE[S.streak];if(m&&!S.ms[S.streak]){S.ms[S.streak]=1;S.gems=(S.gems||0)+m[0];addLog(m[1],'محطة '+S.streak+' يوم');QM.push([m[1],m[2]])}
+ if(ok){const m=MILE[S.streak];if(m&&!S.ms[S.streak]){S.ms[S.streak]=1;S.gems=(S.gems||0)+m[0];addLog(m[1],'محطة '+S.streak+' يوم');addDiary('ms'+S.streak,m[1],'النهاردة بقالنا '+S.streak+' يوم سوا. مش مصدق إني اتعودت على {user} كده.');QM.push([m[1],m[2]])}
   if(S.streak%10===0&&S.freeze<3){S.freeze++;QM.push(['❄️','خدت أمانة حماية للستريك ('+S.freeze+')'])}}}
 const HSUG=[['💧','اشرب مياه'],['📖','اقرا ١٠ دقايق'],['🚶','اتمشى شوية'],['😴','نام بدري'],['🧘','خد نفس عميق']];
 const HCHEER=['{n}: برافو عليك! فخور بيك 🥹','{n}: حاسس إني بخير عشانك!','{n}: كمّل كده يا بطل 💪','{n}: ربنا يوفقك، أنا بدعيلك 🤲'];
@@ -783,8 +798,8 @@ function openHabits(){sfx('open');S.habs=S.habs||[];const ov=document.createElem
   ov.innerHTML='<div><h3>✅ عاداتي</h3><p>كل عادة تخلصها '+S.name+' بيفرح بيها 🎁 (+8💎 لأول 3 عادات، +10💎 لو خلصتهم كلهم)</p>'+
   (S.habs.length?S.habs.map(x=>{const dn=h.ids.includes(x.id);return '<div class="hab'+(dn?' done':'')+'"><span style="font-size:24px">'+x.ic+'</span><b>'+x.t+'</b><button data-d="'+x.id+'">'+(dn?'✓ تمّت':'خلّصتها')+'</button><button class="x" data-r="'+x.id+'">✕</button></div>'}).join(''):'<p>مفيش عادات لسه. اختار من هنا أو اكتب عادتك 👇</p>')+
   (S.habs.length<5?'<div class="chips">'+HSUG.filter(g=>!S.habs.some(x=>x.t===g[1])).map(g=>'<span data-s="'+g[0]+'|'+g[1]+'">'+g[0]+' '+g[1]+'</span>').join('')+'</div><input id="hIn" maxlength="24" placeholder="أو اكتب عادة من عندك"><button class="btn" id="hAdd">➕ ضيف</button>':'')+
-  '<button class="btn" id="hSh" style="background:#ffd6a0;color:#5a3512;box-shadow:0 4px 0 #e8a860"><img src="'+XICON.share+'" style="width:24px;height:24px;border-radius:7px;vertical-align:-6px" alt=""> شارك بطاقتك</button><p style="margin:10px 0 0">❄️ أمانات حماية الستريك: <b>'+(S.freeze||0)+'</b> (واحدة كل 10 أيام)</p><button class="btn" id="hx" style="background:#ffe3b8;color:#6b4423;box-shadow:0 4px 0 #e8b878">رجوع</button></div>';
-  $('hx').onclick=()=>ov.remove();$('hSh').onclick=shareCard;
+  '<button class="btn" id="hDia" style="background:#fff0d6;color:#5a3512;box-shadow:0 4px 0 #e8c9a0">📓 مذكرات '+S.name+'</button><button class="btn" id="hSh" style="background:#ffd6a0;color:#5a3512;box-shadow:0 4px 0 #e8a860"><img src="'+XICON.share+'" style="width:24px;height:24px;border-radius:7px;vertical-align:-6px" alt=""> شارك بطاقتك</button><p style="margin:10px 0 0">❄️ أمانات حماية الستريك: <b>'+(S.freeze||0)+'</b> (واحدة كل 10 أيام)</p><button class="btn" id="hx" style="background:#ffe3b8;color:#6b4423;box-shadow:0 4px 0 #e8b878">رجوع</button></div>';
+  $('hx').onclick=()=>ov.remove();$('hSh').onclick=shareCard;$('hDia').onclick=openDiary;
   const add=(ic,t)=>{t=(t||'').trim();if(!t||S.habs.length>=5)return;S.habs.push({id:'h'+Date.now().toString(36),ic,t});save();sfx('ding');draw()};
   ov.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{const[a,b]=e.dataset.s.split('|');add(a,b)});
   const ad=$('hAdd');if(ad)ad.onclick=()=>add('⭐',$('hIn').value);
@@ -797,7 +812,7 @@ function openHabits(){sfx('open');S.habs=S.habs||[];const ov=document.createElem
 function nightNow(){const h=new Date().getHours();return h>=20||h<5}
 function gnShow(){$('gnbtn').style.display=(nightNow()&&S.gnDay!==today())?'':'none'}
 const GNL=['{n} غمّض عينه وحلم بيك 🌙','{n} هيحلم بيوم حلو معاك 💤','{n} بيقولك: أنا فخور بيك النهاردة 💛','نام {n} وهو مطمّن إنك جنبه 🌙'];
-async function goodnight(){if(BUSY||!nightNow())return;sfx('sleepS');const first=S.gnDay!==today();let g=0;if(first){S.gnDay=today();g=5;S.gems=(S.gems||0)+g;S.bond=(S.bond||0)+1;addLog('🌙','تصبح على خير');save();hud()}
+async function goodnight(){if(BUSY||!nightNow())return;sfx('sleepS');const first=S.gnDay!==today();let g=0;if(first){S.gnDay=today();g=5;S.gems=(S.gems||0)+g;S.bond=(S.bond||0)+1;addLog('🌙','تصبح على خير');addDiary('night','🌙',pickA(DIAG));save();hud()}
  NAP=true;showAct(null);setSleep(true);
  const o=document.createElement('div');o.className='gn';o.innerHTML='<div class="z">💤</div><h2>تصبح على خير 🌙</h2><p>'+GNL[Math.floor(Math.random()*GNL.length)].replace('{n}',S.name)+(g?'<br><b>+'+g+' 💎</b>':'')+'</p><p style="opacity:.6;font-size:13px">اضغط في أي حتة عشان ترجع</p>';document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));
  o.onclick=()=>{o.classList.remove('on');setTimeout(()=>o.remove(),1200);gnShow()};gnShow()}
