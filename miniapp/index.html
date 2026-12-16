@@ -106,7 +106,7 @@ input.name{font:900 22px Cairo;text-align:center;padding:10px;border-radius:16px
 .dog .tear{animation:tear 1.6s infinite}@keyframes tear{0%{opacity:0;transform:translateY(-6px)}30%{opacity:1}100%{opacity:0;transform:translateY(24px)}}
 .dog.jump{animation:jump .45s}@keyframes jump{40%{transform:translateY(-22px)}}
 .dust circle{animation:dust 9s linear infinite}@keyframes dust{from{transform:translate(0,0)}to{transform:translate(14px,-60px)}}
-.inv .topx{position:sticky;top:-8px;float:left;z-index:3;width:auto;height:34px;padding:0 14px;border-radius:17px;border:0;background:#ffe3b8;color:#6b4423;font:800 16px Cairo;box-shadow:0 2px 0 #e8b878;margin:-6px 0 0 0}.inv .more{width:100%}</style>
+.topx{position:sticky;top:-8px;float:left;z-index:3;width:auto;height:34px;padding:0 14px;border-radius:17px;border:0;background:#ffe3b8;color:#6b4423;font:800 16px Cairo;box-shadow:0 2px 0 #e8b878;margin:-6px 0 0 0}.inv .more{width:100%}.inv .btn.h2{width:calc(50% - 8px);margin:12px 4px 0;font-size:14px;padding:12px 4px;box-sizing:border-box;vertical-align:top}</style>
 </head>
 <body>
 <div id="app">
@@ -599,6 +599,27 @@ async function seasonStory(sn){const d=today();if(S.snDay===d)return false;S.snD
   await run(norm([(fit?'عيد فطر سعيد! 🎉':'عيد أضحى مبارك! 🐑✨'),'{name} جايب لك عيدية 💛'+(fit&&days>=15?' (وزيادة علشان كنت معايا في رمضان 🌙)':'')].map(T),'excited'));await waitTap();S.gems=(S.gems||0)+g;S.bond=(S.bond||0)+3;addDiary(key,'🎁','عيدية من '+S.name+': '+g+' جوهرة.');save();hud();sfx('coin');confetti&&confetti();QM.push(['🎁','+'+g+'💎 عيدية']);return true}
  return false}
 
+
+/* ===== حيوان تاني + لعبة النجوم ===== */
+const PER=['pet','name','coat','bond','mem','seen','traits','worn','first'],ALT_COST=1500;
+function petSnap(){const o={};PER.forEach(k=>o[k]=JSON.parse(JSON.stringify(S[k]===undefined?null:S[k])));return o}
+function petSwap(){const cur=petSnap(),a=S.alt;PER.forEach(k=>{S[k]=a[k]===null?(k==='bond'?0:{}):a[k]});S.alt=cur;save();setTimeout(()=>location.reload(),450)}
+function openPets(){sfx('open');const ov=document.createElement('div');ov.className='inv';document.body.appendChild(ov);ov.onclick=e=>{if(e.target===ov)ov.remove()};
+ const em=id=>(PETS.find(x=>x.id===id)||{}).e||'🐾',lv=b=>LEVELS[level(b).i].name;let pk=null;
+ const draw=()=>{if(S.alt){ov.innerHTML='<div><h3>🐾 حيواناتك</h3><div class="hab"><b>'+em(S.pet)+' '+S.name+'</b><small>'+lv(S.bond)+' (الحالي)</small></div><div class="hab"><b>'+em(S.alt.pet)+' '+S.alt.name+'</b><small>'+lv(S.alt.bond)+'</small><button id="pSw">بدّل</button></div><button class="btn" id="dx" style="background:#ffe3b8;color:#6b4423;box-shadow:0 4px 0 #e8b878">رجوع</button></div>';$('pSw').onclick=petSwap}
+  else{ov.innerHTML='<div><h3>🐾 حيوان تاني</h3><p>تبنّى رفيق جديد بـ <b>'+ALT_COST+' 💎</b>. هتقدر تبدّل بينه وبين '+S.name+' وقت ما تحب، وكل واحد بيحتفظ بذكرياته.</p><div class="chips">'+PETS.filter(x=>x.id!==S.pet).map(x=>'<span data-p="'+x.id+'" style="'+(pk===x.id?'background:#ffb85c':'')+'">'+x.e+' '+x.n+'</span>').join('')+'</div><input id="pNm" maxlength="12" placeholder="اسمه" style="width:100%;box-sizing:border-box;border:2px solid #e8b878;border-radius:14px;padding:10px;font:inherit;text-align:center"><p id="pMsg" style="color:#c0392b;font-size:13px;margin:6px 0 0"></p><button class="btn" id="pGo">تبنّى 💎 '+ALT_COST+'</button><button class="btn" id="dx" style="background:#ffe3b8;color:#6b4423;box-shadow:0 4px 0 #e8b878">رجوع</button></div>';
+   ov.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pk=b.dataset.p;draw()});
+   $('pGo').onclick=()=>{const nm=$('pNm').value.replace(/[<>&"']/g,'').trim();const m=$('pMsg');if(!pk){m.textContent='اختار نوع الأول';sfx('blocked');return}if(!nm){m.textContent='لازم اسم 😊';sfx('blocked');return}if((S.gems||0)<ALT_COST){m.textContent='محتاج '+(ALT_COST-(S.gems||0))+' 💎 كمان';sfx('blocked');return}
+    S.gems-=ALT_COST;S.alt=petSnap();S.pet=pk;S.name=nm;S.coat=Object.keys(coatsOf(pk))[0];S.bond=0;S.mem={};S.seen={};S.traits={};S.worn={};S.first=Date.now();addLog('🐾','اتقابلتوا لأول مرة: '+nm);save();setTimeout(()=>location.reload(),450)}}
+  $('dx').onclick=()=>ov.remove();addTopX(ov)};draw()}
+function openStars(){const d=today();S.gm=S.gm&&S.gm.d===d?S.gm:{d,n:0};if(S.gm.n>=2){toast('🌟','خلصت محاولات النهاردة. بكرة تاني!');return}S.gm.n++;save();sfx('open');
+ const g=document.createElement('div');g.style.cssText='position:fixed;inset:0;z-index:60;background:linear-gradient(#0b1230,#2b3a7a);overflow:hidden;touch-action:manipulation;color:#fff;text-align:center';document.body.appendChild(g);
+ let sc=0,t=20,alive=true;g.innerHTML='<div id="gtop" style="padding:16px;font-size:20px;font-weight:900">🌟 <span id="gs">0</span> &nbsp; ⏱️ <span id="gt">20</span></div><div style="opacity:.7;font-size:14px">امسك النجوم قبل ما تقع!</div>';
+ const spawn=()=>{if(!alive)return;const e=document.createElement('div');const big=Math.random()<.15;e.textContent=big?'🌠':'⭐';e.style.cssText='position:absolute;top:-50px;left:'+(Math.random()*80+5)+'%;font-size:'+(big?44:36)+'px;transition:transform '+(2.2+Math.random()*1.6)+'s linear;cursor:pointer';g.appendChild(e);requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.transform='translateY('+(innerHeight+100)+'px)'));
+  e.onpointerdown=ev=>{ev.stopPropagation();sc+=big?3:1;$('gs').textContent=sc;sfx('tap');haptic&&haptic();e.textContent='✨';e.style.pointerEvents='none';setTimeout(()=>e.remove(),200)};setTimeout(()=>e.remove(),4500)};
+ const sp=setInterval(spawn,450),tm=setInterval(async()=>{t--;$('gt').textContent=t;if(t<=0){clearInterval(tm);clearInterval(sp);alive=false;const gm=Math.min(10,Math.floor(sc/4));S.gems=(S.gems||0)+gm;if(sc>=15)S.bond=(S.bond||0)+1;save();hud();
+  g.innerHTML='<div style="margin-top:30vh;font-size:26px;font-weight:900">🌟 جمعت '+sc+' نجمة</div><div style="font-size:20px;margin:12px">+'+gm+' 💎</div><button class="btn" id="gok" style="margin-top:20px">تمام</button>';if(gm)sfx('coin');$('gok').onclick=()=>g.remove()}},1000)}
+
 async function dailyStory(){const d=today(),h=new Date().getHours();if(await capDeliver())return;
  if(weeklyDue()){await weeklySummary();return}
  {const sn=seasonNow();if(sn&&await seasonStory(sn))return}
@@ -903,10 +924,10 @@ function openHabits(){sfx('open');S.habs=S.habs||[];const ov=document.createElem
   ov.innerHTML='<div><h3>✅ عاداتي</h3><p>كل عادة تخلصها '+S.name+' بيفرح بيها 🎁 (+8💎 لأول 3 عادات، +10💎 لو خلصتهم كلهم)</p>'+
   (S.habs.length?S.habs.map(x=>{const dn=h.ids.includes(x.id);return '<div class="hab'+(dn?' done':'')+'"><span style="font-size:24px">'+x.ic+'</span><b>'+x.t+'</b><button data-d="'+x.id+'">'+(dn?'✓ تمّت':'خلّصتها')+'</button><button class="x" data-r="'+x.id+'">✕</button></div>'}).join(''):'<p>مفيش عادات لسه. اختار من هنا أو اكتب عادتك 👇</p>')+
   (S.habs.length<5?'<div class="chips">'+HSUG.filter(g=>!S.habs.some(x=>x.t===g[1])).map(g=>'<span data-s="'+g[0]+'|'+g[1]+'">'+g[0]+' '+g[1]+'</span>').join('')+'</div><input id="hIn" maxlength="24" placeholder="أو اكتب عادة من عندك"><button class="btn" id="hAdd">➕ ضيف</button>':'')+
-  '<button class="btn" id="hWd" style="background:#f3ecff;color:#4a2f7a;box-shadow:0 4px 0 #cdbbee">📖 كلمة أليف اليوم'+(S.wdDay===today()?' ✅':'')+'</button>'+
-  '<button class="btn" id="hMu" style="background:#e8f3ff;color:#274a6b;box-shadow:0 4px 0 #b5cfe8">🏛️ المتحف ('+Object.keys(S.finds||{}).length+'/'+FINDS.length+')</button>'+
-  '<button class="btn" id="hCap" style="background:#fde4ef;color:#7a2a4a;box-shadow:0 4px 0 #eeb5cc">💌 كبسولة الزمن'+((S.cap||[]).filter(c=>!c.done).length?' ('+(S.cap||[]).filter(c=>!c.done).length+')':'')+'</button><button class="btn" id="hDia" style="background:#fff0d6;color:#5a3512;box-shadow:0 4px 0 #e8c9a0">📓 مذكرات '+S.name+'</button><button class="btn" id="hSh" style="background:#ffd6a0;color:#5a3512;box-shadow:0 4px 0 #e8a860"><img src="'+XICON.share+'" style="width:24px;height:24px;border-radius:7px;vertical-align:-6px" alt=""> شارك بطاقتك</button><p style="margin:10px 0 0">❄️ أمانات حماية الستريك: <b>'+(S.freeze||0)+'</b> (واحدة كل 10 أيام)</p><button class="btn" id="hx" style="background:#ffe3b8;color:#6b4423;box-shadow:0 4px 0 #e8b878">رجوع</button></div>';
-  $('hx').onclick=()=>ov.remove();$('hSh').onclick=shareCard;$('hDia').onclick=openDiary;$('hCap').onclick=openCapsule;$('hMu').onclick=openMuseum;$('hWd').onclick=openWord;
+  '<div style="height:2px"></div><button class="btn h2" id="hPt" style="background:#e6f7e6;color:#245a2a;box-shadow:0 4px 0 #b3dbb3">🐾 حيوان تاني</button><button class="btn h2" id="hGm" style="background:#fff4c7;color:#6a5200;box-shadow:0 4px 0 #e6d27a">🌟 لعبة النجوم</button><button class="btn h2" id="hWd" style="background:#f3ecff;color:#4a2f7a;box-shadow:0 4px 0 #cdbbee">📖 كلمة أليف اليوم'+(S.wdDay===today()?' ✅':'')+'</button>'+
+  '<button class="btn h2" id="hMu" style="background:#e8f3ff;color:#274a6b;box-shadow:0 4px 0 #b5cfe8">🏛️ المتحف ('+Object.keys(S.finds||{}).length+'/'+FINDS.length+')</button>'+
+  '<button class="btn h2" id="hCap" style="background:#fde4ef;color:#7a2a4a;box-shadow:0 4px 0 #eeb5cc">💌 كبسولة الزمن'+((S.cap||[]).filter(c=>!c.done).length?' ('+(S.cap||[]).filter(c=>!c.done).length+')':'')+'</button><button class="btn h2" id="hDia" style="background:#fff0d6;color:#5a3512;box-shadow:0 4px 0 #e8c9a0">📓 مذكرات '+S.name+'</button><button class="btn h2" id="hSh" style="background:#ffd6a0;color:#5a3512;box-shadow:0 4px 0 #e8a860"><img src="'+XICON.share+'" style="width:24px;height:24px;border-radius:7px;vertical-align:-6px" alt=""> شارك بطاقتك</button><p style="margin:10px 0 0">❄️ أمانات حماية الستريك: <b>'+(S.freeze||0)+'</b> (واحدة كل 10 أيام)</p><button class="btn" id="hx" style="background:#ffe3b8;color:#6b4423;box-shadow:0 4px 0 #e8b878">رجوع</button></div>';
+  $('hx').onclick=()=>ov.remove();$('hSh').onclick=shareCard;$('hDia').onclick=openDiary;$('hCap').onclick=openCapsule;$('hMu').onclick=openMuseum;$('hWd').onclick=openWord;$('hPt').onclick=openPets;$('hGm').onclick=openStars;
   const add=(ic,t)=>{t=(t||'').trim();if(!t||S.habs.length>=5)return;S.habs.push({id:'h'+Date.now().toString(36),ic,t});save();sfx('ding');draw()};
   ov.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{const[a,b]=e.dataset.s.split('|');add(a,b)});
   const ad=$('hAdd');if(ad)ad.onclick=()=>add('⭐',$('hIn').value);
@@ -970,6 +991,9 @@ function startLife(){clearInterval(actT);actT=setInterval(lifeTick,11000);setTim
 /* زرار ✕ ثابت فوق كل الشيتات */
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType==1&&n.classList&&n.classList.contains('inv'))setTimeout(()=>addTopX(n),0)}))).observe(document.body,{childList:true});
 function addTopX(ov){const d=ov.firstElementChild;if(!d||d.querySelector('.topx'))return;const b=document.createElement('button');b.className='topx';b.textContent='✕ رجوع';b.onclick=e=>{e.stopPropagation();const r=d.querySelector('#dx,#hx,#psx,[data-r]');if(r&&r!==b)r.click();else ov.remove()};d.insertBefore(b,d.firstChild)}
+
+new MutationObserver(ms=>ms.forEach(m=>{const t=m.target;if(t.classList&&t.classList.contains('ov')&&t.classList.contains('on'))addTopXSheet(t)})).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']});
+function addTopXSheet(ov){const sh=ov.querySelector('.sheet');if(!sh||sh.querySelector(':scope>.topx'))return;const bs=[...sh.querySelectorAll('button')];const r=bs.reverse().find(b=>/رجوع|إغلاق|تمام/.test(b.textContent)||/close|x$/i.test(b.id||''));if(!r)return;const b=document.createElement('button');b.className='topx';b.textContent='✕ رجوع';b.onclick=e=>{e.stopPropagation();r.click()};sh.insertBefore(b,sh.firstChild)}
 </script>
 </body>
 </html>
