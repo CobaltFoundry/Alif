@@ -1,0 +1,842 @@
+[
+{
+"id": "ct-act-knock-001",
+"pet": "cat",
+"tone": "fun",
+"when": {"minLevel": 0},
+"mood": "proud",
+"lines": [
+"شفت اللي على الترابيزة؟ نزلتُه.",
+"بصّيتلك بعد ما وقع. عشان تشوف.",
+"ماكنتش غلطانة. كان لازم يقع."
+],
+"choices": [
+{
+"text": "طيب يا شقيّة، ليه كده؟",
+"mood": "happy",
+"reply": ["عشان أفكّرك إني موجودة.", "والترابـيزة كانت فاضية زيادة."],
+"learn": {"id": "likes_knocking_things", "icon": "📦", "label": "بيحب ينزّل حاجات"},
+"bond": 6
+},
+{
+"text": "ماشي، هلمّه بس متكرريش",
+"mood": "shy",
+"reply": ["... ممكن.", "بس لو حاجة تانية اتحركت مش ذنبي."],
+"learn": {"id": "patient_with_mess", "icon": "🧹", "label": "صبور على الفوضى"},
+"bond": 5
+}
+]
+},
+{
+"id": "ct-act-zoomies-002",
+"pet": "cat",
+"tone": "fun",
+"when": {"minLevel": 0, "timeOfDay": ["night"]},
+"mood": "excited",
+"lines": [
+"الساعة تلاتة بالليل؟ الوقت المثالي.",
+"جريت من الأوضة للصالون تلات مرات.",
+"إنت كنت نايم. أنا كنت صاحية جدًا."
+],
+"choices": [
+{
+"text": "يا نهار أبيض، نامي بقى!",
+"mood": "happy",
+"reply": ["نامي؟ أنا لسه بدري.", "الليل ملكي."],
+"learn": {"id": "user_night_owl", "icon": "🦉", "label": "سهران بالليل"},
+"bond": 7
+},
+{
+"text": "ضحكت. روحي جري تاني",
+"mood": "excited",
+"reply": ["هجري. بس متقولش إني قلتلك.", "السرعة سر."],
+"learn": {"id": "encourages_zoomies", "icon": "💨", "label": "يشجّع الجري المفاجئ"},
+"bond": 6
+}
+]
+},
+{
+"id": "ct-act-box-003",
+"pet": "cat",
+"tone": "fun",
+"when": {"minLevel": 0},
+"mood": "curious",
+"lines": [
+"لقيت كرتونة. دخلت.",
+"الكرتونة بيت. أي كرتونة.",
+"إنت بتشوف علبة. أنا بشوف قصر."
+],
+"choices": [
+{
+"text": "خدي الكرتونة كلها، بيتك",
+"mood": "happy",
+"reply": ["عرفت إنك فاهم.", "هنام هنا شوية."],
+"learn": {"id": "respects_box", "icon": "📦", "label": "بيحترم الكرتونة"},
+"bond": 7
+},
+{
+"text": "هترمي الكرتونة بكرة؟",
+"mood": "shy",
+"reply": ["... لو رميتها هلاقي غيرها.", "بس متستعجلش."],
+"learn": {"id": "box_protector", "icon": "🛡️", "label": "حامي الكراتين"},
+"bond": 5
+}
+]
+},
+{
+"id": "ct-act-knead-004",
+"pet": "cat",
+"tone": "fun",
+"when": {"minLevel": 0},
+"mood": "sleepy",
+"lines": [
+"البطانية طريّة. عجنتها.",
+"إيديّا بتعمل كده لوحدها.",
+"ده مش طلب. ده حق."
+],
+"choices": [
+{
+"text": "عجني براحتك يا قمر",
+"mood": "love",
+"reply": ["هعجن. ومتحركش البطانية.", "الخرخرة جايه."],
+"learn": {"id": "likes_kneading", "icon": "🐾", "label": "بيحب العجن"},
+"bond": 8
+},
+{
+"text": "هتجيبي بطانية تانية؟",
+"mood": "curious",
+"reply": ["دي كويسة. متغيّرهاش.", "العجن هنا أحلى."],
+"learn": {"id": "blanket_loyal", "icon": "🛏️", "label": "وفيّ للبطانية"},
+"bond": 5
+}
+]
+},
+{
+"id": "ct-act-sun-005",
+"pet": "cat",
+"tone": "fun",
+"when": {"minLevel": 0, "timeOfDay": ["afternoon"]},
+"mood": "sleepy",
+"lines": [
+"الشمس وقعت على السجادة.",
+"قعدت فيها. الدنيا دافية.",
+"لو حرّكتني هزعل. بهدوء."
+],
+"choices": [
+{
+"text": "نامي في الشمس، مستنياك",
+"mood": "happy",
+"reply": ["هنام. ومتقفلش الشباك.", "الدفا ده ملكي."],
+"learn": {"id": "user_loves_summer", "icon": "☀️", "label": "بيحب الصيف"},
+"bond": 7
+},
+{
+"text": "هفتحلك مكان أشمس",
+"mood": "curious",
+"reply": ["ممكن. بس ده كويس أوي.", "متغيّرش النور دلوقتي."],
+"learn": {"id": "sun_provider", "icon": "🪟", "label": "بيوفّر شمس"},
+"bond": 6
+}
+]
+},
+{
+"id": "ct-act-ignore-006",
+"pet": "cat",
+"tone": "fun",
+"when": {"minLevel": 0},
+"mood": "proud",
+"lines": [
+"ناديتي. سمعتك.",
+"ما جيتش. عشان مش مفروض.",
+"بعدين جيت لوحدي. زي ما بحب."
+],
+"choices": [
+{
+"text": "عارف، إنت بتيجي لما تحب",
+"mood": "happy",
+"reply": ["بالظبط. فهمت القاعدة.", "النداء اختياري."],
+"learn": {"id": "respects_independence", "icon": "👑", "label": "بيحترم الاستقلال"},
+"bond": 8
+},
+{
+"text": "طب ناديني تاني لو محتاج حاجة",
+"mood": "shy",
+"reply": ["... ممكن.", "بس أنا اللي بقرر."],
+"learn": {"id": "patient_caller", "icon": "📣", "label": "منادي صبور"},
+"bond": 5
+}
+]
+},
+{
+"id": "ct-act-water-007",
+"pet": "cat",
+"tone": "fun",
+"when": {"minLevel": 0},
+"mood": "scared",
+"lines": [
+"الميّه. بعيدة.",
+"لو قربت من الحنفية هتبص لي غريب.",
+"أنا مش خايفة. بس... بَعيد."
+],
+"choices": [
+{
+"text": "مش هقرب الميّه منك، متقلقش",
+"mood": "happy",
+"reply": ["كويس. حافظ على الوعد.", "الميّه ليها ناسها."],
+"learn": {"id": "avoids_water_near_cat", "icon": "💧", "label": "بيبعد الميّه"},
+"bond": 7
+},
+{
+"text": "هحطلك طبق بعيد شوية",
+"mood": "curious",
+"reply": ["لو بعيد أوي... ماشي.", "بس متبصش وأنا بشرب."],
+"learn": {"id": "water_respect", "icon": "🥣", "label": "يحترم مسافة الميّه"},
+"bond": 6
+}
+]
+},
+{
+"id": "ct-act-laser-008",
+"pet": "cat",
+"tone": "fun",
+"when": {"minLevel": 0},
+"mood": "excited",
+"lines": [
+"النقطة الحمرا دي. بتجري.",
+"بلحقها. مش عارفة ليه بس بلحقها.",
+"لما تطفّيها... بزعل شوية."
+],
+"choices": [
+{
+"text": "هالعب معاك بالليزر تاني",
+"mood": "excited",
+"reply": ["أيوه. بس متخفيهاش فجأة.", "اللعبة دي محترمة."],
+"learn": {"id": "plays_laser", "icon": "🔴", "label": "بيلعب بالليزر"},
+"bond": 7
+},
+{
+"text": "النقطة دي مش حقيقية يا قطة",
+"mood": "curious",
+"reply": ["أنا عارفة. بس بلحقها برضه.", "المنطق مش مهم دلوقتي."],
+"learn": {"id": "understands_laser", "icon": "💡", "label": "فاهم لعبة الليزر"},
+"bond": 5
+}
+]
+},
+{
+"id": "ct-act-scratch-009",
+"pet": "cat",
+"tone": "fun",
+"when": {"minLevel": 0},
+"mood": "proud",
+"lines": [
+"الكنبة. خربشتها شوية.",
+"مش عشان أزعلك. العناد لذيذ.",
+"المخالب محتاجة شغل."
+],
+"choices": [
+{
+"text": "هجيبلِك عمود خربشة",
+"mood": "happy",
+"reply": ["ممكن. لو حلو هجرّبه.", "الكنبة كانت أقرب بس."],
+"learn": {"id": "provides_scratcher", "icon": "🪵", "label": "بيجيب عمود خربشة"},
+"bond": 7
+},
+{
+"text": "يا شقية، الكنبة غالية",
+"mood": "shy",
+"reply": ["... عرفت.", "هحاول أبعد. مش واعدة."],
+"learn": {"id": "furniture_aware", "icon": "🛋️", "label": "واعي بالأثاث"},
+"bond": 5
+}
+]
+},
+{
+"id": "ct-act-laptop-010",
+"pet": "cat",
+"tone": "fun",
+"when": {"minLevel": 0},
+"mood": "curious",
+"lines": [
+"اللابتوب دافي. قعدت عليه.",
+"الشاشة بتتحرك. أنا أهم.",
+"لو شغّال... هتستنى."
+],
+"choices": [
+{
+"text": "اتفضلي، الشغل يستنى",
+"mood": "happy",
+"reply": ["عرفت إنك فاهم الأولويات.", "هنام هنا شوية."],
+"learn": {"id": "lets_cat_on_laptop", "icon": "💻", "label": "بيسيب اللابتوب"},
+"bond": 8
+},
+{
+"text": "هحطلك بطانية جنبي بدل كده",
+"mood": "shy",
+"reply": ["ممكن أجرّب.", "بس اللابتوب أحلى."],
+"learn": {"id": "offers_alternative", "icon": "🧣", "label": "بيوفّر بديل دافي"},
+"bond": 5
+}
+]
+},
+{
+"id": "ct-mind-world-011",
+"pet": "cat",
+"tone": "fun",
+"when": {"minLevel": 0},
+"mood": "curious",
+"lines": [
+"البشر بيصحّوا بدري أوي.",
+"بيجروا ورا الوقت كأن الوقت بيجري منهم.",
+"أنا بقعد. الوقت بيجيلي."
+],
+"choices": [
+{
+"text": "صح، إنت فاهم الحياة",
+"mood": "happy",
+"reply": ["طبعًا. السر في القعدة.", "الجري ملوش لازمة دايمًا."],
+"learn": {"id": "user_likes_quiet", "icon": "🤫", "label": "بيحب الهدوء"},
+"bond": 6
+},
+{
+"text": "أنا مضطر أجري عشان الشغل",
+"mood": "neutral",
+"reply": ["عرفت. بس لما ترجع اقعد.", "هعلمك."],
+"learn": {"id": "user_works_hard", "icon": "💼", "label": "شغّيل"},
+"bond": 5
+}
+]
+},
+{
+"id": "ct-mind-smell-012",
+"pet": "cat",
+"tone": "fun",
+"when": {"minLevel": 0},
+"mood": "curious",
+"lines": [
+"ريحة الشاي طلعت.",
+"بعرف إنك موجود من الريحة قبل ما أشوفك.",
+"العالم عندي ريَح أكتر من صور."
+],
+"choices": [
+{
+"text": "بحب الشاي أوي، صح؟",
+"mood": "happy",
+"reply": ["ريحتك بتقول كده.", "الشاي حلو... من بعيد."],
+"learn": {"id": "user_likes_tea", "icon": "🍵", "label": "بيحب الشاي"},
+"bond": 7
+},
+{
+"text": "القهوة ريحتها أقوى",
+"mood": "curious",
+"reply": ["القهوة حادة شوية.", "بس بعرفك منها برضه."],
+"learn": {"id": "user_likes_coffee", "icon": "☕", "label": "بيحب القهوة"},
+"bond": 6
+}
+]
+},
+{
+"id": "ct-mind-safe-013",
+"pet": "cat",
+"tone": "fun",
+"when": {"minLevel": 0},
+"mood": "happy",
+"lines": [
+"الأمان مش باب مقفول.",
+"الأمان إنك موجود وأنا مش محتاجة أبص ورايا.",
+"ده سر مش بقوله كتير."
+],
+"choices": [
+{
+"text": "أنا هنا دايمًا يا قطة",
+"mood": "love",
+"reply": ["عرفت.", "عشان كده بنام جنب رجلك."],
+"learn": {"id": "feels_safe", "icon": "🏠", "label": "بيحس بالأمان"},
+"bond": 8
+},
+{
+"text": "إيه اللي بيخليك تحسي كده؟",
+"mood": "curious",
+"reply": ["صوتك. وريحتك.", "والحاجة دي اللي مش بتتقال."],
+"learn": {"id": "safety_curious", "icon": "🔒", "label": "فضولي عن الأمان"},
+"bond": 6
+}
+]
+},
+{
+"id": "ct-mind-time-014",
+"pet": "cat",
+"tone": "fun",
+"when": {"minLevel": 0},
+"mood": "sleepy",
+"lines": [
+"الوقت عندي مش ساعات.",
+"فيه وقت نوم، ووقت جري، ووقت حضن.",
+"الساعة بتاعتك بتلخبطني."
+],
+"choices": [
+{
+"text": "هحاول أمشي على وقتك",
+"mood": "happy",
+"reply": ["كويس. نام لما أنام.", "وصحّى لما أصحى... تقريبًا."],
+"learn": {"id": "adapts_to_cat_time", "icon": "⏰", "label": "بيتكيّف مع وقت القطة"},
+"bond": 7
+},
+{
+"text": "أنا سهران برضه زيِك",
+"mood": "excited",
+"reply": ["عرفت من عينيك.", "الليل حلو لما نشاركُه."],
+"learn": {"id": "user_night_owl", "icon": "🦉", "label": "سهران بالليل"},
+"bond": 6
+}
+]
+},
+{
+"id": "ct-mind-humans-015",
+"pet": "cat",
+"tone": "deep",
+"when": {"minLevel": 1},
+"mood": "curious",
+"lines": [
+"البشر بيقولوا كلام كتير.",
+"أنا بسمع النبرة أكتر من الكلام.",
+"صوتك لما تهدى... ده اللي بفهمه."
+],
+"choices": [
+{
+"text": "هحاول أبقى هادي أكتر",
+"mood": "love",
+"reply": ["مش لازم تتغيّر.", "بس الهدوء ده بيطمّنني."],
+"learn": {"id": "speaks_gently", "icon": "🗣️", "label": "بيتكلم بهدوء"},
+"bond": 8
+},
+{
+"text": "إنت بتقرأني صح؟",
+"mood": "shy",
+"reply": ["بقرأ اللي ورا الكلام.", "وده أصدق."],
+"learn": {"id": "reads_mood", "icon": "👀", "label": "بيقرأ المزاج"},
+"bond": 7
+}
+]
+},
+{
+"id": "ct-mind-alone-016",
+"pet": "cat",
+"tone": "deep",
+"when": {"minLevel": 1},
+"mood": "neutral",
+"lines": [
+"بحب أكون لوحدي.",
+"بس لوحدية مع باب مفتوح على أوضتك.",
+"القُرب من غير ضغط. ده الفن."
+],
+"choices": [
+{
+"text": "هسيبك في مساحتك دايمًا",
+"mood": "happy",
+"reply": ["شكرًا. مش بقولها كتير.", "بس فهمت المعنى."],
+"learn": {"id": "respects_space", "icon": "🚪", "label": "بيحترم المساحة"},
+"bond": 8
+},
+{
+"text": "طب لما تحبي الحضن قولي",
+"mood": "love",
+"reply": ["هقول... بطريقتي.", "هقعد جنبك من غير كلام."],
+"learn": {"id": "waits_for_signal", "icon": "🫂", "label": "بستنى الإشارة"},
+"bond": 7
+}
+]
+},
+{
+"id": "ct-mind-purr-017",
+"pet": "cat",
+"tone": "deep",
+"when": {"minLevel": 1},
+"mood": "love",
+"lines": [
+"الخرخرة مش صوت.",
+"الخرخرة سر بشاركه مع اللي أثق فيه.",
+"مش بخرخر لأي حد."
+],
+"choices": [
+{
+"text": "فخور إني من الناس دي",
+"mood": "love",
+"reply": ["إنت منهم.", "عشان كده بخرخر جنب ودنك."],
+"learn": {"id": "earns_purr", "icon": "😻", "label": "كسب الخرخرة"},
+"bond": 9
+},
+{
+"text": "إزاي أعرف إنك بثقة فيّا؟",
+"mood": "curious",
+"reply": ["لما أنام مكشوف بطني قدامك.", "وده مش سهل."],
+"learn": {"id": "understands_trust", "icon": "🤍", "label": "فاهم معنى الثقة"},
+"bond": 8
+}
+]
+},
+{
+"id": "ct-mind-night-018",
+"pet": "cat",
+"tone": "deep",
+"when": {"minLevel": 1},
+"mood": "sleepy",
+"lines": [
+"الليل بيهدى كل حاجة.",
+"إلا قلبي. بيشتغل بهدوء لما تكون نايم.",
+"بحرسك من غير ما تحس."
+],
+"choices": [
+{
+"text": "شكرًا يا حارس الصغير",
+"mood": "love",
+"reply": ["مش صغير.", "بس مقبول."],
+"learn": {"id": "appreciates_guard", "icon": "🛡️", "label": "بيقدّر الحراسة"},
+"bond": 9
+},
+{
+"text": "نامي إنتِ كمان، أنا كويس",
+"mood": "happy",
+"reply": ["هنام. جنب رجلك.", "الحراسة بتتبادل."],
+"learn": {"id": "mutual_care", "icon": "🌙", "label": "رعاية متبادلة"},
+"bond": 8
+}
+]
+},
+{
+"id": "ct-mem-tea-019",
+"pet": "cat",
+"tone": "fun",
+"when": {"minLevel": 1, "hasMemory": ["user_likes_tea"]},
+"mood": "curious",
+"lines": [
+"ريحتك النهاردة شاي.",
+"بفتكر إنك بتحب الشاي أوي.",
+"بتيجي الريحة قبل ما تشوفك."
+],
+"choices": [
+{
+"text": "صح، الشاي بيفوّقني",
+"mood": "happy",
+"reply": ["عرفت. ريحتك بتقول كده كل يوم.", "الشاي صاحبك."],
+"learn": {"id": "user_likes_tea", "icon": "🍵", "label": "بيحب الشاي"},
+"bond": 6
+},
+{
+"text": "عايز أجرب نكهة جديدة؟",
+"mood": "curious",
+"reply": ["جرّب. بس سيبلي الريحة القديمة.", "دي اللي بعرفها."],
+"learn": {"id": "tea_nostalgia", "icon": "🍃", "label": "حنّين لريحة الشاي"},
+"bond": 5
+}
+]
+},
+{
+"id": "ct-mem-night-020",
+"pet": "cat",
+"tone": "fun",
+"when": {"minLevel": 1, "hasMemory": ["user_night_owl"]},
+"mood": "excited",
+"lines": [
+"إنت سهران تاني.",
+"عرفت إنك من الناس اللي الليل بتاعتهم.",
+"كويس. أنا كمان."
+],
+"choices": [
+{
+"text": "الليل أحلى وقت",
+"mood": "happy",
+"reply": ["بالظبط. العالم بينام وإحنا صاحيين.", "شركة كويسة."],
+"learn": {"id": "user_night_owl", "icon": "🦉", "label": "سهران بالليل"},
+"bond": 7
+},
+{
+"text": "بكره الصبح فعلًا",
+"mood": "shy",
+"reply": ["عرفت من وشك الصبح.", "متصحّينيش بدري."],
+"learn": {"id": "user_hates_mornings", "icon": "😴", "label": "بيكره الصبح"},
+"bond": 6
+}
+]
+},
+{
+"id": "ct-mem-food-021",
+"pet": "cat",
+"tone": "fun",
+"when": {"minLevel": 1, "hasMemory": ["user_loves_food"]},
+"mood": "curious",
+"lines": [
+"ريحة الأكل طلعت من المطبخ.",
+"إنت بتحب الأكل أوي، صح؟",
+"بشمّك بعد ما تاكل. الريحة بتفضل."
+],
+"choices": [
+{
+"text": "الأكل سعادة، موافق؟",
+"mood": "happy",
+"reply": ["موافقة... لو في حتة ليا.", "بس سعادتك باينة."],
+"learn": {"id": "user_loves_food", "icon": "🍽️", "label": "بيحب الأكل"},
+"bond": 6
+},
+{
+"text": "بكره الطبخ بس بحب الأكل",
+"mood": "curious",
+"reply": ["عرفت. بتشمّ ريحة التوصيل كتير.", "برضه كويس."],
+"learn": {"id": "user_cant_cook", "icon": "🥡", "label": "مبيعرفش يطبخ"},
+"bond": 5
+}
+]
+},
+{
+"id": "ct-mem-quiet-022",
+"pet": "cat",
+"tone": "deep",
+"when": {"minLevel": 1, "hasMemory": ["user_likes_quiet"]},
+"mood": "happy",
+"lines": [
+"بتحب الهدوء.",
+"عشان كده بقعد جنبك من غير صوت.",
+"الهدوء مش فراغ. ده مساحة."
+],
+"choices": [
+{
+"text": "الهدوء معاك أحلى",
+"mood": "love",
+"reply": ["عرفت.", "الخرخرة الهادية بتكمل الصورة."],
+"learn": {"id": "user_likes_quiet", "icon": "🤫", "label": "بيحب الهدوء"},
+"bond": 8
+},
+{
+"text": "أحيانًا بحب اللمّة برضه",
+"mood": "curious",
+"reply": ["ممكن. بس لما ترجع من اللمّة...", "الهدوء بيستنّاك."],
+"learn": {"id": "user_likes_crowds", "icon": "👥", "label": "بيحب اللمّة"},
+"bond": 6
+}
+]
+},
+{
+"id": "ct-mem-games-023",
+"pet": "cat",
+"tone": "fun",
+"when": {"minLevel": 1, "hasMemory": ["user_plays_games"]},
+"mood": "curious",
+"lines": [
+"بتقعد قدام الشاشة ساعات.",
+"عرفت إنك بتحب الألعاب.",
+"أنا بلعب مع الليزر. إنت بتلعب بحاجات تانية."
+],
+"choices": [
+{
+"text": "الألعاب بتريحني بعد الشغل",
+"mood": "happy",
+"reply": ["كويس. بس سيب مكان على الكرسي.", "هقعد وأنا بتلعب."],
+"learn": {"id": "user_plays_games", "icon": "🎮", "label": "بيلعب ألعاب"},
+"bond": 6
+},
+{
+"text": "هعلمك تلعب معايا؟",
+"mood": "excited",
+"reply": ["الليزر كفاية.", "بس ممكن أبص على الشاشة."],
+"learn": {"id": "shares_games", "icon": "🖥️", "label": "بيشارك الألعاب"},
+"bond": 5
+}
+]
+},
+{
+"id": "ct-mem-home-024",
+"pet": "cat",
+"tone": "deep",
+"when": {"minLevel": 1, "hasMemory": ["user_homebody"]},
+"mood": "love",
+"lines": [
+"بتحب البيت.",
+"عشان كده البيت بقى بيتنا مش بيتك بس.",
+"لما بتفضل هنا... بارتاح."
+],
+"choices": [
+{
+"text": "البيت معاك أحلى مكان",
+"mood": "love",
+"reply": ["عرفت.", "مش محتاجين نروح بعيد."],
+"learn": {"id": "user_homebody", "icon": "🏡", "label": "بيحب البيت"},
+"bond": 9
+},
+{
+"text": "أحيانًا بحلم بالسفر",
+"mood": "curious",
+"reply": ["احلم. بس ارجع.", "البيت بيستناك... وأنا."],
+"learn": {"id": "user_traveler", "icon": "✈️", "label": "بيحب السفر"},
+"bond": 7
+}
+]
+},
+{
+"id": "ct-time-morning-025",
+"pet": "cat",
+"tone": "fun",
+"when": {"minLevel": 0, "timeOfDay": ["morning"]},
+"mood": "sleepy",
+"lines": [
+"الصبح بدري أوي.",
+"إنت بتصحى وأنا لسه مش مستعدة.",
+"متتكلمنيش كتير دلوقتي."
+],
+"choices": [
+{
+"text": "هسيبك تنامي، صباح الخير بس",
+"mood": "happy",
+"reply": ["صباح... هارد.", "هصحى لما الشمس توصل السجادة."],
+"learn": {"id": "user_early_bird", "icon": "🌅", "label": "بيصحى بدري"},
+"bond": 6
+},
+{
+"text": "أنا كمان بكره الصبح",
+"mood": "shy",
+"reply": ["كويس. ننام زيادة.", "العالم يقدر يستنى."],
+"learn": {"id": "user_hates_mornings", "icon": "😴", "label": "بيكره الصبح"},
+"bond": 7
+}
+]
+},
+{
+"id": "ct-time-afternoon-026",
+"pet": "cat",
+"tone": "fun",
+"when": {"minLevel": 0, "timeOfDay": ["afternoon"]},
+"mood": "sleepy",
+"lines": [
+"بعد الظهر. وقت النوم التاني.",
+"الشمس بتدخل حلوة دلوقتي.",
+"لو فيّا طاقة هجري. بس مفيش."
+],
+"choices": [
+{
+"text": "نامي، أنا هقعد بهدوء",
+"mood": "happy",
+"reply": ["كويس. متشغّلش صوت عالي.", "النومة دي مقدّسة."],
+"learn": {"id": "protects_nap", "icon": "🛋️", "label": "بيحمي القيلولة"},
+"bond": 7
+},
+{
+"text": "هفتح الشباك عشان الشمس",
+"mood": "curious",
+"reply": ["أيوه. كده أحسن.", "الدفا بيجي لوحده."],
+"learn": {"id": "sun_helper", "icon": "☀️", "label": "مساعد الشمس"},
+"bond": 6
+}
+]
+},
+{
+"id": "ct-time-night-027",
+"pet": "cat",
+"tone": "fun",
+"when": {"minLevel": 0, "timeOfDay": ["night"]},
+"mood": "curious",
+"lines": [
+"الليل بدأ. عينيّا كبرت.",
+"بشوف حاجات إنت مش شايفها.",
+"الضلمة مش مخيفة. هي ملعبي."
+],
+"choices": [
+{
+"text": "اللعب بالليل مسموح",
+"mood": "excited",
+"reply": ["عرفت. هجري شوية.", "وبعدين هنام عند رجلك."],
+"learn": {"id": "allows_night_play", "icon": "🌙", "label": "بيسمح لعب الليل"},
+"bond": 7
+},
+{
+"text": "أنا بخاف من الضلمة شوية",
+"mood": "shy",
+"reply": ["... أنا هنا.", "الضلمة مش لوحدها."],
+"learn": {"id": "user_afraid_of_dark", "icon": "🌑", "label": "بيخاف من الضلمة"},
+"bond": 8
+}
+]
+},
+{
+"id": "ct-heart-bond-028",
+"pet": "cat",
+"tone": "deep",
+"when": {"minLevel": 2},
+"mood": "love",
+"lines": [
+"مش بقول كلام كبير.",
+"بس لما بتقعد جنبّي من غير ما تطلب حاجة...",
+"بحس إن البيت اكتمل."
+],
+"choices": [
+{
+"text": "إنت اللي بتكمل البيت",
+"mood": "love",
+"reply": ["... عرفنا بعض كويس.", "هفضل هنا."],
+"learn": {"id": "home_complete", "icon": "❤️", "label": "البيت مكتمل"},
+"bond": 12
+},
+{
+"text": "أنا كمان بحس كده",
+"mood": "shy",
+"reply": ["كويس إنك قلت.", "الخرخرة هتوضح الباقي."],
+"learn": {"id": "mutual_feeling", "icon": "🤍", "label": "شعور متبادل"},
+"bond": 10
+}
+]
+},
+{
+"id": "ct-heart-trust-029",
+"pet": "cat",
+"tone": "deep",
+"when": {"minLevel": 2},
+"mood": "love",
+"lines": [
+"بقلّب بطني قدامك.",
+"ده مش استهتار. ده أعلى ثقة.",
+"لو حد تاني قريب... مش هعمل كده."
+],
+"choices": [
+{
+"text": "هحافظ على الثقة دي",
+"mood": "love",
+"reply": ["عرفت إنك هتحافظ.", "عشان كده بطني مكشوف."],
+"learn": {"id": "guards_trust", "icon": "🛡️", "label": "حارس الثقة"},
+"bond": 12
+},
+{
+"text": "فخور إنك وثقت فيّا",
+"mood": "happy",
+"reply": ["الفخر مش مهم.", "الوجود أهم."],
+"learn": {"id": "honors_trust", "icon": "✨", "label": "بيكرّم الثقة"},
+"bond": 10
+}
+]
+},
+{
+"id": "ct-heart-always-030",
+"pet": "cat",
+"tone": "deep",
+"when": {"minLevel": 3},
+"mood": "love",
+"lines": [
+"لو غبت شوية... بستناك.",
+"مش بزعل. بفتكر ريحتك وصوتك.",
+"ولما ترجع... بقعد جنبك من غير كلام. كفاية."
+],
+"choices": [
+{
+"text": "هفضل أرجع دايمًا",
+"mood": "love",
+"reply": ["كويس.", "الباب مفتوح من جوايا."],
+"learn": {"id": "always_returns", "icon": "🔑", "label": "بيرجع دايمًا"},
+"bond": 12
+},
+{
+"text": "إنت أول حاجة بفتكرها لما أدخل",
+"mood": "love",
+"reply": ["... أنا كمان.", "من غير ما أقول."],
+"learn": {"id": "first_thought", "icon": "💭", "label": "أول خاطر"},
+"bond": 12
+}
+]
+}
+]

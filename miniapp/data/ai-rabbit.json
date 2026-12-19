@@ -1,0 +1,512 @@
+[
+{
+"id":"rb-act-hop-001",
+"pet":"rabbit",
+"tone":"fun",
+"when":{"minLevel":0},
+"mood":"excited",
+"lines":[
+"{user}، بص بص!",
+"قفزت في الهواء ولفيت جسمي!",
+"سمعت ده بيقولوا عليه binky.",
+"فرحان أوي النهاردة!"
+],
+"choices":[
+{"text":"إنت قافز زي الطير!","mood":"happy","reply":["هههه طير ولا أرنب؟","بس أنا أطير من الفرحة!"],"learn":{"id":"rb_joy_jump","icon":"🐇","label":"قفزة الفرح"},"bond":6},
+{"text":"متقعش على دماغك!","mood":"shy","reply":["أنا بحذر بس الفرحة أكبر.","وعد ما أقع!"],"learn":{"id":"rb_careful_hop","icon":"🤗","label":"اهتمام خفيف"},"bond":5}
+]
+},
+{
+"id":"rb-act-thump-002",
+"pet":"rabbit",
+"tone":"fun",
+"when":{"minLevel":0},
+"mood":"scared",
+"lines":[
+"دققت رجلي على الأرض كده!",
+"في صوت عالي بره خوّفني.",
+"ده معناه أنا بحذركم!",
+"مفيش حاجة جدعة تحصل."
+],
+"choices":[
+{"text":"مفيش حاجة تخوف يا {name}.","mood":"happy","reply":["أكيد؟ وداني لسه سامعة صوت.","بس لو إنت قولي كده، ههدى شوية."],"learn":{"id":"rb_comfort_thump","icon":"🛡️","label":"أمان"},"bond":6},
+{"text":"دقّ تاني لو حبيت!","mood":"curious","reply":["لا خلاص، كفاية دق.","أنا مش عايز أزعجك."],"learn":{"id":"rb_signal_thump","icon":"🦶","label":"لغة الدق"},"bond":5}
+]
+},
+{
+"id":"rb-act-ears-003",
+"pet":"rabbit",
+"tone":"fun",
+"when":{"minLevel":0},
+"mood":"curious",
+"lines":[
+"وداني بتتحرك لوحدها!",
+"كل صوت صغير بيسمعوه.",
+"واحد يمين وواحد شمال.",
+"زي طبق لاقط للأصوات!"
+],
+"choices":[
+{"text":"سمعت إيه النهاردة؟","mood":"curious","reply":["سمعت صوت قلبك وهو بيدق.","وسمعت صوت الضحكة اللي جوايا!"],"learn":{"id":"rb_ears_listen","icon":"👂","label":"ودان لاقطة"},"bond":6},
+{"text":"ودانك ناعمين أوي.","mood":"love","reply":["لمسهم حلو بس مش كتير.","أنا بحس بيهم زي جناحاتي."],"learn":{"id":"rb_soft_ears","icon":"🌸","label":"نعومة"},"bond":7}
+]
+},
+{
+"id":"rb-act-dig-004",
+"pet":"rabbit",
+"tone":"fun",
+"when":{"minLevel":0},
+"mood":"excited",
+"lines":[
+"حفرّت في البساط كده!",
+"عملت نفق صغير بينا.",
+"ده طبعي من زمان!",
+"الأرانب بتحفر عشان تفرح."
+],
+"choices":[
+{"text":"إنت عامل زي المهندسين!","mood":"happy","reply":["هههه أنا مهندس نفق!","أنا بخطط لبيت تحت البساط."],"learn":{"id":"rb_dig_tunnel","icon":"🕳️","label":"مهندس نفق"},"bond":6},
+{"text":"متخربش البساط!","mood":"shy","reply":["آسف، الطبع غلاب.","هحفر في مكان تاني."],"learn":{"id":"rb_dig_sorry","icon":"🙈","label":"اعتذار صغير"},"bond":5}
+]
+},
+{
+"id":"rb-act-flop-005",
+"pet":"rabbit",
+"tone":"fun",
+"when":{"minLevel":0},
+"mood":"sleepy",
+"lines":[
+"وقعت على جنبي كده!",
+"مش عيان، أنا مرتاح!",
+"لما الأرنب يتمدد كده،",
+"يبقى حاسس إن المكان أمان."
+],
+"choices":[
+{"text":"يعني إنت مرتاح معايا؟","mood":"love","reply":["أوي أوي، إنت الأمان بتاعي.","مش هقدر أنام لو مش حاسس بيك."],"learn":{"id":"rb_flop_trust","icon":"💤","label":"ثقة نايمة"},"bond":8},
+{"text":"نام كويس يا {name}.","mood":"sleepy","reply":["همهمم، هدفي كده.","صحّيني لو احتجتك."],"learn":{"id":"rb_flop_rest","icon":"🌙","label":"راحة دافية"},"bond":6}
+]
+},
+{
+"id":"rb-act-chew-006",
+"pet":"rabbit",
+"tone":"fun",
+"when":{"minLevel":0},
+"mood":"curious",
+"lines":[
+"قرضت حاجة النهاردة!",
+"مش سلك، حاجة نضيفة!",
+"الأرانب أسنانها بتكبر،",
+"فلازم أقرض عشان أضبطها."
+],
+"choices":[
+{"text":"إيه اللي قرضته؟","mood":"curious","reply":["كرتون فاضي، كان لذيذ!","بس مش هقرض حاجتك، وعد!"],"learn":{"id":"rb_chew_teeth","icon":"🦷","label":"أسنان دايماً تكبر"},"bond":6},
+{"text":"خد لعبة مخصصة للقرض.","mood":"happy","reply":["فكرة حلوة أوي!","هقرضها لحد ما تخلص."],"learn":{"id":"rb_chew_toy","icon":"🧸","label":"لعبة قرض"},"bond":6}
+]
+},
+{
+"id":"rb-act-hide-007",
+"pet":"rabbit",
+"tone":"fun",
+"when":{"minLevel":0},
+"mood":"shy",
+"lines":[
+"اختبيت تحت الكنبة!",
+"المكان الضيق بيحبني.",
+"زي بيت صغير ليا أنا.",
+"حاسس إن مفيش حد هيشوفني."
+],
+"choices":[
+{"text":"عايز تفضل هناك؟","mood":"shy","reply":["أيوه شوية، لحد ما أهدى.","بس إنت متبعدش أوي."],"learn":{"id":"rb_hide_space","icon":"🏠","label":"ملاذ صغير"},"bond":6},
+{"text":"أنا هنا بره، متخافش.","mood":"love","reply":["صوتك بيوصلّي.","هخرج لما أحس إنك قريب."],"learn":{"id":"rb_hide_safe","icon":"🤍","label":"أمان من بره"},"bond":7}
+]
+},
+{
+"id":"rb-act-nose-008",
+"pet":"rabbit",
+"tone":"fun",
+"when":{"minLevel":0},
+"mood":"curious",
+"lines":[
+"بشمّ كل حاجة حواليا!",
+"أنفي بيتحرك بسرعة!",
+"ده معناه أنا بفحص الدنيا.",
+"كل ريحة ليها حكاية."
+],
+"choices":[
+{"text":"شميت ريحتي؟","mood":"happy","reply":["أيوه، ريحتك أحلى ريحة!","ريحة أمان وبيت."],"learn":{"id":"rb_nose_smell","icon":"👃","label":"أنف شغّال"},"bond":6},
+{"text":"أنفك بيتحرك زي الساعة!","mood":"happy","reply":["هههه ساعة الأرنب!","بتعدّ الدقايق بالروائح."],"learn":{"id":"rb_nose_clock","icon":"⏰","label":"ساعة أنف"},"bond":5}
+]
+},
+{
+"id":"rb-act-binky-009",
+"pet":"rabbit",
+"tone":"fun",
+"when":{"minLevel":0},
+"mood":"excited",
+"lines":[
+"نطيت من غير سبب!",
+"غيرت جهتي في النص!",
+"ده اسمه binky عندكم!",
+"أنا فرحان ومش عارف أوقف!"
+],
+"choices":[
+{"text":"فرحان ليه؟","mood":"happy","reply":["مش عارف، بس الدنيا حلوة!","وأنت جنبي، فالكفاية!"],"learn":{"id":"rb_binky_joy","icon":"✨","label":"فرحة بلا سبب"},"bond":7},
+{"text":"بطّل شوية متتعبش!","mood":"shy","reply":["مش تعبان، أنا طاير!","بس لو إنت عايز، ههدى."],"learn":{"id":"rb_binky_calm","icon":"🌿","label":"هدوء بعد فرح"},"bond":5}
+]
+},
+{
+"id":"rb-act-groom-010",
+"pet":"rabbit",
+"tone":"fun",
+"when":{"minLevel":0},
+"mood":"sleepy",
+"lines":[
+"بمسح وداني بكفّايا!",
+"ده طقس النظافة بتاعي.",
+"الأرانب بتنضف نفسها كتير،",
+"عشان تحس إنها مرتاحة."
+],
+"choices":[
+{"text":"عايز أنا أنضّفك؟","mood":"love","reply":["مش محتاج، بس لمسك حلو.","مسّح راسي بس شوية."],"learn":{"id":"rb_groom_self","icon":"🪮","label":"تنظيف ذاتي"},"bond":7},
+{"text":"إنت نضيف دايماً يا {name}.","mood":"happy","reply":["شكراً، أنا بحب النضافة.","الأرنب النضيف أرنب سعيد."],"learn":{"id":"rb_groom_proud","icon":"🌟","label":"فخر الأرنب"},"bond":6}
+]
+},
+{
+"id":"rb-mind-sound-001",
+"pet":"rabbit",
+"tone":"fun",
+"when":{"minLevel":0},
+"mood":"curious",
+"lines":[
+"الدنيا عندي مليانة أصوات!",
+"كل حاجة ليها صوتها.",
+"صوتك أعرفه من بعيد.",
+"الأصوات العالية بتخوفني."
+],
+"choices":[
+{"text":"هكلمك بصوت واطي.","mood":"love","reply":["أيوه، كده أحسن.","صوتك الهادي بيهدّنّي."],"learn":{"id":"rb_mind_soft_voice","icon":"🤫","label":"صوت هادي"},"bond":7},
+{"text":"إيه أكتر صوت بتحبه؟","mood":"curious","reply":["صوتك وانت بتناديني.","وصوت الأكل لما بيجي!"],"learn":{"id":"rb_mind_fav_sound","icon":"🎵","label":"صوت مفضل"},"bond":6}
+]
+},
+{
+"id":"rb-mind-space-002",
+"pet":"rabbit",
+"tone":"fun",
+"when":{"minLevel":0},
+"mood":"curious",
+"lines":[
+"الدنيا كبيرة أوي عليّا!",
+"أنا صغير والدنيا واسعة.",
+"بحب الأماكن الضيقة.",
+"الزاوية بتحميني."
+],
+"choices":[
+{"text":"هعملك بيت صغير.","mood":"happy","reply":["وادي! ده اللي محتاجه.","زاوية صغيرة بس دافية."],"learn":{"id":"rb_mind_corner","icon":"🏡","label":"زاوية دافية"},"bond":7},
+{"text":"إنت صغير بس قلبك كبير.","mood":"love","reply":["هههه قلبي فعلاً كبير!","بيسعك كله جواه."],"learn":{"id":"rb_mind_big_heart","icon":"💗","label":"قلب كبير"},"bond":8}
+]
+},
+{
+"id":"rb-mind-quiet-003",
+"pet":"rabbit",
+"tone":"fun",
+"when":{"minLevel":0},
+"mood":"sleepy",
+"lines":[
+"بحب الهدوء أوي!",
+"اللحظات السكوت دي حلوة.",
+"مفيش أصوات، مفيش زحمة.",
+"أنا وإنت بس."
+],
+"choices":[
+{"text":"نقعد ساكتين سوا.","mood":"love","reply":["أيوه، السكوت حلو معاك.","مش محتاجين كلام."],"learn":{"id":"rb_mind_silence","icon":"🤍","label":"سكوت حلو"},"bond":8},
+{"text":"هدّي صوت التليفزيون.","mood":"happy","reply":["شكراً، هدّى كده.","دلوقتي أقدر أسمع قلبك."],"learn":{"id":"rb_mind_quiet_room","icon":"🔇","label":"غرفة هادية"},"bond":6}
+]
+},
+{
+"id":"rb-mind-small-004",
+"pet":"rabbit",
+"tone":"fun",
+"when":{"minLevel":0},
+"mood":"shy",
+"lines":[
+"أنا صغير في الدنيا!",
+"كل حاجة حواليا كبيرة.",
+"بس مش خايف، إنت جنبي.",
+"صغري مش ضعف."
+],
+"choices":[
+{"text":"صغرك هو جمالك.","mood":"love","reply":["حاجة حلوة أوي!","أنا بحب إني صغير."],"learn":{"id":"rb_mind_small_beauty","icon":"🌱","label":"جمال الصغير"},"bond":7},
+{"text":"هحميك من كل حاجة.","mood":"happy","reply":["وعد؟ أنا عايزك جنبي.","معك مش هخاف من حاجة."],"learn":{"id":"rb_mind_protect","icon":"🛡️","label":"حماية"},"bond":7}
+]
+},
+{
+"id":"rb-mind-trust-005",
+"pet":"rabbit",
+"tone":"deep",
+"when":{"minLevel":1},
+"mood":"love",
+"lines":[
+"الثقة عندي مش سهلة.",
+"الأرانب بتخاف بسرعة.",
+"بس إنت خلّيتني أثق فيك.",
+"ده أحلى حاجة عملتها."
+],
+"choices":[
+{"text":"أنا فخور إنك وثقت فيّا.","mood":"love","reply":["أنا كمان فخور بيك.","الثقة دي كنز بينا."],"learn":{"id":"rb_mind_trust_bond","icon":"💞","label":"ثقة عميقة"},"bond":9},
+{"text":"هفضل جنبك دايماً.","mood":"love","reply":["ده اللي كنت محتاجه.","وعد ما تسيبني."],"learn":{"id":"rb_mind_stay","icon":"🤝","label":"وعد البقاء"},"bond":9}
+]
+},
+{
+"id":"rb-mind-time-006",
+"pet":"rabbit",
+"tone":"deep",
+"when":{"minLevel":1},
+"mood":"curious",
+"lines":[
+"الوقت عندي مش زي وقتك.",
+"أنا بعيش اللحظة.",
+"مش بفكر في بكرة.",
+"إنت دلوقتي، ده اللي مهم."
+],
+"choices":[
+{"text":"علّمني أعيش اللحظة.","mood":"love","reply":["بصّ، اسمع، احسّ.","دلوقتي إحنا هنا بس."],"learn":{"id":"rb_mind_now","icon":"⏳","label":"لحظة دلوقتي"},"bond":8},
+{"text":"كل لحظة معاك حلوة.","mood":"happy","reply":["وأنت بتخلّيها أحلى.","الوقت بيقف معاك."],"learn":{"id":"rb_mind_time_stop","icon":"🕰️","label":"وقت واقف"},"bond":8}
+]
+},
+{
+"id":"rb-mind-safe-007",
+"pet":"rabbit",
+"tone":"deep",
+"when":{"minLevel":2},
+"mood":"love",
+"lines":[
+"الأمان مش مكان.",
+"الأمان إنسان.",
+"لما بتكون جنبي،",
+"أي مكان يبقى بيت."
+],
+"choices":[
+{"text":"أنا بيتك يا {name}.","mood":"love","reply":["أيوه، إنت بيتي.","وأنا مش هسيبك أبداً."],"learn":{"id":"rb_mind_home_is_you","icon":"🏠","label":"إنت بيتي"},"bond":12},
+{"text":"هفضل أمانك دايماً.","mood":"love","reply":["ده أحلى وعد.","معك أنا في أمان."],"learn":{"id":"rb_mind_safe_promise","icon":"🤍","label":"وعد أمان"},"bond":10}
+]
+},
+{
+"id":"rb-mind-love-008",
+"pet":"rabbit",
+"tone":"deep",
+"when":{"minLevel":2},
+"mood":"love",
+"lines":[
+"الحب عندي مش كلام.",
+"الحب إنك تقعد جنبي.",
+"إنك تسمع دقة قلبي.",
+"إنك تفهم سكوتي."
+],
+"choices":[
+{"text":"أنا فاهمك من غير كلام.","mood":"love","reply":["أيوه، إنت بتفهم نظراتي.","ده حب حقيقي."],"learn":{"id":"rb_mind_love_silent","icon":"💕","label":"حب صامت"},"bond":12},
+{"text":"حبك غيّرني.","mood":"love","reply":["وأنا اتغيّرت بيك.","بقيت أرنب أحسن."],"learn":{"id":"rb_mind_love_change","icon":"🌸","label":"حب يغيّر"},"bond":10}
+]
+},
+{
+"id":"rb-mem-tea-001",
+"pet":"rabbit",
+"tone":"fun",
+"when":{"minLevel":1,"hasMemory":["user_likes_tea"]},
+"mood":"curious",
+"lines":[
+"فاكر لما شربت الشاي؟",
+"الريحة كانت حلوة!",
+"أنا مش بشرب شاي،",
+"بس بحب الريحة معاك."
+],
+"choices":[
+{"text":"نقعد نشرب شاي سوا.","mood":"happy","reply":["أنت بتشرب وأنا بأتمتع بالريحة.","ده وقتنا المفضل."],"learn":{"id":"rb_mem_tea_time","icon":"🍵","label":"وقت الشاي"},"bond":7},
+{"text":"عايز تشمّ الكوباية؟","mood":"curious","reply":["أيوه، ريحة الشاي حلوة!","بس مش هاشرب، أنا أرنب!"],"learn":{"id":"rb_mem_tea_smell","icon":"🌿","label":"ريحة شاي"},"bond":6}
+]
+},
+{
+"id":"rb-mem-night-002",
+"pet":"rabbit",
+"tone":"fun",
+"when":{"minLevel":1,"hasMemory":["user_night_owl"]},
+"mood":"sleepy",
+"lines":[
+"إنت سهران تاني!",
+"أنا نعسان بس إنت صاحي.",
+"الليل هادي معاك.",
+"بحب أسهر معاك شوية."
+],
+"choices":[
+{"text":"نام إنت، أنا هفضل صاحي.","mood":"love","reply":["هنام على رجلك كده.","وأنت سهران جنبي."],"learn":{"id":"rb_mem_night_stay","icon":"🌙","label":"ليل ساهر"},"bond":8},
+{"text":"نقعد سوا لحد الصبح.","mood":"happy","reply":["أيوه، الليل حلو معاك.","والهدوء بيجمّعنا."],"learn":{"id":"rb_mem_night_together","icon":"✨","label":"ليل حلو"},"bond":7}
+]
+},
+{
+"id":"rb-mem-rain-003",
+"pet":"rabbit",
+"tone":"fun",
+"when":{"minLevel":1,"hasMemory":["user_loves_rain"]},
+"mood":"curious",
+"lines":[
+"المطر نزل بره!",
+"إنت فرحان بالصوت.",
+"أنا مش بحب البلل،",
+"بس صوت المطر حلو."
+],
+"choices":[
+{"text":"نسمع المطر من جوه.","mood":"happy","reply":["أيوه، من جوه أمان.","والصوت بيوصلنا."],"learn":{"id":"rb_mem_rain_inside","icon":"🌧️","label":"صوت مطر"},"bond":7},
+{"text":"إنت بتحب المطر؟","mood":"curious","reply":["صوته أيوه، ريحته كمان.","بس مش هانزل أتبلل!"],"learn":{"id":"rb_mem_rain_like","icon":"☔","label":"مطر من بعيد"},"bond":6}
+]
+},
+{
+"id":"rb-mem-quiet-004",
+"pet":"rabbit",
+"tone":"fun",
+"when":{"minLevel":1,"hasMemory":["user_likes_quiet"]},
+"mood":"sleepy",
+"lines":[
+"إنت بتحب الهدوء زيّي!",
+"ده اللي بيجمعنا.",
+"مفيش زحمة، مفيش صوت.",
+"إنت وأنا بس."
+],
+"choices":[
+{"text":"الهدوء أحلى معاك.","mood":"love","reply":["أيوه، الهدوء معاك مختلف.","بيحكي أكتر من الكلام."],"learn":{"id":"rb_mem_quiet_bond","icon":"🤍","label":"هدوء مشترك"},"bond":8},
+{"text":"نقعد ساكتين النهاردة.","mood":"sleepy","reply":["أيوه، نقعد كده.","من غير كلام، من غير صوت."],"learn":{"id":"rb_mem_quiet_day","icon":"🌿","label":"يوم هادي"},"bond":7}
+]
+},
+{
+"id":"rb-mem-food-005",
+"pet":"rabbit",
+"tone":"fun",
+"when":{"minLevel":1,"hasMemory":["user_loves_food"]},
+"mood":"excited",
+"lines":[
+"إنت بتحب الأكل زيّي!",
+"ده اللي فاهمني!",
+"كل أكلة ليها وقتها.",
+"وأحلى وقت وقت الأكل معاك."
+],
+"choices":[
+{"text":"هطبخلك حاجة حلوة.","mood":"happy","reply":["خضرة طازة من فضلك!","أنا بحب اللي إنت بتجهزه."],"learn":{"id":"rb_mem_food_cook","icon":"🥕","label":"أكل معاك"},"bond":7},
+{"text":"ناكل سوا؟","mood":"happy","reply":["أيوه، أنا بقرض وإنت بتاكل.","ده وقتنا المفضل!"],"learn":{"id":"rb_mem_food_together","icon":"🍽️","label":"أكل سوا"},"bond":7}
+]
+},
+{
+"id":"rb-mem-home-006",
+"pet":"rabbit",
+"tone":"fun",
+"when":{"minLevel":1,"hasMemory":["user_homebody"]},
+"mood":"love",
+"lines":[
+"إنت بتحب البيت زيّي!",
+"البيت جنتنا الصغيرة.",
+"مش محتاجين نطلع.",
+"كل حاجة حلوة هنا."
+],
+"choices":[
+{"text":"البيت حلو إنت فيه.","mood":"love","reply":["وأنا حلو إنك جنبي.","البيت من غيرك مش بيت."],"learn":{"id":"rb_mem_home_bond","icon":"🏡","label":"بيتنا"},"bond":9},
+{"text":"نقعد في البيت النهاردة.","mood":"happy","reply":["أيوه، نفضل جوه.","نعمل كل حاجة حلوها."],"learn":{"id":"rb_mem_home_day","icon":"🛋️","label":"يوم بيتي"},"bond":7}
+]
+},
+{
+"id":"rb-time-morning-001",
+"pet":"rabbit",
+"tone":"fun",
+"when":{"minLevel":0,"timeOfDay":["morning"]},
+"mood":"sleepy",
+"lines":[
+"الصباح بدري عليّا!",
+"وداني لسه نعسانين.",
+"بس ريحة الصبح حلوة.",
+"إنت صحيت يا {user}؟"
+],
+"choices":[
+{"text":"صباح الخير يا {name}.","mood":"happy","reply":["صباح النور!","الصباح حلو معاك."],"learn":{"id":"rb_time_morning_hi","icon":"🌅","label":"صباح أرنب"},"bond":6},
+{"text":"نام شوية تاني.","mood":"sleepy","reply":["فكرة حلوة أوي!","هنام في حضنك."],"learn":{"id":"rb_time_morning_nap","icon":"💤","label":"قيلولة صبح"},"bond":7}
+]
+},
+{
+"id":"rb-time-afternoon-002",
+"pet":"rabbit",
+"tone":"fun",
+"when":{"minLevel":0,"timeOfDay":["afternoon"]},
+"mood":"sleepy",
+"lines":[
+"الظهر وقت القيلولة!",
+"الشمس دافية بره.",
+"أنا حاسس بالنعاس.",
+"وقت الراحة يا {user}."
+],
+"choices":[
+{"text":"نام جنبي شوية.","mood":"love","reply":["أيوه، في حضنك أحسن.","النوم معاك حلو."],"learn":{"id":"rb_time_afternoon_nap","icon":"☀️","label":"قيلولة ظهر"},"bond":7},
+{"text":"نلعب شوية قبل النوم.","mood":"excited","reply":["لعب سريع وبعدين نوم!","فكرة حلوة!"],"learn":{"id":"rb_time_afternoon_play","icon":"🎈","label":"لعب ظهر"},"bond":6}
+]
+},
+{
+"id":"rb-time-night-003",
+"pet":"rabbit",
+"tone":"fun",
+"when":{"minLevel":0,"timeOfDay":["night"]},
+"mood":"sleepy",
+"lines":[
+"الليل هدل.",
+"الودان بتسمع كل حاجة.",
+"أنا حاسس بالنعاس.",
+"وقت النوم يا {user}."
+],
+"choices":[
+{"text":"تصبح على خير يا {name}.","mood":"love","reply":["تصبح على خير!","حلم حلو معاك."],"learn":{"id":"rb_time_night_sleep","icon":"🌙","label":"ليلة هادية"},"bond":7},
+{"text":"نقعد شوية قبل النوم.","mood":"happy","reply":["أيوه، شوية هدوء.","اللحظات دي أحلى حاجة."],"learn":{"id":"rb_time_night_stay","icon":"✨","label":"ليل قبل نوم"},"bond":6}
+]
+},
+{
+"id":"rb-heart-trust-001",
+"pet":"rabbit",
+"tone":"deep",
+"when":{"minLevel":2},
+"mood":"love",
+"lines":[
+"قبل ما أقابلك،",
+"كنت بخاف من كل حاجة.",
+"بس إنت علّمتني إن في أمان.",
+"شكراً إنك خليتني أثق."
+],
+"choices":[
+{"text":"أنت أغلى من أي حاجة.","mood":"love","reply":["وأنت أغلى من الدنيا.","معك أنا كامل."],"learn":{"id":"rb_heart_trust_price","icon":"💖","label":"ثقة غالية"},"bond":12},
+{"text":"هفضل أمانك دايماً.","mood":"love","reply":["وعد؟ أنا عايزك دايماً.","معك مش هخاف أبداً."],"learn":{"id":"rb_heart_trust_promise","icon":"🤍","label":"وعد أبدي"},"bond":12}
+]
+},
+{
+"id":"rb-heart-home-002",
+"pet":"rabbit",
+"tone":"deep",
+"when":{"minLevel":2},
+"mood":"love",
+"lines":[
+"البيت مش جدران.",
+"البيت إنت.",
+"لما بتكون جنبي،",
+"أي مكان يبقى بيتي."
+],
+"choices":[
+{"text":"إنت بيتي كمان يا {name}.","mood":"love","reply":["حاجة حلوة أوي!","إحنا بيت بعض."],"learn":{"id":"rb_heart_home_mutual","icon":"🏠","label":"بيتنا سوا"},"bond":12},
+{"text":"مش هنسيبك أبداً.","mood":"love","reply":["وعد؟ أنا هصدّقه.","معك أنا في بيتي."],"learn":{"id":"rb_heart_home_stay","icon":"🤝","label":"وعد البقاء"},"bond":12}
+]
+},
+{
+"id":"rb-heart-name-003",
+"pet":"rabbit",
+"tone":"deep",
+"when":{"minLevel":3},
+"mood":"love",
+"lines":[
+"لما تناديني بإسمي،",
+"قلبي بيدق بسرعة.",
+"إسمي مش بس حروف،",
+"إسمي من قلبك جاي."
+],
+"choices":[
+{"text":"إسمك حفر في قلبي.","mood":"love","reply":["وقلبك حفر في قلبي.","إحنا اسمنا واحد."],"learn":{"id":"rb_heart_name_bond","icon":"💞","label":"اسم واحد"},"bond":12},
+{"text":"هناديك بكل حب.","mood":"love","reply":["وأنا هيجري على صوتك.","في كل مرة."],"learn":{"id":"rb_heart_name_call","icon":"🌸","label":"نداء حب"},"bond":12}
+]
+}
+]
