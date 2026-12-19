@@ -961,11 +961,12 @@ function questChip(){const c=$('qchip'),q=S.quest,def=q&&QUESTS.find(x=>x.id===q
 let AC=null,snoreT=null,SND=true;try{SND=localStorage.getItem('alif_snd')!=='0'}catch(e){}
 function actx(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
 /*SAMPLES*/
-const SMP={},V5={tap:[.9],select:[.9,1.12],tab:[.85],cancel:[.8],on:[.85],off:[.85,.8],open:[.8],close:[.75],blocked:[.8],coin:[.9],ding:[.85],notify:[.8],screen:[.55],whoosh:[.8],munch:[.9],sleepS:[.7],sleep:[.8],wake:[.85],snore:[.6],bonus:[.9],quest:[.9],levelup:[.95],streak:[.9]},V5F={select:'tap',off:'on'};
+const PACK=(/[?&]pack=(\w+)/.exec(location.search)||[])[1]||'soft',SMP={},SMAP={tap:'press',ding:'purchase',coin:'reward',quest:'achievement',open:'open',close:'close',sleepS:'sleep',wake:'wake',blocked:'blocked',notify:'notification',levelup:'level-up',streak:'streak',bonus:'bonus',on:'toggle-on',off:'toggle-off',select:'select'};
 let smpLoading=false;
+const UIMAP={tap:['click',.9],select:['click',.9,1.12],screen:['hover',.5],open:['popup',.7],close:['popup',.55,.82],coin:['coin',.85],ding:['confirm',.8],blocked:['error',.7],notify:['notification',.7],on:['toggle',.8],off:['toggle',.8,.8],tab:['tab',.8],cancel:['cancel',.7]};
 let LASTSFX=0;const LASTOC={};
-async function loadSamples(){if(smpLoading||!AC)return;smpLoading=true;const names=[...new Set([...Object.keys(V5).filter(k=>!V5F[k]).map(k=>'v_'+k),...Object.entries(PVAR).flatMap(([k,n])=>Array.from({length:n},(_,i)=>'p_'+k+(i+1)))])];
- await Promise.all(names.map(async n=>{try{const r=await fetch((n.startsWith('p_')?'sounds/pets/':'sounds/v5/')+n.slice(2)+'.mp3');if(!r.ok)return;SMP[n]=await AC.decodeAudioData(await r.arrayBuffer())}catch(e){}}))}
+async function loadSamples(){if(smpLoading||!AC)return;smpLoading=true;const names=[...new Set([...Object.values(UIMAP).map(v=>'g_'+v[0]),...Object.values(SMAP),'p_whoosh',...Object.entries(PVAR).flatMap(([k,n])=>Array.from({length:n},(_,i)=>'p_'+k+(i+1)))])];
+ await Promise.all(names.map(async n=>{try{const r=await fetch(n.startsWith('p_')?'sounds/pets/'+n.slice(2)+'.mp3':n.startsWith('g_')?'sounds/glass/'+n.slice(2)+'.mp3':'sounds/'+PACK+'/'+n+'.mp3');if(!r.ok)return;SMP[n]=await AC.decodeAudioData(await r.arrayBuffer())}catch(e){}}))}
 function playS(n,vol,rate){const b=SMP[n];if(!b)return false;try{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;if(rate)s.playbackRate.value=rate;g.gain.value=vol||.8;s.connect(g);g.connect(AC.destination);s.start();return true}catch(e){return false}}
 const NB=()=>{const a=AC,b=a.createBuffer(1,a.sampleRate,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};
 function AT(f,t0,dur,o={}){const a=AC,t=a.currentTime+t0,os=a.createOscillator(),g=a.createGain(),fl=a.createBiquadFilter();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+dur);fl.type=o.ft||'lowpass';fl.frequency.value=o.fq||4000;if(o.q)fl.Q.value=o.q;const v=o.g==null?.2:o.g;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+Math.min(.02,dur/3));g.gain.exponentialRampToValueAtTime(0.0001,t+dur);os.connect(fl);fl.connect(g);g.connect(a.destination);os.start(t);os.stop(t+dur+.05);return os}
@@ -985,7 +986,7 @@ const SFX={
  turtle:()=>{AT(210,0,.6,{type:'triangle',to:170,g:.28,fq:700})},
  parrot:()=>[0,.1,.2].forEach((x,i)=>AT(1500+i*180,x,.08,{to:2400+i*200,g:.14,fq:6000}))
 };
-function sfx(n){try{if(!SND)return;const a=actx();if(!a||a.state!=='running')return;{const t=Date.now();if((n==='open'||n==='close')&&LASTOC[n]&&t-LASTOC[n]<200)return;if(n==='open'||n==='close')LASTOC[n]=t;LASTSFX=t}{const V=V5[n];if(V&&playS('v_'+(V5F[n]||n),V[0],(V[1]||1)*(n==='screen'?.95+Math.random()*.15:1)))return}(SFX[n]||(()=>{}))()}catch(e){}}
+function sfx(n){try{if(!SND)return;const a=actx();if(!a||a.state!=='running')return;{const t=Date.now();if((n==='open'||n==='close')&&LASTOC[n]&&t-LASTOC[n]<200)return;if(n==='open'||n==='close')LASTOC[n]=t;LASTSFX=t}if(n==='whoosh'&&playS('p_whoosh',.8))return;const U=UIMAP[n];if(U&&playS('g_'+U[0],U[1],(U[2]||1)*(n==='screen'?.95+Math.random()*.15:1)))return;if(SMAP[n]&&playS(SMAP[n]))return;(SFX[n]||(()=>{}))()}catch(e){}}
 const PVAR={dog:2,cat:2,rabbit:2,hamster:2,turtle:1,parrot:2};
 function voice(){const pt=(S&&S.pet)||'dog';try{if(SND){const a=actx();if(a&&a.state==='running'){const k='p_'+pt+(1+Math.floor(Math.random()*(PVAR[pt]||1)));if(SMP[k]&&playS(k,.9))return}}}catch(e){}sfx(pt)}
 function snoreOnce(){sfx('snore')}
