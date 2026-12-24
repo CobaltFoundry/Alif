@@ -198,9 +198,12 @@ async function nextChapter(env, p) {
 }
 
 async function notify(env) {
-  const now = Date.now(), rows = await env.DB.prepare('SELECT * FROM players WHERE notify=1 AND chat_id IS NOT NULL AND last_visit>0 AND last_visit<? AND last_notified<? LIMIT 40').bind(now - 18 * 36e5, now - 22 * 36e5).all();
+  const now = Date.now(), rows = await env.DB.prepare('SELECT * FROM players WHERE notify=1 AND chat_id IS NOT NULL AND last_visit>? AND last_visit<? AND last_notified<? ORDER BY last_notified LIMIT 200').bind(now - 45 * 864e5, now - 18 * 36e5, now - 22 * 36e5).all();
+  let sent = 0;
   for (const p of rows.results) {
     const hour = new Date(now + (p.tz || 0) * 6e4).getUTCHours(); if (hour < 10 || hour >= 22) continue;
+    if (now - p.last_visit > 7 * 864e5 && now - p.last_notified < 6.5 * 864e5) continue;   // الغايب من أسبوع: رسالة واحدة في الأسبوع
+    if (sent >= 40) break; sent++;
     let st = {}; try { st = JSON.parse(p.state) || {}; } catch {}
     const away = (now - p.last_visit) / 36e5, mem = st.mem || {};
     const H = hij(new Date(now)), isRam = H.m === 9, isEid = (H.m === 10 && H.d <= 3) || (H.m === 12 && H.d >= 9 && H.d <= 13);
