@@ -88,7 +88,6 @@ async function ensureRefs(env) {
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS refs(invitee INTEGER PRIMARY KEY, inviter INTEGER, ts INTEGER, c_inv INTEGER DEFAULT 0, c_new INTEGER DEFAULT 0)').run();
   refsReady = true;
 }
-const REF_MAX = 10;
 let botUser = '';
 async function botName(env) {
   if (env.BOT_USERNAME) return env.BOT_USERNAME;
@@ -101,17 +100,13 @@ async function refInfo(env, user) {
   const b = await env.DB.prepare('SELECT COUNT(*) n FROM refs WHERE inviter=? AND c_inv=0').bind(user.id).first();
   const c = await env.DB.prepare('SELECT COUNT(*) n FROM refs WHERE invitee=? AND c_new=0').bind(user.id).first();
   const nm = await botName(env);
-  return {link: nm ? `https://t.me/${nm}?start=ref_${user.id}` : '', total: a.n, pending: b.n, bonus: c.n, max: REF_MAX};
+  return {link: nm ? `https://t.me/${nm}?start=ref_${user.id}` : '', total: a.n, pending: b.n, bonus: c.n};
 }
 async function refClaim(env, user) {
   await ensureRefs(env);
-  const done = (await env.DB.prepare('SELECT COUNT(*) n FROM refs WHERE inviter=? AND c_inv=1').bind(user.id).first()).n;
   let inviter = 0;
-  const room = Math.max(0, REF_MAX - done);
-  if (room > 0) {
-    const rows = (await env.DB.prepare('SELECT invitee FROM refs WHERE inviter=? AND c_inv=0 ORDER BY ts LIMIT ?').bind(user.id, room).all()).results || [];
-    for (const r of rows) { const u = await env.DB.prepare('UPDATE refs SET c_inv=1 WHERE invitee=? AND c_inv=0').bind(r.invitee).run(); if (u.meta && u.meta.changes) inviter++; }
-  }
+  const rows = (await env.DB.prepare('SELECT invitee FROM refs WHERE inviter=? AND c_inv=0 ORDER BY ts LIMIT 40').bind(user.id).all()).results || [];
+  for (const r of rows) { const u = await env.DB.prepare('UPDATE refs SET c_inv=1 WHERE invitee=? AND c_inv=0').bind(r.invitee).run(); if (u.meta && u.meta.changes) inviter++; }
   const nw = await env.DB.prepare('UPDATE refs SET c_new=1 WHERE invitee=? AND c_new=0').bind(user.id).run();
   return {inviter, invitee: nw.meta && nw.meta.changes ? 1 : 0};
 }
@@ -212,7 +207,7 @@ async function notify(env) {
     let storyPick = null; try { if (Math.random() < .5 && !(st.cap || []).some(c => !c.done && c.at <= now)) storyPick = await nextChapter(env, p); } catch (e) { console.log('story', e && e.message); }
     if (storyPick) pick = storyPick;
     const due = (st.cap || []).some(c => !c.done && c.at <= now); if (due) pick = {t:'وصلتك رسالة من نفسك 💌 {dog} كان حافظها لحد ما جه وقتها... تعالى افتحها'};
-    const r = await tg(env, 'sendMessage', {chat_id:p.chat_id, text:pick.t.replace(/\{dog\}/g, st.name || 'صاحبك').replace(/\{e\}/g, EMO[st.pet] || '🐾').replace(/\{n\}/g, st.streak || 1), reply_markup:openBtn(env, 'روح له 🐾')});
+    const r = await tg(env, 'sendMessage', {chat_id:p.chat_id, text:pick.t.replace(/\{dog\}/g, st.name || 'صاحبك').replace(/\{e\}/g, EMO[st.pet] || '🐾').replace(/\{n\}/g, st.streak || 1).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]), reply_markup:openBtn(env, 'روح له 🐾')});
     await env.DB.prepare('UPDATE players SET last_notified=?, notify=? WHERE user_id=?').bind(now, r.status === 403 ? 0 : 1, p.user_id).run();
   }
 }
