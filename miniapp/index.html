@@ -513,7 +513,7 @@ function ok(w,hrsAway){w=w||{};const L=level(S.bond).i,t=tod();
  if(w.awayHoursMin!=null&&hrsAway<w.awayHoursMin)return false;return true}
 const wpick=a=>{const t=a.reduce((s,x)=>s+x.w,0);let r=Math.random()*t;for(const x of a){if((r-=x.w)<=0)return x.o}return a[0]&&a[0].o};
 function pickScene(){if(!Object.keys(S.seen).length){const f=BUNDLE.scenes.find(s=>s.first);if(f)return f}
- const c=BUNDLE.scenes.filter(s=>!s.first&&!S.seen[s.id]&&petOk(s)&&ok(s.when,0)).map(s=>{const w=s.when||{};let x=s.weight||1;if(w.hasMemory||w.hasAny)x*=2.5;if(w.timeOfDay)x*=1.8;if((s.tone||'fun')!==(S.lastTone||''))x*=2.2;return{o:s,w:x}});return c.length?wpick(c):null}
+ const c=BUNDLE.scenes.filter(s=>!s.first&&!S.seen[s.id]&&petOk(s)&&ok(s.when,0)).map(s=>{const w=s.when||{};let x=s.weight||1;if(w.hasMemory||w.hasAny)x*=2.5;if(w.timeOfDay)x*=1.8;if(w.minLevel>=5)x*=6;if((s.tone||'fun')!==(S.lastTone||''))x*=2.2;return{o:s,w:x}});return c.length?wpick(c):null}
 function pickGreeting(away){const c=BUNDLE.greetings.filter(g=>petOk(g)&&ok(g.when,away)).map(g=>{const w=g.when||{};return{o:g,w:(w.hasMemory?3:1)*(w.awayHoursMin?(w.awayHoursMin>=48?6:3):1)}});return c.length?wpick(c):null}
 const left=()=>DEV?99:Math.max(0,DAILY_SCENES+(S.extra||0)-S.count);
 
